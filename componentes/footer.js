@@ -67,16 +67,60 @@
 
     const helpGuideStyles = document.createElement("style");
     helpGuideStyles.textContent = `
+      #modalBox.modal-box--help-guides {
+        max-width: 700px;
+      }
+      #modalBox.modal-box--help-guides #modalContent details {
+        padding: 1rem 1.15rem;
+      }
+      #modalBox.modal-box--help-guides #modalContent details[open] {
+        border-color: var(--primary-light, #a855f7);
+        background: rgba(124, 58, 237, 0.035);
+      }
+      #modalBox.modal-box--help-guides #modalContent summary {
+        line-height: 1.45;
+      }
+      #modalBox.modal-box--help-guides #modalContent h3 {
+        margin: 0.9rem 0 0.35rem;
+        font-size: 0.92rem;
+      }
+      #modalBox.modal-box--help-guides #modalContent details p {
+        margin: 0.55rem 0;
+        line-height: 1.55;
+      }
+      #modalBox.modal-box--help-guides #modalContent ol,
+      #modalBox.modal-box--help-guides #modalContent ul {
+        margin: 0.65rem 0 0.85rem;
+        padding-inline-start: 1.6rem;
+        list-style-position: outside;
+      }
+      #modalBox.modal-box--help-guides #modalContent ol {
+        list-style-type: decimal;
+      }
+      #modalBox.modal-box--help-guides #modalContent ul {
+        list-style-type: disc;
+      }
+      #modalBox.modal-box--help-guides #modalContent li {
+        margin: 0 0 0.45rem;
+        padding-inline-start: 0.15rem;
+        line-height: 1.55;
+      }
+      #modalBox.modal-box--help-guides #modalContent li:last-child {
+        margin-bottom: 0;
+      }
       #modalContent .footer-help-download {
         display: inline-flex;
         align-items: center;
-        margin-top: 0.65rem;
+        margin-top: 0.8rem;
         padding: 0.55rem 0.8rem;
         border: 1px solid var(--primary, #7c3aed);
         border-radius: 8px;
         color: var(--primary-dark, #5b21b6);
         font-weight: 600;
         text-decoration: none;
+      }
+      #modalBox.modal-box--help-guides #modalContent .footer-help-download {
+        min-height: 44px;
       }
       #modalContent .footer-help-download:hover {
         background: rgba(124, 58, 237, 0.08);
@@ -192,6 +236,7 @@
         <details>
           <summary>Guía para empresas aliadas</summary>
           <p>Una empresa aliada presenta sus servicios turísticos para que los viajeros puedan conocerlos y contactarla.</p>
+          <h3>Prepara tu perfil</h3>
           <ol>
             <li>Elige la categoría que mejor describe tu servicio.</li>
             <li>Prepara el nombre de tu empresa, municipio, descripción y datos de contacto.</li>
@@ -203,6 +248,8 @@
         </details>
         <details>
           <summary>Pasos para registrar tu empresa</summary>
+          <p>Usa esta lista como orientación inicial; el proceso oficial debe confirmarse con el equipo.</p>
+          <h3>Pasos de preparación</h3>
           <ol>
             <li>Selecciona el tipo de servicio que ofreces.</li>
             <li>Completa el formulario con los datos de tu empresa y una forma de contacto.</li>
@@ -214,20 +261,28 @@
         </details>
         <details>
           <summary>Guía de verificación de aliados</summary>
-          <p>Como ejemplo, antes de publicar un perfil se podrían revisar estos puntos:</p>
+          <p>Esta lista orientativa ayuda a revisar que la información de un perfil esté clara antes de compartirla.</p>
+          <h3>Lista de revisión</h3>
           <ul>
             <li>Que el nombre y los datos de contacto estén completos.</li>
             <li>Que la descripción explique claramente el servicio ofrecido.</li>
             <li>Que las fotografías correspondan al servicio o al negocio.</li>
             <li>Que la información de ubicación y accesibilidad sea clara y esté actualizada.</li>
           </ul>
-          <p>Esta lista es ficticia y no constituye una certificación ni una política oficial de verificación.</p>
+          <p>Es un borrador, no una certificación ni una política oficial de verificación.</p>
           <a class="footer-help-download" href="${helpGuideHref("guia-verificacion-aliados.pdf")}" download="guia-verificacion-aliados.pdf" aria-label="Descargar guía de verificación de aliados en PDF, borrador">Descargar guía en PDF</a>
         </details>
         <details>
           <summary>Aporte por venta (comisión)</summary>
-          <p>La idea es que la empresa aporte a TourismEasy una comisión por cada venta que consiga a través de la plataforma. No sería una suscripción mensual.</p>
-          <p>El porcentaje o valor, la forma de confirmar las ventas y cuándo se haría el aporte todavía están por definirse. Por ahora, no hay cobros activos.</p>
+          <h3>Estado actual</h3>
+          <p>La propuesta mencionada es un aporte por venta atribuida a la plataforma, no una suscripción mensual. Por ahora, no hay cobros activos.</p>
+          <h3>Condiciones pendientes</h3>
+          <ul>
+            <li>El porcentaje o valor y cómo se calcularía.</li>
+            <li>Cómo se confirmarían las ventas atribuibles a TourismEasy.</li>
+            <li>Cuándo y cómo se realizaría un eventual pago.</li>
+          </ul>
+          <p>Las condiciones todavía no están definidas; este borrador no establece una tarifa ni una obligación de pago.</p>
           <a class="footer-help-download" href="${helpGuideHref("aporte-por-venta-comision.pdf")}" download="aporte-por-venta-comision.pdf" aria-label="Descargar borrador sobre aporte por venta y comisión en PDF">Descargar guía en PDF</a>
         </details>
         <p>¿No encuentras lo que buscas? <a href="#" data-modal="contacto">Contáctanos.</a></p>`,
@@ -284,6 +339,7 @@
         modalTitle.textContent = data.title;
         modalContent.innerHTML = data.content;
         modalBox.classList.toggle("modal-box--cookie-preferences", key === "preferencias-cookies");
+        modalBox.classList.toggle("modal-box--help-guides", key === "ayuda");
         if (key === "preferencias-cookies") initializeCookiePreferences();
         overlay.inert = false;
         overlay.setAttribute("aria-hidden", "false");
@@ -296,6 +352,7 @@
         overlay.inert = true;
         overlay.setAttribute("aria-hidden", "true");
         modalBox.classList.remove("modal-box--cookie-preferences");
+        modalBox.classList.remove("modal-box--help-guides");
         if (modalTrigger instanceof HTMLElement) modalTrigger.focus();
     }
 
