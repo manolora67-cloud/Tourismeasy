@@ -70,9 +70,23 @@
         <section class="world-screen" id="worldScreen" aria-label="Mapa interactivo de las provincias de Santander" hidden>
             <div class="scene-host" id="sceneHost"></div>
 
+            <nav class="mobile-world-hud" id="mobileWorldHud" aria-label="Controles del metaverso">
+                <div class="mobile-world-summary">
+                    <a class="mobile-home-button" href="../index.html">Salir</a>
+                    <p class="mobile-exploration-counter">
+                        Provincias <strong id="mobileExplorationCount">0/7</strong>
+                    </p>
+                </div>
+                <div class="mobile-world-actions">
+                    <button id="mobileSoundButton" type="button" aria-pressed="false">Activar sonidos</button>
+                    <button id="mobileVrButton" type="button" aria-pressed="false">Entrar en VR</button>
+                </div>
+                <p class="mobile-world-status" id="mobileWorldStatus" role="status" aria-live="polite"></p>
+            </nav>
+
             <details class="keyboard-province-controls" id="keyboardProvinceControls" hidden>
-                <summary>Explorar el mapa con teclado</summary>
-                <p>Selecciona una provincia con estos botones. Para caminar por el escenario usa WASD o las flechas.</p>
+                <summary>Explorar provincias</summary>
+                <p>Elige una provincia para consultar su información y trazar una ruta. En computador usa WASD o las flechas; en móvil, los joysticks.</p>
                 <div class="keyboard-province-buttons" id="keyboardProvinceButtons" role="group" aria-label="Seleccionar provincia"></div>
                 <p class="keyboard-province-status" id="keyboardProvinceStatus" role="status" aria-live="polite">Elige una provincia para consultar su información.</p>
                 <a class="keyboard-province-home" href="../index.html">Volver al inicio</a>

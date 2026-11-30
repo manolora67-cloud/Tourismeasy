@@ -577,6 +577,74 @@ summary:focus-visible {
     line-height: 1.5;
 }
 
+.mobile-world-hud {
+    display: none;
+}
+
+.mobile-world-summary,
+.mobile-world-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.mobile-home-button,
+.mobile-exploration-counter,
+.mobile-world-actions button {
+    display: flex;
+    min-width: 0;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 7px 10px;
+    border: 1px solid rgba(139, 157, 181, 0.35);
+    border-radius: 10px;
+    background: rgba(8, 13, 23, 0.92);
+    color: var(--text-light);
+    font-size: 0.76rem;
+    font-weight: 750;
+    text-align: center;
+    text-decoration: none;
+}
+
+.mobile-exploration-counter {
+    justify-content: space-between;
+    color: var(--text-muted);
+}
+
+.mobile-exploration-counter strong {
+    margin-left: 8px;
+    color: var(--brand-green);
+}
+
+.mobile-world-actions button {
+    border-color: rgba(224, 225, 185, 0.48);
+    background: rgba(37, 61, 43, 0.96);
+    cursor: pointer;
+}
+
+.mobile-world-actions button:focus-visible,
+.mobile-home-button:focus-visible {
+    outline: 3px solid #fff1bd;
+    outline-offset: 2px;
+}
+
+.mobile-world-status {
+    max-width: 100%;
+    margin: 0;
+    padding: 5px 8px;
+    border-radius: 8px;
+    background: rgba(8, 13, 23, 0.88);
+    color: #fff1bd;
+    font-size: 0.72rem;
+    line-height: 1.35;
+}
+
+.mobile-world-status:empty {
+    display: none;
+}
+
 .touch-controls {
     display: none;
     right: 0;
@@ -715,6 +783,34 @@ summary:focus-visible {
 }
 
 @media (max-width: 700px) {
+    .mobile-world-hud {
+        position: absolute;
+        z-index: 5;
+        top: max(8px, env(safe-area-inset-top));
+        right: 8px;
+        left: 8px;
+        display: grid;
+        gap: 6px;
+        pointer-events: none;
+    }
+
+    .mobile-world-summary,
+    .mobile-world-actions,
+    .mobile-world-status {
+        pointer-events: auto;
+    }
+
+    .touch-controls {
+        display: flex;
+        z-index: 4;
+        bottom: calc(24px + env(safe-area-inset-bottom));
+        padding: 0 12px;
+    }
+
+    .touch-stick {
+        width: clamp(72px, 20vw, 90px);
+    }
+
     .world-header {
         top: 10px;
         right: 10px;
@@ -803,14 +899,37 @@ summary:focus-visible {
     }
 
     .keyboard-province-controls {
-        bottom: 12px;
+        top: 116px;
+        bottom: auto;
         left: 10px;
         width: min(300px, calc(100vw - 20px));
-        max-height: min(62vh, 480px);
+        max-height: min(40vh, 340px);
+    }
+
+    .keyboard-province-controls[open] {
+        max-height: min(48vh, 400px);
     }
 }
 
 @media (max-width: 420px) {
+    .mobile-world-hud {
+        right: 6px;
+        left: 6px;
+    }
+
+    .mobile-home-button,
+    .mobile-exploration-counter,
+    .mobile-world-actions button {
+        min-height: 40px;
+        padding: 6px 8px;
+        font-size: 0.68rem;
+    }
+
+    .keyboard-province-controls {
+        top: 110px;
+        width: min(270px, calc(100vw - 20px));
+    }
+
     .consent-content h1 {
         margin-bottom: 18px;
     }
@@ -865,5 +984,79 @@ summary:focus-visible {
     *::after {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
+    }
+}
+
+@media (max-aspect-ratio: 4/3) and (min-width: 701px) {
+    .mobile-world-hud {
+        position: absolute;
+        z-index: 5;
+        top: max(8px, env(safe-area-inset-top));
+        right: 8px;
+        left: 8px;
+        display: grid;
+        gap: 6px;
+        pointer-events: none;
+    }
+
+    .mobile-world-summary,
+    .mobile-world-actions,
+    .mobile-world-status {
+        pointer-events: auto;
+    }
+
+    .touch-controls {
+        display: flex;
+        z-index: 4;
+        bottom: calc(24px + env(safe-area-inset-bottom));
+        padding: 0 12px;
+    }
+
+    .touch-stick {
+        width: clamp(72px, 20vw, 90px);
+    }
+
+    .keyboard-province-controls {
+        top: 116px;
+        bottom: auto;
+        left: 10px;
+        max-height: min(40vh, 340px);
+    }
+}
+
+@media (max-height: 500px) and (min-width: 701px) {
+    .mobile-world-hud {
+        position: absolute;
+        z-index: 5;
+        top: max(8px, env(safe-area-inset-top));
+        right: 8px;
+        left: 8px;
+        display: grid;
+        gap: 6px;
+        pointer-events: none;
+    }
+
+    .mobile-world-summary,
+    .mobile-world-actions,
+    .mobile-world-status {
+        pointer-events: auto;
+    }
+
+    .touch-controls {
+        display: flex;
+        z-index: 4;
+        bottom: calc(30px + env(safe-area-inset-bottom));
+        padding: 0 12px;
+    }
+
+    .touch-stick {
+        width: clamp(64px, 16vw, 78px);
+    }
+
+    .keyboard-province-controls {
+        top: 110px;
+        bottom: auto;
+        left: 10px;
+        max-height: min(38vh, 190px);
     }
 }

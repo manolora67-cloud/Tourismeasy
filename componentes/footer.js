@@ -2,6 +2,9 @@
     const mount = document.getElementById("site-footer");
     if (!mount) return;
 
+    const helpGuideHref = (fileName) =>
+        new URL(`../docs/centro-ayuda/${fileName}`, document.currentScript.src).href;
+
     mount.innerHTML = `
     <footer class="footer">
       <div class="footer-container">
@@ -61,6 +64,30 @@
       </section>
     </div>
   `;
+
+    const helpGuideStyles = document.createElement("style");
+    helpGuideStyles.textContent = `
+      #modalContent .footer-help-download {
+        display: inline-flex;
+        align-items: center;
+        margin-top: 0.65rem;
+        padding: 0.55rem 0.8rem;
+        border: 1px solid var(--primary, #7c3aed);
+        border-radius: 8px;
+        color: var(--primary-dark, #5b21b6);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      #modalContent .footer-help-download:hover {
+        background: rgba(124, 58, 237, 0.08);
+        text-decoration: underline;
+      }
+      #modalContent .footer-help-download:focus-visible {
+        outline: 3px solid var(--primary-light, #a855f7);
+        outline-offset: 3px;
+      }
+    `;
+    document.head.appendChild(helpGuideStyles);
 
     // ---- Contenido de cada modal del footer ----
     const modalData = {
@@ -161,9 +188,9 @@
         },
         ayuda: {
             title: "Centro de Ayuda",
-            content: `<p>Estos recursos son ejemplos ficticios para mostrar cómo podría funcionar TourismEasy. No representan requisitos oficiales, videos publicados ni planes con cobros activos.</p>
+            content: `<p>Estas guías son borradores basados en ejemplos. No contienen requisitos, políticas ni cobros oficiales; confirma la información vigente con el equipo TourismEasy antes de actuar.</p>
         <details>
-          <summary>📖 Guía para empresas aliadas</summary>
+          <summary>Guía para empresas aliadas</summary>
           <p>Una empresa aliada presenta sus servicios turísticos para que los viajeros puedan conocerlos y contactarla.</p>
           <ol>
             <li>Elige la categoría que mejor describe tu servicio.</li>
@@ -172,6 +199,7 @@
             <li>Revisa que los datos estén correctos antes de publicarlos.</li>
           </ol>
           <p>Los pasos y datos solicitados aquí son de demostración; pueden cambiar.</p>
+          <a class="footer-help-download" href="${helpGuideHref("guia-empresas-aliadas.pdf")}" download="guia-empresas-aliadas.pdf" aria-label="Descargar guía para empresas aliadas en PDF, borrador">Descargar guía en PDF</a>
         </details>
         <details>
           <summary>Pasos para registrar tu empresa</summary>
@@ -182,6 +210,7 @@
             <li>Envía el formulario y consulta con el equipo si tienes dudas sobre la publicación.</li>
           </ol>
           <p>Este proceso es un ejemplo y no confirma cómo funciona actualmente el registro.</p>
+          <a class="footer-help-download" href="${helpGuideHref("pasos-registro-empresa.pdf")}" download="pasos-registro-empresa.pdf" aria-label="Descargar pasos para registrar tu empresa en PDF, borrador">Descargar guía en PDF</a>
         </details>
         <details>
           <summary>Guía de verificación de aliados</summary>
@@ -193,11 +222,13 @@
             <li>Que la información de ubicación y accesibilidad sea clara y esté actualizada.</li>
           </ul>
           <p>Esta lista es ficticia y no constituye una certificación ni una política oficial de verificación.</p>
+          <a class="footer-help-download" href="${helpGuideHref("guia-verificacion-aliados.pdf")}" download="guia-verificacion-aliados.pdf" aria-label="Descargar guía de verificación de aliados en PDF, borrador">Descargar guía en PDF</a>
         </details>
         <details>
           <summary>Aporte por venta (comisión)</summary>
           <p>La idea es que la empresa aporte a TourismEasy una comisión por cada venta que consiga a través de la plataforma. No sería una suscripción mensual.</p>
           <p>El porcentaje o valor, la forma de confirmar las ventas y cuándo se haría el aporte todavía están por definirse. Por ahora, no hay cobros activos.</p>
+          <a class="footer-help-download" href="${helpGuideHref("aporte-por-venta-comision.pdf")}" download="aporte-por-venta-comision.pdf" aria-label="Descargar borrador sobre aporte por venta y comisión en PDF">Descargar guía en PDF</a>
         </details>
         <p>¿No encuentras lo que buscas? <a href="#" data-modal="contacto">Contáctanos.</a></p>`,
         },

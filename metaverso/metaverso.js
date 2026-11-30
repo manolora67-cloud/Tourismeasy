@@ -311,6 +311,10 @@
     const keyboardProvinceControls = document.getElementById("keyboardProvinceControls");
     const keyboardProvinceButtons = document.getElementById("keyboardProvinceButtons");
     const keyboardProvinceStatus = document.getElementById("keyboardProvinceStatus");
+    const mobileExplorationCount = document.getElementById("mobileExplorationCount");
+    const mobileSoundButton = document.getElementById("mobileSoundButton");
+    const mobileVrButton = document.getElementById("mobileVrButton");
+    const mobileWorldStatus = document.getElementById("mobileWorldStatus");
     const worldReturnStateKey = "tourismeasy.metaverso-return-state";
     const worldReturnStateMaxAge = 10 * 60 * 1000;
     const exploredProvinces = new Set();
@@ -329,6 +333,8 @@
     let worldHudCanvas = null;
     let worldHudContext = null;
     let worldHudTexture = null;
+    let worldHudMesh = null;
+    const worldHudHitboxes = [];
     let worldHudLogo = null;
     let municipalityReferenceImages = [];
     let municipalityCarousel = null;
@@ -345,6 +351,31 @@
     let vrStatusMessage = "";
     let routeStatusMessage = "";
     let pendingWorldReturnState = null;
+
+    function drawMobileWorldHud() {
+        if (!mobileExplorationCount || !mobileSoundButton || !mobileVrButton || !mobileWorldStatus) return;
+        const scene = sceneHost.querySelector("a-scene");
+        const inVr = scene?.is("vr-mode") === true;
+        mobileExplorationCount.textContent = `${exploredProvinces.size}/${provinces.length}`;
+        mobileSoundButton.textContent = ambientEnabled ? "Silenciar sonidos" : "Activar sonidos";
+        mobileSoundButton.setAttribute("aria-pressed", String(ambientEnabled));
+        mobileVrButton.textContent = inVr ? "Salir de VR" : "Entrar en VR";
+        mobileVrButton.setAttribute("aria-pressed", String(inVr));
+        mobileWorldStatus.textContent = vrStatusMessage || soundStatusMessage || routeStatusMessage;
+    }
+
+    function updateWorldHudPresentation() {
+        const compactViewport = window.matchMedia("(max-width: 700px), (max-aspect-ratio: 4/3), (max-height: 500px)").matches;
+        if (worldHudMesh) worldHudMesh.visible = !compactViewport;
+        worldHudHitboxes.forEach((hitbox) => {
+            hitbox.object3D.visible = !compactViewport;
+        });
+    }
+
+    window.addEventListener("resize", updateWorldHudPresentation, { passive: true });
+
+    mobileSoundButton.addEventListener("click", toggleAmbientSound);
+    mobileVrButton.addEventListener("click", toggleVr);
 
     try {
         const serializedState = window.sessionStorage.getItem(worldReturnStateKey);
@@ -375,7 +406,7 @@
         button.type = "button";
         button.textContent = province.name;
         button.setAttribute("aria-pressed", "false");
-        button.addEventListener("click", () => showProvince(index));
+        button.addEventListener("click", () => showProvince(index, false, true));
         keyboardProvinceButtons.appendChild(button);
     });
 
@@ -448,6 +479,12 @@
             .toLowerCase()
             .replace(/[^a-z0-9]+/g, "-")
             .replace(/^-|-$/g, "");
+    }
+
+    function provinceWorldLabel(name) {
+        return name.normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toUpperCase();
     }
 
     function drawMunicipalityCardTexture(canvas, province, municipality, image) {
@@ -809,6 +846,7 @@
     }
 
     function drawWorldHud3d() {
+        drawMobileWorldHud();
         if (!worldHudContext || !worldHudTexture) return;
         const context = worldHudContext;
         context.save();
@@ -959,7 +997,7 @@
 
         worldHudTexture = new THREE.CanvasTexture(worldHudCanvas);
         worldHudTexture.colorSpace = THREE.SRGBColorSpace;
-        const hudMesh = new THREE.Mesh(
+        worldHudMesh = new THREE.Mesh(
             new THREE.PlaneGeometry(7.2, 4.05),
             new THREE.MeshBasicMaterial({
                 map: worldHudTexture,
@@ -970,10 +1008,11 @@
                 side: THREE.DoubleSide,
             }),
         );
-        hudMesh.name = "world-hud-3d";
-        hudMesh.position.set(0, 0, -2.4);
-        hudMesh.renderOrder = 20;
-        camera.object3D.add(hudMesh);
+        worldHudMesh.name = "world-hud-3d";
+        worldHudMesh.position.set(0, 0, -2.4);
+        worldHudMesh.renderOrder = 20;
+        camera.object3D.add(worldHudMesh);
+        worldHudHitboxes.length = 0;
 
         worldHudLogo = new Image();
         worldHudLogo.onload = drawWorldHud3d;
@@ -1002,6 +1041,7 @@
             hitbox.setAttribute("role", "button");
             camera.append(hitbox);
             hitbox.addEventListener("click", onClick);
+            worldHudHitboxes.push(hitbox);
             return hitbox;
         };
 
@@ -1018,6 +1058,7 @@
         addHitbox("home3dButton", 18, 16, 178, 56, () => {
             window.location.href = "../index.html";
         });
+        updateWorldHudPresentation();
         drawWorldHud3d();
     }
 
@@ -1452,7 +1493,7 @@
                         <a-torus class="province-target" position="0 0.12 0" rotation="90 0 0" radius="2.35" radius-tubular="0.055" material="color: ${province.color}; emissive: ${province.color}; emissiveIntensity: 0.6"></a-torus>
                         <a-cylinder class="province-target province-beacon" position="0 1.25 0" radius="0.045" height="2.5" material="color: ${province.color}; emissive: ${province.color}; emissiveIntensity: 0.7; transparent: true; opacity: 0.7"></a-cylinder>
                         <a-sphere class="province-target province-beacon" position="0 2.6 0" radius="0.16" material="color: ${province.color}; emissive: ${province.color}; emissiveIntensity: 0.75" animation="property: position; to: 0 2.78 0; dir: alternate; dur: 1700; loop: true; easing: easeInOutSine"></a-sphere>
-                        <a-entity class="province-name-label" position="0 3.15 0" scale="0.62 0.62 0.62" text="value: ${province.name.toUpperCase()}; align: center; anchor: center; width: 5.5; color: #f3fbff; wrapCount: 22"></a-entity>
+                        <a-entity class="province-name-label" position="0 3.15 0" scale="0.62 0.62 0.62" text="value: ${provinceWorldLabel(province.name)}; align: center; anchor: center; width: 8; color: #f3fbff; wrapCount: 24"></a-entity>
                         <a-entity class="province-model">${villageBuildings(province)}${model}</a-entity>
                     </a-entity>`;
             })
