@@ -104,6 +104,72 @@ function crearMailerTourismEasy(string $emailDestino, string $nombreDestino): PH
     return $mail;
 }
 
+function enviarAvisoNuevaSolicitud(PDO $pdo, string $tipoSolicitud, string $nombreSolicitante): void
+{
+    $secciones = [
+        'empresa' => 'Solicitudes de empresas',
+        'artesano' => 'Artesanos',
+    ];
+    if (!isset($secciones[$tipoSolicitud])) {
+        throw new InvalidArgumentException('Tipo de solicitud no válido para notificación.');
+    }
+
+    $stmt = $pdo->query("
+        SELECT EMAIL_LOGIN, NOM_PERSONA, APE_PERSONA
+        FROM USUARIOS
+        WHERE ESTADO = 'ACTIVO'
+          AND NULLIF(BTRIM(EMAIL_LOGIN), '') IS NOT NULL
+    ");
+    $administradores = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    if (!$administradores) {
+        error_log('[TourismEasy] No hay correos de administradores activos para notificar solicitudes.');
+        return;
+    }
+
+    $nombreTipo = $tipoSolicitud === 'empresa' ? 'empresa' : 'artesano';
+    $nombreHtml = htmlspecialchars($nombreSolicitante, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $seccionHtml = htmlspecialchars($secciones[$tipoSolicitud], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $urlRevision = 'https://www.adsoserver.site/Tourismeasy/html/login.html';
+    $urlHtml = htmlspecialchars($urlRevision, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+
+    foreach ($administradores as $administrador) {
+        $email = trim((string)($administrador['email_login'] ?? ''));
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            error_log('[TourismEasy] Se omitió un correo de administrador inválido al enviar una notificación.');
+            continue;
+        }
+
+        $nombreAdministrador = trim(
+            (string)($administrador['nom_persona'] ?? '') . ' '
+            . (string)($administrador['ape_persona'] ?? '')
+        );
+
+        try {
+            $mail = crearMailerTourismEasy($email, $nombreAdministrador);
+            $mail->isHTML(true);
+            $mail->Subject = 'Nueva solicitud de ' . $nombreTipo . ' en TourismEasy';
+            $mail->Body = '
+                <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:28px;color:#334155;line-height:1.6;border:1px solid #e2e8f0;border-radius:14px">
+                    <h1 style="color:#7c3aed">TourismEasy</h1>
+                    <p>Ha llegado una nueva solicitud de ' . $nombreTipo . '.</p>
+                    <p><strong>Solicitante:</strong> ' . $nombreHtml . '</p>
+                    <p>Ingresa a la plataforma y revisa la sección <strong>' . $seccionHtml . '</strong>.</p>
+                    <p style="text-align:center;margin:26px 0">
+                        <a href="' . $urlHtml . '" style="display:inline-block;background:#7c3aed;color:white;padding:13px 22px;text-decoration:none;border-radius:8px;font-weight:bold">Ir a TourismEasy</a>
+                    </p>
+                </div>';
+            $mail->AltBody = "Ha llegado una nueva solicitud de {$nombreTipo} de {$nombreSolicitante}. "
+                . "Ingresa a TourismEasy y revisa la sección {$secciones[$tipoSolicitud]}: {$urlRevision}";
+            $mail->send();
+        } catch (Exception $e) {
+            error_log(
+                '[TourismEasy] No se pudo enviar el aviso de nueva solicitud de '
+                . $nombreTipo . ': ' . $e->getMessage()
+            );
+        }
+    }
+}
+
 function enviarCorreoSolicitudDispositivo(
     string $emailDestino,
     string $nombreDestino,

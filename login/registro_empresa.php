@@ -74,6 +74,13 @@ try {
         exit;
     }
 
+    try {
+        require_once __DIR__ . '/../recuperacion/servicio_correo.php';
+        enviarAvisoNuevaSolicitud($pdo, 'empresa', $nombre);
+    } catch (PDOException $e) {
+        error_log('[TourismEasy] registro_empresa.php - No se pudo preparar el aviso de solicitud: ' . $e->getMessage());
+    }
+
     echo json_encode(["ok" => true, "mensaje" => $row['mensaje']]);
 
 } catch (PDOException $e) {

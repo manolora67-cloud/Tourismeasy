@@ -32,7 +32,7 @@
     cargarTiposDoc();
 
     // ── Toggle mostrar/ocultar contraseña ──
-    document.querySelectorAll('.lec-toggle-pass').forEach(function(btn) {
+    document.querySelectorAll('.toggle-pass[data-target]').forEach(function(btn) {
         btn.addEventListener('click', function() {
             var input = document.getElementById(btn.getAttribute('data-target'));
             var icon = btn.querySelector('i');
@@ -56,18 +56,21 @@
     var tabRegister = document.getElementById('tabRegister');
     var formLogin = document.getElementById('formLogin');
     var formRegister = document.getElementById('formRegister');
+    var loginPageCard = document.getElementById('loginPageCard');
 
     tabLogin.addEventListener('click', function() {
         tabLogin.classList.add('active');
         tabRegister.classList.remove('active');
         formLogin.classList.add('active');
         formRegister.classList.remove('active');
+        loginPageCard.classList.remove('register-open');
     });
     tabRegister.addEventListener('click', function() {
         tabRegister.classList.add('active');
         tabLogin.classList.remove('active');
         formRegister.classList.add('active');
         formLogin.classList.remove('active');
+        loginPageCard.classList.add('register-open');
         cargarTiposDoc();
     });
 
@@ -75,11 +78,11 @@
     function showMsg(id, texto, tipo) {
         var el = document.getElementById(id);
         el.textContent = texto;
-        el.className = 'lec-msg ' + tipo;
+        el.className = 'field-msg ' + (tipo === 'success' ? 'ok' : tipo);
     }
 
     function hideMsg(id) {
-        document.getElementById(id).className = 'lec-msg';
+        document.getElementById(id).className = 'field-msg';
     }
 
     if (sessionExpiredByDevice) {
@@ -124,7 +127,7 @@
         var email = loginEmail.value.trim();
         hideMsg('loginMsg');
         loginEmailMsg.textContent = '';
-        loginEmailMsg.className = 'lec-msg';
+        loginEmailMsg.className = 'field-msg';
         if (!email) {
             loginEmailMsg.textContent = 'Escribe tu correo para enviarte el enlace de recuperación.';
             loginEmailMsg.classList.add('error');
@@ -174,7 +177,7 @@
     });
     loginEmail.addEventListener('input', function() {
         loginEmailMsg.textContent = '';
-        loginEmailMsg.className = 'lec-msg';
+        loginEmailMsg.className = 'field-msg';
     });
 
     function iniciarSesion(solicitudAprobacion, codigoAprobacion) {
@@ -257,6 +260,7 @@
     formRegister.addEventListener('submit', function(e) {
         e.preventDefault();
         hideMsg('registerMsg');
+        if (!formRegister.reportValidity()) return;
 
         var pass = document.getElementById('regPassword').value;
         var pass2 = document.getElementById('regPassword2').value;
@@ -295,7 +299,7 @@
                     showMsg('registerMsg', data.error || 'Error al registrar.', 'error');
                     return;
                 }
-                showMsg('registerMsg', '✅ ' + data.mensaje, 'success');
+                showMsg('registerMsg', 'Solicitud enviada. Un administrador revisará tus datos.', 'success');
                 formRegister.reset();
             })
             .catch(function() {
