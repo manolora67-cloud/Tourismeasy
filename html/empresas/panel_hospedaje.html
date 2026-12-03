@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="../../js/acceso/control_tiempo_sesion.js?v=secure-session-v4"></script>
+    <title>Panel Hospedaje - TourismEasy</title>
+    <link rel="stylesheet" href="../../css/general/estilos_globales.css?v=session-widget-mobile-v1" />
+    <link rel="stylesheet" href="../../css/acceso/autenticacion.css?v=session-widget-mobile-v2" />
+    <link rel="stylesheet" href="../../componentes/servicios/panel_empresa_servicios.css?v=shared-panels-v1" />
+    <link rel="stylesheet" href="../../css/reportes/metricas_clics.css" />
+    <link rel="stylesheet" href="../../css/interfaz/asistente_ia.css?v=editorial-v1" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="icon" type="image/png" href="../../img/TURISMEASY.png">
+    <script src="../../componentes/interfaz/utilidades-interfaz.js?v=ui-feedback-v6"></script>
+    <script src="../../componentes/navegacion/menu-sesion.js?v=session-menu-v4"></script>
+    <script src="../../componentes/interfaz/panel-ventanas-modales.js?v=panel-modals-v1"></script>
+    <script src="../../componentes/interfaz/ventana-modal.js"></script>
+    <script src="../../componentes/interfaz/notificacion-flotante.js"></script>
+    <script src="../../componentes/interfaz/boton-accion.js"></script>
+    <script src="../../componentes/interfaz/lista-tarjetas.js"></script>
+    <script src="../../componentes/interfaz/panel-filtros.js"></script>
+    <script src="../../componentes/interfaz/tabla-datos.js"></script>
+    <script src="../../componentes/interfaz/filtro-etiquetas.js"></script>
+    <script src="../../componentes/interfaz/etiqueta-estado.js"></script>
+    <script src="../../componentes/interfaz/barra-busqueda.js"></script>
+    <script src="../../componentes/interfaz/paginacion.js"></script>
+    <link rel="stylesheet" href="../../css/general/estilo_editorial.css?v=editorial-v2" />
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="javascript:location.reload()" class="nav-logo">
+                <img src="../../img/TURISMEASY.png" alt="Logo" class="logo-img" />
+                <span class="logo-text">TOURISMEASY</span>
+            </a>
+            <span class="panel-navbar-label"><i class="fa-solid fa-hotel"></i> Panel Hospedaje</span>
+            <div class="nav-slot">
+                <div id="sessionWidgetSlot" data-role="empresa" data-root="../../" data-active="panel"></div>
+                <button class="btn-dark-mode" id="darkModeToggle"><i class="fa-solid fa-moon"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="panel-main">
+
+        <div class="panel-header">
+            <div class="panel-header-info">
+                <div class="panel-empresa-avatar" id="panelAvatar">EM</div>
+                <div>
+                    <h1 class="panel-empresa-nombre" id="panelNombre" aria-live="polite">Cargando…</h1>
+                    <p class="panel-empresa-sub" id="panelPerfilEstado" aria-live="polite">Cargando datos de la empresa…</p>
+                </div>
+            </div>
+            <div class="panel-header-badges">
+                <span class="panel-badge"><i class="fa-solid fa-hotel"></i> Hospedaje</span>
+                <span class="panel-badge panel-badge--green"><i class="fa-solid fa-circle-check"></i> Activa</span>
+            </div>
+        </div>
+
+        <div class="panel-stats">
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-blue"><i class="fa-solid fa-hotel"></i></div>
+                <div class="stat-info"><span class="stat-num" id="statPublicados">Cargando…</span><span class="stat-label">Hospedajes publicados</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-green"><i class="fa-brands fa-whatsapp"></i></div>
+                <div class="stat-info"><span class="stat-num" data-clicks-total>Cargando…</span><span class="stat-label">Clics de WhatsApp</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-orange"><i class="fa-solid fa-sack-dollar"></i></div>
+                <div class="stat-info"><span class="stat-num" id="statPrecioPromedio">Cargando…</span><span class="stat-label">Precio promedio / noche</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-yellow"><i class="fa-solid fa-circle-check"></i></div>
+                <div class="stat-info"><span class="stat-num" id="statActivos">Cargando…</span><span class="stat-label">Hospedajes activos</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-red"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                <div class="stat-info"><span class="stat-num" id="statPrecioCaro">Cargando…</span><span class="stat-label" id="statPrecioCaroLabel">Más caro / noche</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-green"><i class="fa-solid fa-arrow-trend-down"></i></div>
+                <div class="stat-info"><span class="stat-num" id="statPrecioBarato">Cargando…</span><span class="stat-label" id="statPrecioBaratoLabel">Más barato / noche</span></div>
+            </div>
+        </div>
+
+        <section class="click-metrics" data-clicks-dashboard data-clicks-dashboard-template aria-label="Contactos por WhatsApp"></section>
+
+        <!-- TAB: MIS HOSPEDAJES -->
+        <div class="panel-content active" id="tab-servicios">
+            <div class="panel-content-header">
+                <h2><i class="fa-solid fa-hotel"></i> Mis Hospedajes</h2>
+                <button class="btn-panel-add" id="btn-nuevo"><i class="fa-solid fa-plus"></i> Nuevo hospedaje</button>
+            </div>
+            <div class="panel-table-wrap">
+                <table class="panel-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Tipo</th>
+                            <th>Ciudad</th>
+                            <th>Precio / noche</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-servicios">
+                        <tr>
+                            <td colspan="6" style="text-align:center;color:#64748b;padding:32px;">No hay hospedajes registrados aun.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <nav class="pagination panel-product-pagination" id="serviciosPaginacion" aria-label="Paginación de hospedajes" hidden></nav>
+        </div>
+
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="../../componentes/navegacion/pie-pagina.js?v=footer-help-guides-v3"></script>
+
+    </div>
+
+    <!-- MODAL: NUEVO/EDITAR HOSPEDAJE -->
+    <div id="vModal-overlay" class="vm-overlay" aria-hidden="true">
+        <div class="vm-box" role="dialog" aria-modal="true">
+            <div class="vm-topbar"></div>
+            <div class="vm-header">
+                <h2 class="vm-title" id="vModal-title">Nuevo hospedaje</h2>
+                <button class="vm-close" id="vModal-close">&times;</button>
+            </div>
+            <div class="vm-body">
+                <div class="vm-grid">
+                    <div class="vm-field"><label class="vm-label">Nombre</label><input class="vm-input" id="vm-nombre" type="text" placeholder="Ej: Hotel El Prado" /></div>
+                    <div class="vm-field"><label class="vm-label">Tipo</label><select class="vm-input" id="vm-tipo">
+                            <option value="">Cargando tipos...</option>
+                        </select></div>
+                    <div class="vm-field"><label class="vm-label">Capacidad max. (personas)</label><input class="vm-input" id="vm-capacidad" type="number" min="1" placeholder="Ej: 4" /></div>
+                    <div class="vm-field"><label class="vm-label">Precio (/ noche)</label><input class="vm-input" id="vm-precio" type="text" placeholder="Ej: 180000" /></div>
+                    <div class="vm-field vm-field--full"><label class="vm-label">Servicios incluidos</label>
+                        <div id="vm-servicios-box" style="display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1px solid rgba(148,163,184,.25);border-radius:8px;">
+                            <span style="opacity:.6;font-size:.85rem;">Cargando servicios...</span>
+                        </div>
+                    </div>
+                    <div class="vm-field vm-field--full"><label class="vm-label">Ciudad</label><select class="vm-input" id="vm-ciudad">
+                            <option value="">Cargando ciudades...</option>
+                        </select></div>
+                    <div class="vm-field vm-field--full"><label class="vm-label">Descripcion (opcional)</label><textarea class="vm-input" id="vm-descripcion" rows="3" placeholder="Describe el hospedaje..." style="resize:vertical;"></textarea></div>
+                    <div class="vm-field vm-field--full">
+                        <label class="vm-label" for="vm-acc">Accesibilidad de este hospedaje (opcional)</label>
+                        <textarea class="vm-input" id="vm-acc" rows="4" maxlength="2000"
+                            placeholder="Describe las condiciones y apoyos disponibles para este hospedaje."
+                            style="resize:vertical;"></textarea>
+                    </div>
+                    <div class="vm-field vm-field--full">
+                        <label class="vm-label">Estado</label>
+                        <select class="vm-input" id="vm-estado">
+                            <option value="activo">Activo</option>
+                            <option value="cancelado">Inactivo</option>
+                        </select>
+                    </div>
+                    <div class="vm-field vm-field--full">
+                        <label class="vm-label">Foto de referencia (opcional)</label>
+                        <input class="vm-input" id="vm-foto" type="file" accept="image/*" style="padding:8px 12px;cursor:pointer;">
+                        <div id="vm-foto-preview" style="margin-top:8px;display:none;">
+                            <img id="vm-foto-img" src="" alt="Vista previa" style="width:100%;max-height:160px;object-fit:cover;border-radius:10px;border:1.5px solid #334155;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="vm-footer">
+                <button class="vm-btn-cancel" id="vModal-cancel">Cancelar</button>
+                <button class="vm-btn-save" id="vModal-save"><i class="fa-solid fa-floppy-disk"></i> Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: DETALLE -->
+    <div id="vDetalle-overlay" class="vm-overlay" aria-hidden="true">
+        <div class="vm-box" role="dialog" aria-modal="true">
+            <div class="vm-topbar"></div>
+            <div class="vm-header">
+                <h2 class="vm-title">Detalle del hospedaje</h2>
+                <button class="vm-close" id="vDetalle-close">&times;</button>
+            </div>
+            <div class="vm-body">
+                <div id="vDetalle-foto-wrap" style="display:none;margin-bottom:16px;">
+                    <img id="vDetalle-foto" src="" alt="Foto" style="width:100%;max-height:180px;object-fit:cover;border-radius:10px;border:1.5px solid #334155;">
+                </div>
+                <h3 id="vDetalle-nombre" style="color:var(--theme-primary-light,#a855f7);font-size:1.2rem;margin:0 0 18px 0;"></h3>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;">
+                    <div>
+                        <p style="font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#64748b;margin:0 0 4px">
+                            NOMBRE</p>
+                        <p id="vDetalle-valor-nombre" style="margin:0;font-weight:600"></p>
+                    </div>
+                    <div>
+                        <p style="font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#64748b;margin:0 0 4px">
+                            TIPO</p>
+                        <p id="vDetalle-tipo" style="margin:0;font-weight:600"></p>
+                    </div>
+                    <div>
+                        <p style="font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#64748b;margin:0 0 4px">
+                            PRECIO / NOCHE</p>
+                        <p id="vDetalle-precio" style="margin:0;font-weight:700;color:var(--theme-primary-light,#a855f7);font-size:1.1rem"></p>
+                    </div>
+                    <div>
+                        <p style="font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#64748b;margin:0 0 4px">
+                            CAPACIDAD</p>
+                        <p id="vDetalle-capacidad" style="margin:0;font-weight:600"></p>
+                    </div>
+                    <div style="grid-column:1/-1">
+                        <p style="font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#64748b;margin:0 0 4px">
+                            SERVICIOS INCLUIDOS</p>
+                        <p id="vDetalle-servicios" style="margin:0;font-weight:600"></p>
+                    </div>
+                    <div style="grid-column:1/-1">
+                        <p style="font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#64748b;margin:0 0 4px">
+                            UBICACION</p>
+                        <p id="vDetalle-ubicacion" style="margin:0;font-weight:600"></p>
+                    </div>
+                    <div style="grid-column:1/-1">
+                        <p style="font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#64748b;margin:0 0 6px">
+                            ACCESIBILIDAD</p>
+                        <div id="vDetalle-acc"></div>
+                    </div>
+                    <div>
+                        <p style="font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#64748b;margin:0 0 4px">
+                            ESTADO</p>
+                        <div id="vDetalle-estado"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="vm-footer"><button class="vm-btn-cancel" id="vDetalle-close2">Cerrar</button></div>
+        </div>
+    </div>
+
+
+    <script>
+        // SESION
+        (function() {
+            var sess = (localStorage.getItem("te_session") || sessionStorage.getItem("te_session"));
+            if (!sess) {
+                window.location.href = "../../index.html";
+                return;
+            }
+            var u = JSON.parse(sess);
+            if (u.tipo !== "empresa") {
+                window.location.href = "../../index.html";
+                return;
+            }
+            var av = document.getElementById("panelAvatar"),
+                nm = document.getElementById("panelNombre");
+            if (av) av.textContent = "EM";
+            if (nm) nm.textContent = "Cargando…";
+        })();
+
+        // DARK MODE
+        var dmBtn = document.getElementById("darkModeToggle"),
+            dmIcon = dmBtn.querySelector("i");
+
+        function applyTheme(d) {
+            document.body.classList.toggle("dark-mode", d);
+            dmIcon.className = d ? "fa-solid fa-sun" : "fa-solid fa-moon";
+            localStorage.setItem("theme", d ? "dark" : "light");
+        }
+        var st = localStorage.getItem("theme");
+        applyTheme(st ? st === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches);
+        dmBtn.addEventListener("click", function() {
+            applyTheme(!document.body.classList.contains("dark-mode"));
+        });
+
+        window.TESessionMenu.mount();
+
+        var EST_MAP = {
+            activo: '<span class="status-badge status-badge--active">Activo</span>',
+            pendiente: '<span class="status-badge status-badge--warning">Pendiente</span>',
+            cancelado: '<span class="status-badge status-badge--inactive">Cancelado</span>'
+        };
+
+        var _foto64 = "",
+            editRow = null,
+            _editId = null;
+
+        var _catalogoServicios = [];
+
+        fetch("../../hospedaje/servicios_hospedaje.php", {
+                credentials: "include"
+            })
+            .then(function(r) {
+                return r.json();
+            })
+            .then(function(res) {
+                _catalogoServicios = (res.ok && res.data) ? res.data : [];
+                var box = document.getElementById("vm-servicios-box");
+                if (!_catalogoServicios.length) {
+                    box.innerHTML = '<span style="opacity:.6;font-size:.85rem;">No hay servicios disponibles.</span>';
+                    return;
+                }
+                box.replaceChildren();
+                _catalogoServicios.forEach(function(s) {
+                    var label = document.createElement("label");
+                    label.style.cssText = "display:flex;align-items:center;gap:6px;font-size:.85rem;cursor:pointer;";
+                    var checkbox = document.createElement("input");
+                    checkbox.type = "checkbox";
+                    checkbox.className = "vm-servicio-chk";
+                    checkbox.value = s.id;
+                    label.append(checkbox, document.createTextNode(" " + s.nombre));
+                    box.appendChild(label);
+                });
+            })
+            .catch(function() {
+                document.getElementById("vm-servicios-box").innerHTML = '<span style="opacity:.6;font-size:.85rem;">No se pudieron cargar los servicios.</span>';
+            });
+
+        function marcarServicios(idsSeleccionados) {
+            var ids = idsSeleccionados || [];
+            document.querySelectorAll(".vm-servicio-chk").forEach(function(chk) {
+                chk.checked = ids.indexOf(parseInt(chk.value, 10)) !== -1;
+            });
+        }
+
+        fetch("../../datos_referencia.php?tipo=todos", {
+                credentials: "include"
+            })
+            .then(function(r) {
+                return r.json();
+            })
+            .then(function(res) {
+                var sel = document.getElementById("vm-ciudad");
+                sel.innerHTML = '<option value="">Selecciona ciudad...</option>';
+                (res.data && res.data.ciudades || []).forEach(function(c) {
+                    var o = document.createElement("option");
+                    o.value = c.id;
+                    o.textContent = c.nombre;
+                    sel.appendChild(o);
+                });
+                var selTipo = document.getElementById("vm-tipo");
+                selTipo.innerHTML = '<option value="">Selecciona tipo...</option>';
+                (res.data && res.data.tipos_hospedaje || []).forEach(function(t) {
+                    var o = document.createElement("option");
+                    o.value = t.id;
+                    o.textContent = t.nombre;
+                    selTipo.appendChild(o);
+                });
+            });
+
+        function openModal(row) {
+            editRow = row || null;
+            _editId = row ? parseInt(row.dataset.id || "0", 10) : null;
+            document.getElementById("vModal-title").textContent = row ? "Editar hospedaje" : "Nuevo hospedaje";
+            if (row) {
+                document.getElementById("vm-nombre").value = row.dataset.nombre || "";
+                var tipoSelect = document.getElementById("vm-tipo");
+                if (!Array.from(tipoSelect.options).some(function(option) { return option.value === row.dataset.tipo; })) {
+                    var tipoInactivo = new Option((row.dataset.tipo || "Tipo") + " (inactivo)", row.dataset.tipo);
+                    tipoInactivo.disabled = true;
+                    tipoSelect.add(tipoInactivo);
+                }
+                document.getElementById("vm-tipo").value = row.dataset.tipo || "";
+                document.getElementById("vm-capacidad").value = row.dataset.capacidad || "";
+                document.getElementById("vm-precio").value = row.dataset.precio || "";
+                marcarServicios(JSON.parse(row.dataset.serviciosIds || "[]"));
+                document.getElementById("vm-ciudad").value = row.dataset.idCiudad || "";
+                document.getElementById("vm-descripcion").value = row.dataset.descripcion || "";
+                document.getElementById("vm-acc").value = row.dataset.accesibilidad || "";
+                document.getElementById("vm-estado").value = row.dataset.disponible === "true" ? "activo" : "cancelado";
+                var fp = document.getElementById("vm-foto-preview"),
+                    fi = document.getElementById("vm-foto-img");
+                var fp = document.getElementById("vm-foto-preview"),
+                    fi = document.getElementById("vm-foto-img");
+                if (row.dataset.imgUrl) {
+                    fi.src = row.dataset.imgUrl;
+                    _foto64 = "";
+                    fp.style.display = "block";
+                } else {
+                    fp.style.display = "none";
+                    fi.src = "";
+                    _foto64 = "";
+                }
+            } else {
+                ["vm-nombre", "vm-precio", "vm-descripcion"].forEach(function(id) {
+                    document.getElementById(id).value = "";
+                });
+                marcarServicios([]);
+                document.getElementById("vm-capacidad").value = "";
+                document.getElementById("vm-tipo").selectedIndex = 0;
+                document.getElementById("vm-ciudad").selectedIndex = 0;
+                document.getElementById("vm-acc").value = "";
+                document.getElementById("vm-estado").value = "activo";
+                document.getElementById("vm-foto").value = "";
+                document.getElementById("vm-foto-preview").style.display = "none";
+                document.getElementById("vm-foto-img").src = "";
+                _foto64 = "";
+            }
+            window.TEPanelModals.open("#vModal-overlay");
+            window.TEUI.markClean(document.querySelector("#vModal-overlay .vm-box"));
+        }
+
+        function closeModal() {
+            window.TEPanelModals.close("#vModal-overlay");
+            editRow = null;
+            _editId = null;
+            document.getElementById("vm-foto").value = "";
+            document.getElementById("vm-foto").value = "";
+            document.getElementById("vm-foto-preview").style.display = "none";
+            document.getElementById("vm-foto-img").src = "";
+            _foto64 = "";
+        }
+        document.getElementById("vm-foto").addEventListener("change", function(e) {
+            var file = e.target.files[0];
+            if (!file) return;
+            var r = new FileReader();
+            r.onload = function(ev) {
+                _foto64 = ev.target.result;
+                document.getElementById("vm-foto-img").src = _foto64;
+                document.getElementById("vm-foto-preview").style.display = "block";
+            };
+            r.readAsDataURL(file);
+        });
+        document.getElementById("btn-nuevo").addEventListener("click", function() {
+            openModal(null);
+        });
+        window.TEPanelModals.bindDiscardClose(
+            "#vModal-overlay",
+            ["#vModal-close", "#vModal-cancel"],
+            closeModal
+        );
+
+        document.getElementById("vModal-save").addEventListener("click", function() {
+            var nombre = document.getElementById("vm-nombre").value.trim();
+            var tipo = document.getElementById("vm-tipo").value;
+            var precioRaw = document.getElementById("vm-precio").value.trim().replace(/[^0-9]/g, "");
+            var cap = parseInt(document.getElementById("vm-capacidad").value || "0", 10);
+            var idCiudad = document.getElementById("vm-ciudad").value;
+            var estVal = document.getElementById("vm-estado").value;
+            if (!nombre || !tipo || !precioRaw || !cap || !idCiudad) {
+                window.TEUI.toast("Completa: nombre, tipo, ciudad, precio y capacidad.", "error");
+                return;
+            }
+            var payload = {
+                nombre: nombre,
+                tipo: tipo,
+                id_ciudad: idCiudad,
+                descripcion: document.getElementById("vm-descripcion").value.trim(),
+                precio_noche: parseInt(precioRaw, 10),
+                servicios_ids: Array.prototype.slice.call(document.querySelectorAll(".vm-servicio-chk:checked")).map(function(chk) {
+                    return parseInt(chk.value, 10);
+                }),
+                accesibilidad: document.getElementById("vm-acc").value.trim(),
+                capacidad_max: cap,
+                disponible: estVal === "activo"
+            };
+            var _fotoFile = document.getElementById("vm-foto").files[0];
+
+            function _doSave(imgUrl) {
+                payload.img_url = imgUrl || null;
+                if (_editId) payload.id = _editId;
+                var btn = document.getElementById("vModal-save");
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Guardando...';
+                fetch("../../hospedaje/crear.php", {
+                        method: "POST",
+                        credentials: "include",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(payload)
+                    })
+                    .then(function(r) {
+                        return r.json();
+                    })
+                    .then(function(res) {
+                        if (!res.ok) {
+                            window.TEUI.toast(res.error || "No se pudo guardar el hospedaje.", "error");
+                            return;
+                        }
+                        cargarHospedajes();
+                        window.TEUI.toast(_editId ? "Hospedaje actualizado correctamente." : "Hospedaje guardado correctamente.");
+                        closeModal();
+                    })
+                    .catch(function() {
+                        window.TEUI.toast("No se pudo conectar para guardar el hospedaje.", "error");
+                    })
+                    .finally(function() {
+                        btn.disabled = false;
+                        btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Guardar';
+                    });
+            }
+            var _imgActual = document.getElementById("vm-foto-img").src;
+            var _imgUrl = _imgActual.includes("uploads/") ? _imgActual.replace(/.*uploads\//, "uploads/") : null;
+            if (_fotoFile) {
+                var fd = new FormData();
+                fd.append("imagen", _fotoFile);
+                fetch("../../subir_imagen.php", {
+                        method: "POST",
+                        credentials: "include",
+                        body: fd
+                    })
+                    .then(function(r) {
+                        return r.json();
+                    })
+                    .then(function(res) {
+                        _doSave(res.ok ? res.url : _imgUrl);
+                    })
+                    .catch(function() {
+                        _doSave(_imgUrl);
+                    });
+            } else {
+                _doSave(_imgUrl);
+            }
+        });
+
+        async function openDel(row) {
+            var id = parseInt(row.dataset.id || "0", 10);
+            var nombre = row.querySelectorAll("td")[0].textContent.trim();
+            if (!id) return;
+
+            await window.TEUI.confirmDelete({
+                title: "Eliminar hospedaje",
+                message: '¿Quieres eliminar "' + nombre + '"? Esta acción no se puede deshacer.',
+                endpoint: "../../hospedaje/eliminar.php",
+                payload: { id: id },
+                button: row.querySelector(".btn-tbl-del"),
+                successMessage: "Hospedaje eliminado correctamente.",
+                errorMessage: "No se pudo eliminar el hospedaje.",
+                connectionError: "No se pudo conectar para eliminar el hospedaje.",
+                logMessage: "Error eliminando el hospedaje:",
+                onSuccess: cargarHospedajes
+            });
+        }
+
+        function openDetalle(row) {
+            var cells = row.querySelectorAll("td");
+            var nombre = cells[0].textContent.trim();
+            document.getElementById("vDetalle-nombre").textContent = "Hospedaje: " + nombre;
+            document.getElementById("vDetalle-valor-nombre").textContent = nombre;
+            document.getElementById("vDetalle-tipo").textContent = row.dataset.tipo || "--";
+            document.getElementById("vDetalle-precio").textContent = "$" + Number(row.dataset.precio || 0).toLocaleString("es-CO") + " / noche";
+            document.getElementById("vDetalle-capacidad").textContent = row.dataset.capacidad || "--";
+            document.getElementById("vDetalle-servicios").textContent = row.dataset.servicios || "--";
+            document.getElementById("vDetalle-ubicacion").textContent = row.dataset.ciudad || "--";
+            document.getElementById("vDetalle-acc").textContent = row.dataset.accesibilidad || "Sin información agregada.";
+            document.getElementById("vDetalle-estado").innerHTML = cells[4].innerHTML;
+            var fw = document.getElementById("vDetalle-foto-wrap"),
+                fi = document.getElementById("vDetalle-foto");
+            if (row.dataset.imgUrl) {
+                fi.src = row.dataset.imgUrl;
+                fw.style.display = "block";
+            } else {
+                fw.style.display = "none";
+            }
+            window.TEPanelModals.open("#vDetalle-overlay");
+        }
+
+        window.TEPanelModals.bindClose("#vDetalle-overlay", ["#vDetalle-close", "#vDetalle-close2"], "Detalle");
+        document.getElementById("tabla-servicios").addEventListener("click", function(e) {
+            var row = e.target.closest("tr");
+            if (!row) return;
+            if (e.target.closest(".btn-tbl-view")) openDetalle(row);
+            if (e.target.closest(".btn-tbl-edit")) openModal(row);
+            if (e.target.closest(".btn-tbl-del")) openDel(row);
+        });
+
+        var hospedajes = [];
+        var paginaActual = 1;
+        var tamanioPagina = 10;
+
+        function renderPaginaHospedajes() {
+            var tbody = document.getElementById("tabla-servicios");
+            tbody.replaceChildren();
+            if (!hospedajes.length) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px;color:#94a3b8">Aun no has publicado hospedajes.</td></tr>';
+            } else {
+                var inicio = (paginaActual - 1) * tamanioPagina;
+                hospedajes.slice(inicio, inicio + tamanioPagina).forEach(function(item) {
+                    tbody.appendChild(renderFila(item));
+                });
+            }
+
+            var pagination = window.TourismEasyPagination.render({
+                selector: "#serviciosPaginacion",
+                currentPage: paginaActual,
+                totalItems: hospedajes.length,
+                pageSize: tamanioPagina,
+                label: "Mostrando",
+                onPageChange: function(page) {
+                    paginaActual = page;
+                    renderPaginaHospedajes();
+                }
+            });
+            if (pagination) paginaActual = pagination.currentPage;
+        }
+
+        function actualizarContador() {
+            document.getElementById("statPublicados").textContent = hospedajes.length;
+        }
+
+        // PRECIO PROMEDIO POR NOCHE
+        function actualizarPrecioPromedio(data) {
+            var el = document.getElementById("statPrecioPromedio");
+            if (!el) return;
+            if (!data || !data.length) {
+                el.textContent = "—";
+                return;
+            }
+            var suma = data.reduce(function(acc, item) {
+                return acc + (Number(item.precio_noche) || 0);
+            }, 0);
+            var promedio = Math.round(suma / data.length);
+            el.textContent = "$" + promedio.toLocaleString("es-CO");
+        }
+
+        // Estadísticas adicionales de disponibilidad y precios.
+        function actualizarStatsExtra(data) {
+            var elActivos = document.getElementById("statActivos");
+            var elCaroNum = document.getElementById("statPrecioCaro");
+            var elCaroLabel = document.getElementById("statPrecioCaroLabel");
+            var elBaratoNum = document.getElementById("statPrecioBarato");
+            var elBaratoLabel = document.getElementById("statPrecioBaratoLabel");
+
+            if (elActivos) {
+                elActivos.textContent = (data || []).filter(function(item) {
+                    return !!item.disponible;
+                }).length;
+            }
+
+            if (!data || !data.length) {
+                if (elCaroNum) elCaroNum.textContent = "—";
+                if (elCaroLabel) elCaroLabel.textContent = "Más caro / noche";
+                if (elBaratoNum) elBaratoNum.textContent = "—";
+                if (elBaratoLabel) elBaratoLabel.textContent = "Más barato / noche";
+                return;
+            }
+
+            // Precio más caro / más barato por noche
+            var ordenPorPrecio = data.slice().sort(function(a, b) {
+                return (Number(b.precio_noche) || 0) - (Number(a.precio_noche) || 0);
+            });
+            var caro = ordenPorPrecio[0];
+            var barato = ordenPorPrecio[ordenPorPrecio.length - 1];
+            if (elCaroNum) elCaroNum.textContent = "$" + Number(caro.precio_noche || 0).toLocaleString("es-CO");
+            if (elCaroLabel) elCaroLabel.textContent = "Más caro: " + (caro.nombre || "");
+            if (elBaratoNum) elBaratoNum.textContent = "$" + Number(barato.precio_noche || 0).toLocaleString("es-CO");
+            if (elBaratoLabel) elBaratoLabel.textContent = "Más barato: " + (barato.nombre || "");
+        }
+
+        function escapeHtml(value) {
+            return String(value == null ? "" : value).replace(/[&<>\"']/g, function(char) {
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    "\"": "&quot;",
+                    "'": "&#39;"
+                }[char];
+            });
+        }
+
+        function renderFila(item) {
+            var tr = document.createElement("tr");
+            tr.dataset.id = item.id || "";
+            tr.dataset.nombre = item.nombre || "";
+            tr.dataset.tipo = item.tipo || "";
+            tr.dataset.idCiudad = item.id_ciudad || "";
+            tr.dataset.ciudad = item.ciudad || "";
+            tr.dataset.precio = item.precio_noche || "";
+            tr.dataset.capacidad = item.capacidad_max || "";
+            tr.dataset.servicios = item.servicios_txt || "";
+            tr.dataset.serviciosIds = JSON.stringify((item.servicios || []).map(function(s) {
+                return s.id;
+            }));
+            tr.dataset.accesibilidad = item.accesibilidad || "";
+            tr.dataset.acc = item.accesibilidad || "";
+            tr.dataset.descripcion = item.descripcion || "";
+            tr.dataset.disponible = item.disponible ? "true" : "false";
+            tr.dataset.imgUrl = item.img_url || "";
+            var dispHtml = item.disponible ? '<span class="estado-activo">Activo</span>' : '<span class="estado-cancelado">Inactivo</span>';
+            tr.innerHTML = "<td><strong>" + escapeHtml(item.nombre || "") + "</strong></td><td>" + escapeHtml(item.tipo || "") + "</td><td>" + escapeHtml(item.ciudad || "") + "</td><td><strong class='precio-purple'>$" + Number(item.precio_noche || 0).toLocaleString("es-CO") + "</strong></td><td>" + dispHtml + "</td><td><div class='table-actions'><button class='btn-tbl-view' title='Ver detalle'><i class='fa-solid fa-eye'></i></button><button class='btn-tbl-edit'><i class='fa-solid fa-pen'></i></button><button class='btn-tbl-del'><i class='fa-solid fa-trash'></i></button></div></td>";
+            return tr;
+        }
+
+        function cargarHospedajes() {
+            var tbody = document.getElementById("tabla-servicios");
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px;color:#94a3b8"><i class="fa-solid fa-spinner fa-spin"></i> Cargando...</td></tr>';
+            fetch("../../hospedaje/listar.php?panel=1", {
+                    credentials: "include",
+                    cache: "no-store"
+                })
+                .then(function(r) {
+                    if (!r.ok) throw new Error("El servidor respondió con HTTP " + r.status);
+                    return r.json();
+                })
+                .then(function(res) {
+                    if (!res.ok || !Array.isArray(res.data)) {
+                        throw new Error(res.error || "No se recibieron los hospedajes.");
+                    }
+                    hospedajes = res.data;
+                    paginaActual = Math.min(paginaActual, Math.max(1, Math.ceil(hospedajes.length / tamanioPagina)));
+                    renderPaginaHospedajes();
+                    actualizarContador();
+                    actualizarPrecioPromedio(res.data);
+                    actualizarStatsExtra(res.data);
+                })
+                .catch(function(error) {
+                    console.error("No se pudieron cargar los hospedajes:", error);
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#ef4444;padding:24px">Error al cargar. Recarga la pagina.</td></tr>';
+                    ["statPublicados", "statPrecioPromedio", "statActivos", "statPrecioCaro", "statPrecioBarato"].forEach(function(id) {
+                        var element = document.getElementById(id);
+                        if (element) element.textContent = "No disponible";
+                    });
+                });
+        }
+        cargarHospedajes();
+    </script>
+    <script src="../../componentes/reportes/panel-metricas-clics.js?v=click-metrics-v2"></script>
+    <script src="../../js/empresas/encabezado_perfil_empresa.js"></script>
+    <script src="../../js/administracion/metricas_clics.js"></script>
+    <script src="../../componentes/asistente/agente-ia.js?v=private-chat-memory-v3"></script>
+    <script src="../../menu_accesibilidad/menu.js?v=editorial-v3"></script>
+</body>
+
+</html>

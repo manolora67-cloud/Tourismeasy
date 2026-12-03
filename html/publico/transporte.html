@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="../../js/acceso/control_tiempo_sesion.js?v=secure-session-v4"></script>
+    <title>Transporte turístico en Santander | TourismEasy</title>
+    <meta name="description" content="Consulta servicios y rutas de transporte para recorrer Santander. Explora las opciones publicadas por empresas locales." />
+    <link rel="canonical" href="https://www.adsoserver.site/Tourismeasy/html/publico/transporte.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TourismEasy" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content="Transporte turístico en Santander | TourismEasy" />
+    <meta property="og:description" content="Consulta servicios y rutas de transporte para recorrer Santander. Explora las opciones publicadas por empresas locales." />
+    <meta property="og:url" content="https://www.adsoserver.site/Tourismeasy/html/publico/transporte.html" />
+    <meta property="og:image" content="https://www.adsoserver.site/Tourismeasy/img/web/ban_transporte.jpg" />
+    <meta property="og:image:alt" content="Servicios de transporte turístico en Santander" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Transporte turístico en Santander | TourismEasy" />
+    <meta name="twitter:description" content="Consulta servicios y rutas de transporte para recorrer Santander. Explora las opciones publicadas por empresas locales." />
+    <meta name="twitter:image" content="https://www.adsoserver.site/Tourismeasy/img/web/ban_transporte.jpg" />
+    <meta name="twitter:image:alt" content="Servicios de transporte turístico en Santander" />
+    <link rel="stylesheet" href="../../css/general/estilos_globales.css?v=footer-cookie-settings-v6">
+    <link rel="stylesheet" href="../../css/acceso/autenticacion.css?v=admin-menu-icons-v1">
+    <link rel="stylesheet" href="../../css/servicios/transporte.css?v=company-card-buttons-v2">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="../../css/acceso/captcha.css">
+    <link rel="stylesheet" href="../../css/interfaz/asistente_ia.css?v=editorial-v1" />
+    <link rel="stylesheet" href="../../componentes/servicios/modal-empresa.css?v=company-modal-layout-v2" />
+    <link rel="icon" type="image/png" href="../../img/TURISMEASY.png">
+    <script src="../../componentes/interfaz/utilidades-interfaz.js?v=ui-dialog-focus-v1"></script>
+    <link rel="stylesheet" href="../../css/general/estilo_editorial.css?v=editorial-v2" />
+</head>
+
+<body>
+    <!-- NAVBAR: se rellena solo con componentes/navegacion/barra-navegacion.js -->
+    <div id="site-navbar" data-context="subpage" data-active="transporte"></div>
+
+    <main>
+        <section class="module-hero">
+            <h1 class="module-title">Transporte Disponible</h1>
+            <p class="module-subtitle">Encuentra las mejores rutas terrestres para moverte por Santander.</p>
+        </section>
+
+        <div class="search-container">
+            <div class="search-group">
+                <label for="tOrigen">Origen</label>
+                <select id="tOrigen">
+                    <option value="">Cualquier origen</option>
+                </select>
+            </div>
+            <div class="search-group">
+                <label for="tDestino">Destino</label>
+                <select id="tDestino">
+                    <option value="">Cualquier destino</option>
+                </select>
+            </div>
+            <div class="search-group">
+                <label for="tFecha">Fecha</label>
+                <input type="date" id="tFecha">
+            </div>
+            <div class="search-group">
+                <label for="tClase">Clase de servicio</label>
+                <select id="tClase">
+                    <option value="">Todas las clases</option>
+                </select>
+            </div>
+            <div class="search-actions">
+                <button class="btn-buscar" id="btnBuscarTransporte" type="button">Buscar Transporte</button>
+                <button class="btn-limpiar" id="btnLimpiarTransporte" type="button">Limpiar filtros</button>
+            </div>
+        </div>
+
+        <div class="transporte-status" id="transporteStatus"
+            role="status" aria-live="polite"
+            style="display:none; max-width:1200px; margin:0 auto 16px; padding:0 24px;">
+            <p class="transporte-status-text" id="transporteStatusText"></p>
+        </div>
+        <div class="transporte-empty" id="transporteEmpty"
+            style="display:none; max-width:1200px; margin:0 auto 60px; padding:0 24px;">
+            <div class="transporte-empty-box">
+                <i class="fa-solid fa-bus-slash"></i>
+                <h3>No encontramos rutas</h3>
+                <p>No hay transporte disponible para la ruta seleccionada. Intenta con otro origen o destino.</p>
+                <button class="btn-buscar" onclick="resetBusqueda()">Ver todo el transporte</button>
+            </div>
+        </div>
+
+        <div class="results-grid" id="resultsGrid">
+        </div>
+        <nav class="transporte-pagination" id="transportePagination" aria-label="Paginación de rutas" hidden>
+            <button type="button" id="transportePreviousPage" aria-label="Página anterior">Anterior</button>
+            <span id="transportePageSummary" aria-live="polite"></span>
+            <button type="button" id="transporteNextPage" aria-label="Página siguiente">Siguiente</button>
+        </nav>
+    </main>
+
+    <!-- ================================================
+     MODAL DETALLES DE TRANSPORTE (propio de esta página)
+     ================================================ -->
+    <div id="transporte-detalle-overlay" class="vd-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="vd-titulo" tabindex="-1">
+        <div class="vd-box">
+            <button class="vd-cerrar" id="vd-cerrar" type="button" aria-label="Cerrar">&times;</button>
+            <img class="vd-img" id="vd-img" src="" alt="">
+            <div class="vd-body">
+                <h2 class="vd-titulo" id="vd-titulo"></h2>
+                <div class="vd-info-grid">
+                    <div class="vd-info-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <span class="vd-label">Origen</span>
+                            <span class="vd-val" id="vd-origen"></span>
+                        </div>
+                    </div>
+                    <div class="vd-info-item">
+                        <i class="fa-solid fa-flag-checkered"></i>
+                        <div>
+                            <span class="vd-label">Destino</span>
+                            <span class="vd-val" id="vd-destino"></span>
+                        </div>
+                    </div>
+                    <div class="vd-info-item">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <div>
+                            <span class="vd-label">Fecha de salida</span>
+                            <span class="vd-val" id="vd-fecha"></span>
+                        </div>
+                    </div>
+                    <div class="vd-info-item">
+                        <i class="fa-solid fa-clock"></i>
+                        <div>
+                            <span class="vd-label">Hora de salida</span>
+                            <span class="vd-val" id="vd-hora"></span>
+                        </div>
+                    </div>
+                    <div class="vd-info-item">
+                        <i class="fa-solid fa-building"></i>
+                        <div>
+                            <span class="vd-label">Empresa</span>
+                            <span class="vd-val" id="vd-empresa"></span>
+                        </div>
+                    </div>
+                    <div class="vd-info-item">
+                        <i class="fa-solid fa-crown"></i>
+                        <div>
+                            <span class="vd-label">Clase de servicio</span>
+                            <span class="vd-val" id="vd-clase"></span>
+                        </div>
+                    </div>
+                    <div class="vd-info-item vd-info-full">
+                        <i class="fa-solid fa-wheelchair"></i>
+                        <div>
+                            <span class="vd-label">Accesibilidad</span>
+                            <span class="vd-val" id="vd-accesibilidad"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="vd-footer">
+                    <span class="vd-precio" id="vd-precio"></span>
+                    <a class="vd-whatsapp" id="vd-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-whatsapp"></i> Escribir por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER: se rellena solo con componentes/navegacion/pie-pagina.js -->
+    <div id="site-footer"></div>
+
+    <!-- ==== COMPONENTES GLOBALES (mismo orden que index.html) ==== -->
+    <script src="../../componentes/navegacion/barra-navegacion.js?v=accessible-menu-v1"></script>
+    <script src="../../componentes/navegacion/boton-acceder.js"></script>
+    <script src="../../componentes/navegacion/alternar-modo-oscuro.js"></script>
+    <script src="../../componentes/navegacion/pie-pagina.js?v=footer-help-guides-v3"></script>
+
+    <!-- ==== SCRIPTS PROPIOS DE ESTA PÁGINA ==== -->
+
+    <script src="../../js/acceso/captcha.js"></script>
+    <script src="../../js/acceso/autenticacion.js?v=secure-client-session-v3"></script>
+    <script src="../../componentes/asistente/agente-ia.js?v=private-chat-memory-v3"></script>
+    <script src="../../js/interfaz/cache_catalogos.js?v=background-refresh-v1"></script>
+    <script src="../../js/interfaz/imagen_cloudinary.js?v=cloudinary-delivery-v1"></script>
+    <script src="../../componentes/servicios/modal-empresa.js"></script>
+    <script src="../../js/servicios/transporte.js?v=transporte-dialog-focus-v1"></script>
+    <script src="../../js/interfaz/registrar_clic_whatsapp.js"></script>
+
+    <script src="../../menu_accesibilidad/menu.js?v=editorial-v3"></script>
+</body>
+
+</html>

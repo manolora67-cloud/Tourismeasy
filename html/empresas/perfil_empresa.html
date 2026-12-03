@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="../../js/acceso/control_tiempo_sesion.js?v=secure-session-v4"></script>
+    <title>Perfil Empresa - TourismEasy</title>
+    <link rel="stylesheet" href="../../css/general/estilos_globales.css?v=session-widget-mobile-v1" />
+    <link rel="stylesheet" href="../../css/acceso/autenticacion.css?v=session-widget-mobile-v2" />
+    <link rel="stylesheet" href="../../css/empresas/panel_empresa.css?v=company-description-layout-v2" />
+    <link rel="stylesheet" href="../../css/interfaz/asistente_ia.css?v=editorial-v1" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="icon" type="image/png" href="../../img/TURISMEASY.png">
+    <script src="../../componentes/interfaz/utilidades-interfaz.js?v=ui-feedback-v6"></script>
+    <script src="../../componentes/navegacion/menu-sesion.js?v=session-menu-v4"></script>
+    <link rel="stylesheet" href="../../css/general/estilo_editorial.css?v=editorial-v2" />
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="javascript:location.reload()" class="nav-logo">
+                <img src="../../img/TURISMEASY.png" alt="Logo" class="logo-img" />
+                <span class="logo-text">TOURISMEASY</span>
+            </a>
+            <span class="panel-navbar-label"><i class="fa-solid fa-bus"></i> Panel de Transporte</span>
+            <div class="nav-slot">
+                <div id="sessionWidgetSlot" data-role="empresa" data-root="../../" data-active="perfil"></div>
+                <button class="btn-dark-mode" id="darkModeToggle">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pu-main">
+        <div class="pu-container">
+            <!-- ── SIDEBAR ── -->
+            <aside class="pu-sidebar">
+                <div class="pu-sidebar-avatar" id="sidebarAvatar">AV</div>
+                <div class="pu-sidebar-nombre" id="sidebarNombre">Cargando empresa…</div>
+                <div class="pu-sidebar-tipo">
+                    <i class="fa-solid fa-bus"></i> Transporte
+                </div>
+
+                <nav class="pu-sidebar-nav">
+                    <a href="panel_transporte.html" class="pu-nav-item" id="sidebarMiPanel"><i
+                            class="fa-solid fa-chart-line"></i> Mi Panel</a>
+                    <a href="perfil_empresa.html" class="pu-nav-item active"><i class="fa-solid fa-user"></i> Mi
+                        Perfil</a>
+                    <a href="configuracion_empresa.html" class="pu-nav-item"><i class="fa-solid fa-gear"></i> Configuración</a>
+                </nav>
+
+                <!-- Estado verificación -->
+                <div class="pe-sidebar-bloque pe-sidebar-bloque--verde">
+                    <p class="pe-sidebar-bloque__titulo pe-sidebar-bloque__titulo--verde">
+                        <i class="fa-solid fa-circle-check"></i> Estado de la empresa
+                    </p>
+                    <ul class="pe-sidebar-checks">
+                        <li class="pe-sidebar-check">
+                            <i class="fa-solid fa-circle-info" id="empresaEstadoIcono"></i>
+                            Estado de la cuenta: <span id="empresaEstado">Consultando...</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Actividad reciente -->
+                <div class="pe-sidebar-bloque pe-sidebar-bloque--purple">
+                    <p class="pe-sidebar-bloque__titulo pe-sidebar-bloque__titulo--purple">
+                        <i class="fa-solid fa-clock-rotate-left"></i> Actividad reciente
+                    </p>
+                    <div class="pe-actividad" data-company-recent-activity>
+                        <div class="pe-actividad-item">
+                            <div><p class="pe-actividad-titulo">Cargando actividad real…</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pu-nav-logout-wrapper">
+                    <a href="#" class="pu-nav-item pu-nav-danger" id="sidebarLogout">
+                        <i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
+                    </a>
+                </div>
+            </aside>
+
+            <!-- ── CONTENIDO ── -->
+            <div class="pu-content">
+                <div class="pu-page-header">
+                    <h1><i class="fa-solid fa-user"></i> Perfil de Empresa</h1>
+                    <button class="pu-btn-edit" id="btnEditPerfil">
+                        <i class="fa-solid fa-pen"></i> Editar perfil
+                    </button>
+                </div>
+                <div class="pu-card" id="perfilError" role="alert" hidden></div>
+                <dialog class="pe-profile-dialog" id="modalEditarPerfilEmpresa" aria-labelledby="tituloEditarPerfilEmpresa">
+                    <div class="pe-profile-dialog__header">
+                        <div>
+                            <h2 id="tituloEditarPerfilEmpresa">Editar perfil de empresa</h2>
+                            <p>NIT: <strong id="editarPerfilNit">Cargando...</strong> (no se puede cambiar)</p>
+                        </div>
+                        <button class="pe-profile-dialog__close" id="btnCerrarEditarPerfil" type="button"
+                            aria-label="Cerrar">&times;</button>
+                    </div>
+                    <p class="pe-profile-dialog__notice" id="limiteEdicionPerfil"></p>
+                    <form id="formEditarPerfilEmpresa">
+                        <label>
+                            Razón social
+                            <input id="editarPerfilNombre" name="nombre" type="text" minlength="2" maxlength="50"
+                                autocomplete="organization" required>
+                        </label>
+                        <label>
+                            Correo institucional
+                            <input id="editarPerfilEmailInstitucional" name="email_institucional" type="email"
+                                maxlength="254" autocomplete="email" required>
+                        </label>
+                        <label>
+                            Correo de acceso
+                            <input id="editarPerfilEmailAcceso" name="email_acceso" type="email" maxlength="254"
+                                autocomplete="username" required>
+                        </label>
+                        <label>
+                            Teléfono de contacto
+                            <input id="editarPerfilContacto" name="contacto" type="tel" maxlength="16"
+                                pattern="\+?[0-9]{7,15}" autocomplete="tel" required>
+                        </label>
+                        <label>
+                            Descripción de la empresa
+                            <textarea id="editarPerfilDescripcion" name="descripcion" rows="4" maxlength="1000"
+                                placeholder="Cuéntales a los visitantes sobre tu empresa."></textarea>
+                            <small>Se mostrará en “Ver empresa” desde todas tus publicaciones.</small>
+                        </label>
+                        <label>
+                            Municipio
+                            <select id="editarPerfilCiudad" name="id_ciudad" required>
+                                <option value="">Selecciona un municipio</option>
+                            </select>
+                        </label>
+                        <div class="pe-profile-dialog__status" id="estadoFormularioPerfil" role="status" hidden></div>
+                        <div class="pe-profile-dialog__actions">
+                            <button class="pu-btn-secondary" id="btnCancelarEditarPerfil" type="button">Cancelar</button>
+                            <button class="pu-btn-primary" id="btnGuardarEditarPerfil" type="submit">Guardar cambios</button>
+                        </div>
+                    </form>
+                </dialog>
+
+                <!-- Datos rápidos -->
+                <div class="pu-card">
+                    <div class="pu-perfil-datos-grid">
+                        <div class="pu-field pu-field--col">
+                            <span class="pu-field-label">Empresa</span>
+                            <span class="pu-field-val" id="perfilNombreResumen">Cargando...</span>
+                        </div>
+                        <div class="pu-field pu-field--col">
+                            <span class="pu-field-label">NIT</span>
+                            <span class="pu-field-val" id="perfilNitResumen">Cargando...</span>
+                        </div>
+                        <div class="pu-field pu-field--col">
+                            <span class="pu-field-label">Ciudad</span>
+                            <span class="pu-field-val" id="perfilCiudad">Cargando...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Datos empresa -->
+                <div class="pu-card">
+                    <h3 class="pu-card-title">
+                        <i class="fa-solid fa-info-circle"></i> Datos de la empresa
+                    </h3>
+                    <div class="pu-field-list">
+                        <div class="pu-field">
+                            <span class="pu-field-label">Razón social</span><span
+                                class="pu-field-val" id="perfilNombre">Cargando...</span>
+                        </div>
+                        <div class="pu-field">
+                            <span class="pu-field-label">NIT</span><span class="pu-field-val"
+                                id="perfilNit">Cargando...</span>
+                        </div>
+                        <div class="pu-field">
+                            <span class="pu-field-label">Correo institucional</span><span class="pu-field-val"
+                                id="perfilCorreoInstitucional">Cargando...</span>
+                        </div>
+                        <div class="pu-field">
+                            <span class="pu-field-label">Correo de acceso</span><span class="pu-field-val"
+                                id="perfilCorreoAcceso">Cargando...</span>
+                        </div>
+                        <div class="pu-field">
+                            <span class="pu-field-label">Teléfono de contacto</span><span class="pu-field-val"
+                                id="perfilContacto">Cargando...</span>
+                        </div>
+                        <div class="pu-field pu-field--description">
+                            <span class="pu-field-label">Descripción</span><span class="pu-field-val"
+                                id="perfilDescripcion">Cargando...</span>
+                        </div>
+                        <div class="pu-field">
+                            <span class="pu-field-label">Ciudad</span><span class="pu-field-val"
+                                id="infoCiudad">Cargando...</span>
+                        </div>
+                        <div class="pu-field">
+                            <span class="pu-field-label">Sector</span><span class="pu-field-val"
+                                id="perfilSector">Cargando...</span>
+                        </div>
+                        <div class="pu-field">
+                            <span class="pu-field-label">Aliada desde</span><span class="pu-field-val"
+                                id="perfilFechaRegistro">Cargando...</span>
+                        </div>
+                        <div class="pu-field">
+                            <span class="pu-field-label">Estado de la cuenta</span><span class="pu-field-val"
+                                id="perfilEstado">Cargando...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estadísticas -->
+                <div class="pu-card">
+                    <h3 class="pu-card-title">
+                        <i class="fa-solid fa-chart-simple"></i> Estadísticas de la empresa
+                    </h3>
+                    <div class="pu-stats-row pu-stats-row--empresa">
+                        <div class="pu-stat">
+                            <span class="pu-stat-num" id="statEmpresaActivos">Cargando…</span>
+                            <span class="pu-stat-label" id="statEmpresaActivosLabel">Servicios activos</span>
+                        </div>
+                        <div class="pu-stat">
+                            <span class="pu-stat-num" id="statEmpresaTotal">Cargando…</span>
+                            <span class="pu-stat-label" id="statEmpresaTotalLabel">Servicios registrados</span>
+                        </div>
+                        <div class="pu-stat">
+                            <span class="pu-stat-num" id="statEmpresaWhatsApp">Cargando…</span>
+                            <span class="pu-stat-label">Clics de WhatsApp (últimos 30 días)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <div id="site-footer"></div>
+    <script src="../../componentes/navegacion/pie-pagina.js?v=footer-help-guides-v3"></script>
+    <script src="../../js/empresas/actividad_reciente_empresa.js?v=real-company-activity-v1"></script>
+    <script>
+        (function () {
+            // ── 1. VERIFICAR SESIÓN ───────────────────────────────────────────────
+            var sess = (localStorage.getItem("te_session") || sessionStorage.getItem("te_session"));
+            if (!sess) {
+                window.location.href = "../../index.html";
+                return;
+            }
+            var u = JSON.parse(sess);
+            if (u.tipo !== "empresa") {
+                window.location.href = "../../index.html";
+                return;
+            }
+
+            // ── 2. AVATAR Y NOMBRE EN SIDEBAR ────────────────────────────────────
+            var av = document.getElementById("sidebarAvatar");
+            var nm = document.getElementById("sidebarNombre");
+            if (av) av.textContent = "EM";
+
+            // ── 3. MAPAS POR TIPO DE SERVICIO ────────────────────────────────────
+            var NORM_SERVICIO = {
+                "viajes": "transporte",
+                "transporte": "transporte",
+                "hospedaje": "hospedaje",
+                "planes": "planes",
+                "planes turísticos": "planes",
+                "todos los servicios": "todo",
+                "todo": "todo"
+            };
+            var SECTOR_LABEL = {
+                "transporte": "Transporte",
+                "hospedaje": "Hospedaje",
+                "planes": "Planes turísticos",
+                "todo": "Servicios turísticos"
+            };
+            var SECTOR_ICONO = {
+                "transporte": "fa-bus",
+                "hospedaje": "fa-hotel",
+                "planes": "fa-map-location-dot",
+                "todo": "fa-star"
+            };
+            // Ícono del sidebar tipo empresa
+            var SIDEBAR_ICONO = {
+                "transporte": "fa-bus",
+                "hospedaje": "fa-hotel",
+                "planes": "fa-map-location-dot",
+                "todo": "fa-star"
+            };
+            var servicioInicial = NORM_SERVICIO[String(u.tipoServicio || "transporte").toLowerCase()] || "transporte";
+            var etiquetaInicial = SECTOR_LABEL[servicioInicial] || "Transporte";
+            var tipoInicial = document.querySelector(".pu-sidebar-tipo");
+            var navbarInicial = document.querySelector(".panel-navbar-label");
+            if (tipoInicial) {
+                tipoInicial.innerHTML = '<i class="fa-solid ' + (SIDEBAR_ICONO[servicioInicial] || "fa-bus") + '"></i> ' + etiquetaInicial;
+            }
+            if (navbarInicial) {
+                navbarInicial.innerHTML = '<i class="fa-solid ' + (SECTOR_ICONO[servicioInicial] || "fa-bus") + '"></i> Panel de ' + etiquetaInicial;
+            }
+            var empresaActual = null;
+            var perfilEditable = false;
+
+            // ── 4. CARGAR DATOS DESDE LA BD ──────────────────────────────────────
+            var perfilUrl = new URL("../../soli_empresas/get_perfil_empresa.php", window.location.href);
+            fetch(perfilUrl, {
+                    credentials: "include",
+                    cache: "no-store"
+                })
+                .then(function (r) {
+                    if (!r.ok) throw new Error("El servidor respondió con HTTP " + r.status);
+                    return r.json();
+                })
+                .then(function (data) {
+                    if (!data.ok || !data.empresa) {
+                        throw new Error(data.error || "No se recibieron los datos de la empresa.");
+                    }
+                    rellenarPerfil(data.empresa);
+                })
+                .catch(function (error) {
+                    console.error("No se pudo cargar el perfil de la empresa:", error);
+                    mostrarPerfilNoDisponible(error);
+                });
+
+            function mostrarValor(id, valor) {
+                var elemento = document.getElementById(id);
+                if (elemento) elemento.textContent = valor || "No registrado";
+            }
+
+            function actualizarNombreSesion(nombre, servicioRaw) {
+                var iniciales = nombre.trim().split(/\s+/).map(function (palabra) {
+                    return palabra[0] || "";
+                }).join("").toUpperCase().slice(0, 2) || "EM";
+
+                u.tipoServicio = servicioRaw;
+                window.TourismSession.save(u);
+                if (av) av.textContent = iniciales;
+                if (nm) nm.textContent = nombre;
+
+                var sessionName = document.querySelector("#sessionWidget .session-name");
+                var sessionAvatar = document.querySelector("#sessionWidget .session-avatar");
+                if (sessionName) sessionName.textContent = nombre;
+                if (sessionAvatar) sessionAvatar.textContent = iniciales;
+
+                var paneles = {
+                    transporte: "panel_transporte.html",
+                    hospedaje: "panel_hospedaje.html",
+                    planes: "panel_planes.html"
+                };
+                var servicioNormalizado = NORM_SERVICIO[servicioRaw.toLowerCase()];
+                var panelHref = paneles[servicioNormalizado] || "perfil_empresa.html";
+                var menuPanel = document.querySelector("#sessionWidget .session-menu-highlight");
+                var sidebarPanel = document.getElementById("sidebarMiPanel");
+                if (menuPanel) menuPanel.href = panelHref;
+                if (sidebarPanel) sidebarPanel.href = panelHref;
+            }
+
+            function mostrarPerfilNoDisponible(error) {
+                var errorElement = document.getElementById("perfilError");
+                if (errorElement) {
+                    errorElement.textContent = "No se pudo cargar el perfil de la empresa. " + error.message;
+                    errorElement.hidden = false;
+                }
+                [
+                    "perfilNombreResumen", "perfilNombre", "perfilNitResumen", "perfilNit",
+                    "perfilCiudad", "infoCiudad", "perfilCorreoInstitucional",
+                    "perfilCorreoAcceso", "perfilContacto", "perfilSector",
+                    "perfilDescripcion",
+                    "perfilFechaRegistro", "perfilEstado"
+                ].forEach(function (id) {
+                    mostrarValor(id, "No disponible");
+                });
+                mostrarValor("empresaEstado", "No disponible");
+                document.querySelectorAll(".pu-stat-num").forEach(function (numEl) {
+                    numEl.textContent = "No disponible";
+                });
+            }
+
+            function formatearFechaRegistro(fecha) {
+                if (!fecha) return "No registrada";
+                var partes = String(fecha).slice(0, 10).split("-");
+                if (partes.length !== 3) return "No registrada";
+                var date = new Date(Number(partes[0]), Number(partes[1]) - 1, Number(partes[2]));
+                if (Number.isNaN(date.getTime())) return "No registrada";
+                return new Intl.DateTimeFormat("es-CO", {
+                    month: "long",
+                    year: "numeric"
+                }).format(date);
+            }
+
+            function formatearProximaEdicion(fecha) {
+                if (!fecha) return "";
+                var partes = String(fecha).slice(0, 10).split("-");
+                if (partes.length !== 3) return "";
+                var date = new Date(Number(partes[0]), Number(partes[1]) - 1, Number(partes[2]));
+                if (Number.isNaN(date.getTime())) return "";
+                return new Intl.DateTimeFormat("es-CO", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                }).format(date);
+            }
+
+            function cargarCiudadesPerfil() {
+                var url = new URL("../../datos_referencia.php?tipo=ciudades", window.location.href);
+                return fetch(url)
+                    .then(function (response) {
+                        if (!response.ok) throw new Error("No se pudieron cargar los municipios.");
+                        return response.json();
+                    })
+                    .then(function (data) {
+                        if (!data.ok || !data.data || !Array.isArray(data.data.ciudades)) {
+                            throw new Error(data.error || "La lista de municipios no tiene un formato válido.");
+                        }
+
+                        var select = document.getElementById("editarPerfilCiudad");
+                        select.replaceChildren(new Option("Selecciona un municipio", ""));
+                        data.data.ciudades.forEach(function (ciudad) {
+                            var option = new Option(ciudad.nombre, ciudad.id);
+                            select.appendChild(option);
+                        });
+                        return select;
+                    });
+            }
+
+            var modalEditarPerfil = document.getElementById("modalEditarPerfilEmpresa");
+            var formEditarPerfil = document.getElementById("formEditarPerfilEmpresa");
+            var btnGuardarPerfil = document.getElementById("btnGuardarEditarPerfil");
+            var estadoFormularioPerfil = document.getElementById("estadoFormularioPerfil");
+            var limiteEdicionPerfil = document.getElementById("limiteEdicionPerfil");
+
+            function mostrarEstadoFormulario(mensaje) {
+                estadoFormularioPerfil.textContent = mensaje;
+                estadoFormularioPerfil.hidden = false;
+            }
+
+            function resumenLimitePerfil() {
+                var disponibles = Number(empresaActual.ediciones_restantes_mes);
+                var limite = Number(empresaActual.limite_ediciones_mes);
+                var cambio = disponibles === 1 ? "cambio" : "cambios";
+                return "Te quedan " + disponibles + " " + cambio + " de perfil este mes, de "
+                    + limite + " permitidos. Cambiar el correo de acceso actualiza el correo que usas para iniciar sesión.";
+            }
+
+            function avisoLimitePerfilAgotado() {
+                return "Ya alcanzaste el límite de " + Number(empresaActual.limite_ediciones_mes)
+                    + " cambios de perfil de este mes.";
+            }
+
+            document.getElementById("btnEditPerfil").addEventListener("click", function () {
+                if (!empresaActual) return;
+
+                document.getElementById("editarPerfilNit").textContent = empresaActual.nit;
+                document.getElementById("editarPerfilNombre").value = empresaActual.nombre || "";
+                document.getElementById("editarPerfilEmailInstitucional").value = empresaActual.email_inst || "";
+                document.getElementById("editarPerfilEmailAcceso").value = empresaActual.email_login || "";
+                document.getElementById("editarPerfilContacto").value = empresaActual.contacto || "";
+                document.getElementById("editarPerfilDescripcion").value = empresaActual.descripcion || "";
+                window.TEUI.markClean(formEditarPerfil);
+                estadoFormularioPerfil.hidden = true;
+                estadoFormularioPerfil.textContent = "";
+                var proximaFecha = formatearProximaEdicion(empresaActual.proxima_edicion);
+                limiteEdicionPerfil.textContent = perfilEditable
+                    ? resumenLimitePerfil()
+                    : avisoLimitePerfilAgotado() +
+                        (proximaFecha ? " Podrás volver a cambiarlo a partir del " + proximaFecha + "." : "");
+                btnGuardarPerfil.disabled = true;
+                modalEditarPerfil.showModal();
+
+                cargarCiudadesPerfil()
+                    .then(function (select) {
+                        select.value = empresaActual.id_ciudad || "";
+                        btnGuardarPerfil.disabled = !perfilEditable;
+                        window.TEUI.markClean(formEditarPerfil);
+                    })
+                    .catch(function (error) {
+                        console.error("No se pudo cargar la lista de municipios:", error);
+                        mostrarEstadoFormulario(error.message);
+                    });
+            });
+
+            async function solicitarCierrePerfil() {
+                if (await window.TEUI.confirmDiscard(formEditarPerfil)) {
+                    modalEditarPerfil.close();
+                    window.TEUI.notifyClosed("Formulario");
+                }
+            }
+            document.getElementById("btnCerrarEditarPerfil").addEventListener("click", solicitarCierrePerfil);
+            document.getElementById("btnCancelarEditarPerfil").addEventListener("click", solicitarCierrePerfil);
+            modalEditarPerfil.addEventListener("cancel", function (event) {
+                event.preventDefault();
+                solicitarCierrePerfil();
+            });
+
+            formEditarPerfil.addEventListener("submit", function (event) {
+                event.preventDefault();
+                if (!perfilEditable) {
+                    mostrarEstadoFormulario(avisoLimitePerfilAgotado());
+                    return;
+                }
+                if (!formEditarPerfil.reportValidity()) return;
+
+                btnGuardarPerfil.disabled = true;
+                estadoFormularioPerfil.hidden = true;
+                var datos = {
+                    nombre: document.getElementById("editarPerfilNombre").value.trim(),
+                    email_institucional: document.getElementById("editarPerfilEmailInstitucional").value.trim(),
+                    email_acceso: document.getElementById("editarPerfilEmailAcceso").value.trim(),
+                    contacto: document.getElementById("editarPerfilContacto").value.trim(),
+                    descripcion: document.getElementById("editarPerfilDescripcion").value.trim(),
+                    id_ciudad: document.getElementById("editarPerfilCiudad").value
+                };
+                var url = new URL("../../soli_empresas/actualizar_perfil_empresa.php", window.location.href);
+
+                fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "same-origin",
+                    body: JSON.stringify(datos)
+                })
+                    .then(function (response) {
+                        return response.json().then(function (data) {
+                            if (!response.ok || !data.ok) {
+                                var error = new Error(data.error || "No se pudo actualizar el perfil.");
+                                error.code = data.code;
+                                error.proximaEdicion = data.proxima_edicion;
+                                throw error;
+                            }
+                            return data;
+                        });
+                    })
+                    .then(function (data) {
+                        mostrarEstadoFormulario(data.mensaje || "Perfil actualizado.");
+                        window.TEUI.markClean(formEditarPerfil);
+                        window.TEUI.toast("Perfil actualizado correctamente.");
+                        setTimeout(function () {
+                            window.location.reload();
+                        }, 1800);
+                    })
+                    .catch(function (error) {
+                        console.error("No se pudo actualizar el perfil:", error);
+                        if (error.code === "MONTHLY_LIMIT") {
+                            perfilEditable = false;
+                            limiteEdicionPerfil.textContent = error.message + (error.proximaEdicion
+                                ? " Podrás volver a cambiarlo a partir del " +
+                                    formatearProximaEdicion(error.proximaEdicion) + "."
+                                : "");
+                            btnGuardarPerfil.disabled = true;
+                        } else {
+                            btnGuardarPerfil.disabled = false;
+                        }
+                        mostrarEstadoFormulario(error.message);
+                    });
+            });
+
+            function rellenarPerfil(sol) {
+                empresaActual = sol;
+                perfilEditable = sol.puede_editar_perfil === true;
+                // ── 5. NORMALIZAR SERVICIO ───────────────────────────────────────
+                var servicioRaw = sol.servicio || "";
+                var servicio = NORM_SERVICIO[(servicioRaw || "").toLowerCase()] || "transporte";
+
+                // ── 6. ACTUALIZAR SIDEBAR TIPO ───────────────────────────────────
+                var sidebarTipo = document.querySelector(".pu-sidebar-tipo");
+                if (sidebarTipo) {
+                    sidebarTipo.innerHTML = '<i class="fa-solid ' + (SIDEBAR_ICONO[servicio] || "fa-star") + '"></i> ' +
+                        (SECTOR_LABEL[servicio] || servicioRaw || "Empresa");
+                }
+
+                // ── 7. RELLENAR DATOS DEL PERFIL ─────────────────────────────────
+                var ciudad = [sol.ciudad, sol.departamento].filter(Boolean).join(", ");
+                var nombre = sol.nombre || "";
+                var sector = SECTOR_LABEL[servicio] || servicioRaw;
+                var estado = String(sol.estado || "").toUpperCase();
+                var estadoLabel = {
+                    ACTIVO: "Activa",
+                    INACTIVO: "Inactiva",
+                    PENDIENTE: "Pendiente"
+                }[estado] || "No registrado";
+
+                actualizarNombreSesion(nombre || "Empresa", servicioRaw);
+                if (window.TESessionMenu) window.TESessionMenu.updateService(servicioRaw);
+                mostrarValor("perfilNombreResumen", nombre);
+                mostrarValor("perfilNombre", nombre);
+                mostrarValor("perfilNitResumen", sol.nit);
+                mostrarValor("perfilNit", sol.nit);
+                mostrarValor("perfilCiudad", ciudad);
+                mostrarValor("infoCiudad", ciudad);
+                mostrarValor("perfilCorreoInstitucional", sol.email_inst);
+                mostrarValor("perfilCorreoAcceso", sol.email_login);
+                mostrarValor("perfilContacto", sol.contacto);
+                mostrarValor("perfilDescripcion", sol.descripcion || "Aún no has agregado una descripción.");
+                mostrarValor("perfilSector", sector);
+                mostrarValor("perfilFechaRegistro", formatearFechaRegistro(sol.fecha_registro));
+                mostrarValor("perfilEstado", estadoLabel);
+                mostrarValor("empresaEstado", estadoLabel);
+                var estadoIcono = document.getElementById("empresaEstadoIcono");
+                if (estadoIcono) {
+                    estadoIcono.className = estado === "ACTIVO"
+                        ? "fa-solid fa-circle-check"
+                        : "fa-solid fa-circle-info";
+                    estadoIcono.style.color = estado === "ACTIVO" ? "#22c55e" : "#f59e0b";
+                }
+
+                // ── 8b. ESTADÍSTICAS: número real desde la BD ────────────────────────
+                var estadisticasUrl = new URL("../../login/get_estadisticas_empresa.php", window.location.href);
+                fetch(estadisticasUrl, {
+                        credentials: "include",
+                        cache: "no-store"
+                    })
+                    .then(function (r) {
+                        if (!r.ok) throw new Error("El servidor respondió con HTTP " + r.status);
+                        return r.json();
+                    })
+                    .then(function (data) {
+                        if (!data.ok || !data.estadisticas) {
+                            throw new Error(data.error || "No se recibieron las estadísticas.");
+                        }
+                        var stats = data.estadisticas;
+                        if (
+                            !Number.isInteger(stats.servicios_publicados)
+                            || !Number.isInteger(stats.servicios_totales)
+                            || !Number.isInteger(stats.clics_whatsapp_30_dias)
+                            || typeof stats.servicios_label !== "string"
+                            || typeof stats.servicios_totales_label !== "string"
+                        ) {
+                            throw new Error("Las estadísticas recibidas tienen un formato inválido.");
+                        }
+                        document.getElementById("statEmpresaActivos").textContent =
+                            stats.servicios_publicados;
+                        document.getElementById("statEmpresaActivosLabel").textContent =
+                            stats.servicios_label;
+                        document.getElementById("statEmpresaTotal").textContent =
+                            stats.servicios_totales;
+                        document.getElementById("statEmpresaTotalLabel").textContent =
+                            stats.servicios_totales_label;
+                        document.getElementById("statEmpresaWhatsApp").textContent =
+                            stats.clics_whatsapp_30_dias;
+                    })
+                    .catch(function (err) {
+                        console.error("No se pudieron cargar las estadísticas de la empresa:", err);
+                        document.querySelectorAll(".pu-stat-num").forEach(function (numEl) {
+                            numEl.textContent = "No disponible";
+                        });
+                    });
+
+                // ── 9. NAVBAR: ícono y label según tipo ─────────────────────────────
+                var navbarLabel = document.querySelector(".panel-navbar-label");
+                if (navbarLabel) {
+                    navbarLabel.innerHTML = '<i class="fa-solid ' + (SECTOR_ICONO[servicio] || "fa-star") + '"></i> Panel de ' +
+                        (SECTOR_LABEL[servicio] || sector || "Empresa");
+                }
+
+
+                // ── 11. TÍTULO DE PÁGINA ─────────────────────────────────────────
+                document.title = "Perfil - " + (nombre || "Empresa") + " - TourismEasy";
+            } // fin rellenarPerfil
+        })();
+
+        window.TESessionMenu.mount();
+
+        var darkModeBtn = document.getElementById("darkModeToggle");
+        var darkModeIcon = darkModeBtn.querySelector("i");
+
+        function applyTheme(dark) {
+            document.body.classList.toggle("dark-mode", dark);
+            darkModeIcon.className = dark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+            localStorage.setItem("theme", dark ? "dark" : "light");
+        }
+        var savedTheme = localStorage.getItem("theme");
+        applyTheme(
+            savedTheme ?
+                savedTheme === "dark" :
+                window.matchMedia("(prefers-color-scheme: dark)").matches,
+        );
+        darkModeBtn.addEventListener("click", function () {
+            applyTheme(!document.body.classList.contains("dark-mode"));
+        });
+
+        document
+            .getElementById("sidebarLogout")
+            .addEventListener("click", function (e) {
+                e.preventDefault();
+                window.TEUI.logoutAdmin("../../login/logout_admin.php", "../../index.html");
+            });
+    </script>
+    <script>
+        (function () {
+            try {
+                var u = JSON.parse((localStorage.getItem("te_session") || sessionStorage.getItem("te_session")) || "null");
+                if (!u || u.tipo !== "empresa") return;
+                var m = {
+                    transporte: "panel_transporte.html",
+                    hospedaje: "panel_hospedaje.html",
+                    planes: "panel_planes.html"
+                };
+                var dest = m[(u.tipoServicio || "").toLowerCase()] || "perfil_empresa.html";
+                document.querySelectorAll("#sidebarMiPanel, #accesoPanel").forEach(function (a) {
+                    a.href = dest;
+                });
+            } catch (e) { }
+        })();
+    </script>
+    <script src="../../componentes/asistente/agente-ia.js?v=private-chat-memory-v3"></script>
+    <script src="../../menu_accesibilidad/menu.js?v=editorial-v3"></script>
+</body>
+
+</html>

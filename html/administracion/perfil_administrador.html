@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="../../js/acceso/control_tiempo_sesion.js?v=secure-session-v4"></script>
+    <title>Mi Perfil - Panel Administrador - TourismEasy</title>
+    <link rel="stylesheet" href="../../css/general/estilos_globales.css?v=session-widget-mobile-v1" />
+    <link rel="stylesheet" href="../../css/acceso/autenticacion.css?v=session-widget-mobile-v2" />
+    <link rel="stylesheet" href="../../css/administracion/panel_administracion.css?v=admin-mobile-nav-v2" />
+    <link rel="stylesheet" href="../../css/interfaz/asistente_ia.css?v=editorial-v1" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="icon" type="image/png" href="../../img/TURISMEASY.png">
+    <script src="../../componentes/interfaz/utilidades-interfaz.js?v=ui-feedback-v6"></script>
+    <script src="../../componentes/navegacion/menu-sesion.js?v=session-menu-v4"></script>
+    <link rel="stylesheet" href="../../css/general/estilo_editorial.css?v=editorial-v2" />
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../../index.html" class="nav-logo">
+                <img src="../../img/TURISMEASY.png" alt="Logo" class="logo-img" />
+                <span class="logo-text">TOURISMEASY</span>
+            </a>
+            <span class="panel-navbar-label"><i class="fa-solid fa-shield-halved"></i> Panel Administrador</span>
+            <div class="nav-slot">
+                <div id="sessionWidgetSlot" data-role="admin" data-root="../../" data-active="perfil"></div>
+                <button class="btn-dark-mode" id="darkModeToggle">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pu-main">
+        <div class="pu-container pu-container--profile">
+            <!-- SIDEBAR -->
+            <aside class="pu-sidebar pu-sidebar--profile">
+                <div class="pu-sidebar-avatar pu-sidebar-avatar-empresa" id="sidebarAvatar">
+                    AD
+                </div>
+                <div class="pu-sidebar-nombre" id="sidebarNombre">
+                    Cargando administrador…
+                </div>
+                <div class="pu-sidebar-tipo">
+                    <i class="fa-solid fa-shield-halved"></i> Administrador
+                </div>
+                <nav class="pu-sidebar-nav">
+                    <a href="../../index.html" class="pu-nav-item"><i class="fa-solid fa-house" aria-hidden="true"></i> Ir al sitio</a>
+                    <a href="panel_administrador.html" class="pu-nav-item pu-nav-highlight"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Panel Admin</a>
+                    <a href="perfil_administrador.html" class="pu-nav-item active"><i class="fa-solid fa-user" aria-hidden="true"></i> Mi Perfil</a>
+                    <a href="configuracion_administrador.html" class="pu-nav-item"><i class="fa-solid fa-gear" aria-hidden="true"></i> Configuración</a>
+                    <a href="plataforma_administrador.html" class="pu-nav-item"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Plataforma</a>
+                    <a href="festividades_administrador.html" class="pu-nav-item"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Festividades</a>
+                    <a href="catalogos_administrador.html" class="pu-nav-item"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Catálogos</a>
+                </nav>
+
+                <div class="pe-sidebar-bloque pe-sidebar-bloque--purple">
+                    <p class="pe-sidebar-bloque__titulo pe-sidebar-bloque__titulo--purple">
+                        <i class="fa-solid fa-circle-nodes"></i> Estado de la cuenta
+                    </p>
+                    <div class="pe-sidebar-checks">
+                        <div class="pe-sidebar-check">
+                            <i class="fa-solid fa-circle-question" id="adminAccountStateIcon" style="color: #64748b"></i>
+                            <span id="adminAccountState">Consultando estado…</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pe-sidebar-bloque pe-sidebar-bloque--verde">
+                    <p class="pe-sidebar-bloque__titulo pe-sidebar-bloque__titulo--verde">
+                        <i class="fa-solid fa-bolt"></i> Acceso rápido
+                    </p>
+                    <div class="pe-accesos">
+                        <a href="panel_administrador.html" class="pe-acceso-link"><i class="fa-solid fa-chart-line"></i> Ver
+                            estadísticas</a>
+                        <a href="panel_administrador.html" class="pe-acceso-link"><i class="fa-solid fa-building"></i> Ver
+                            empresas</a>
+                        <a href="panel_administrador.html" class="pe-acceso-link"><i class="fa-solid fa-user-friends"></i> Ver
+                            artesanos</a>
+                    </div>
+                </div>
+
+                <div class="pe-sidebar-bloque pe-sidebar-bloque--red">
+                    <p class="pe-sidebar-bloque__titulo pe-sidebar-bloque__titulo--red">
+                        <i class="fa-solid fa-clock-rotate-left"></i> Última actividad
+                    </p>
+                    <div class="pe-actividad" id="ultimaActividadList">
+                        <div class="pe-actividad-item">
+                            <div class="pe-actividad-icon pe-actividad-icon--purple">
+                                <i class="fa-solid fa-circle-dot"></i>
+                            </div>
+                            <div>
+                                <p class="pe-actividad-titulo">Cargando…</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pu-sidebar-logout">
+                    <a href="#" class="pu-nav-item pu-nav-danger" id="sidebarLogout">
+                        <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Cerrar sesión
+                    </a>
+                </div>
+            </aside>
+
+            <!-- CONTENT -->
+            <div class="pu-content">
+                <div class="pu-page-header">
+                    <h1><i class="fa-solid fa-user"></i> Perfil de Administrador</h1>
+                    <button class="pu-btn-edit" id="btnEditPerfil" disabled>
+                        <i class="fa-solid fa-pen"></i> Editar perfil
+                    </button>
+                </div>
+
+                <div class="pu-card">
+                    <div class="pu-perfil-hero">
+                        <div class="pu-perfil-avatar pu-perfil-avatar-empresa" id="perfilAvatar">
+                            AD
+                        </div>
+                        <div class="pu-perfil-info">
+                            <h2 id="perfilNombre">Cargando…</h2>
+                            <p>
+                                <i class="fa-solid fa-envelope"></i> <span id="perfilEmail" aria-live="polite">Cargando correo...</span>
+                            </p>
+                            <p>
+                                <i class="fa-solid fa-shield-halved"></i> <span id="perfilRol">Administrador</span>
+                            </p>
+                            <span class="pu-badge-tipo pu-badge-empresa"><i class="fa-solid fa-crown"></i> Cuenta <span id="perfilEstado">Cargando…</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pu-grid-2">
+                    <div class="pu-card">
+                        <h3 class="pu-card-title">
+                            <i class="fa-solid fa-info-circle"></i> Datos del administrador
+                        </h3>
+                        <div class="pu-field-list">
+                            <div class="pu-field">
+                                <span class="pu-field-label">Nombre</span><span class="pu-field-val" id="infoNombre">Cargando…</span>
+                            </div>
+                            <div class="pu-field">
+                                <span class="pu-field-label">Rol</span><span class="pu-field-val" id="infoRol">Administrador</span>
+                            </div>
+                            <div class="pu-field">
+                                <span class="pu-field-label">Correo</span><span class="pu-field-val" id="infoEmail">Cargando correo...</span>
+                            </div>
+                            <div class="pu-field">
+                                <span class="pu-field-label">Teléfono</span><span class="pu-field-val" id="infoTelefono">Cargando…</span>
+                            </div>
+                            <div class="pu-field">
+                                <span class="pu-field-label">Identificación</span><span class="pu-field-val" id="infoIdentificacion">Cargando…</span>
+                            </div>
+                            <div class="pu-field">
+                                <span class="pu-field-label">Activo desde</span><span class="pu-field-val" id="infoActivoDesde">Cargando…</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pu-card">
+                        <h3 class="pu-card-title">
+                            <i class="fa-solid fa-key"></i> Permisos y acceso
+                        </h3>
+                        <div class="pu-services-list">
+                            <div class="pu-service-item">
+                                <i class="fa-solid fa-building"></i> Gestión de empresas
+                            </div>
+                            <div class="pu-service-item">
+                                <i class="fa-solid fa-bus"></i> Gestión de transporte
+                            </div>
+                            <div class="pu-service-item">
+                                <i class="fa-solid fa-hotel"></i> Gestión de hospedajes
+                            </div>
+                            <div class="pu-service-item">
+                                <i class="fa-solid fa-map-location-dot"></i> Gestión de planes
+                            </div>
+                            <div class="pu-service-item">
+                                <i class="fa-solid fa-user-friends"></i> Gestión de artesanos
+                            </div>
+                            <div class="pu-service-item">
+                                <i class="fa-solid fa-cube"></i> Acceso al metaverso
+                            </div>
+                            <div class="pu-service-item">
+                                <i class="fa-solid fa-calendar-days"></i> Gestión de festividades
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pu-card">
+                    <h3 class="pu-card-title">
+                        <i class="fa-solid fa-chart-simple"></i> Estadísticas globales de la plataforma
+                    </h3>
+                    <div class="pu-stats-row admin-profile-stats">
+                        <div class="pu-stat">
+                            <span class="pu-stat-num" id="adminStatEmpresas">Cargando…</span><span class="pu-stat-label">Cuentas de empresa activas</span>
+                        </div>
+                        <div class="pu-stat">
+                            <span class="pu-stat-num" id="adminStatCalif">Cargando…</span><span class="pu-stat-label">Calificación promedio</span>
+                        </div>
+                        <div class="pu-stat">
+                            <span class="pu-stat-num" id="adminStatServicios">Cargando…</span><span class="pu-stat-label">Servicios activos</span>
+                        </div>
+                        <div class="pu-stat">
+                            <span class="pu-stat-num" id="adminStatClicsWhatsapp">Cargando…</span><span class="pu-stat-label">Clics de WhatsApp (últimos 30 días)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="pu-modal" id="modalEditarAdmin" role="dialog" aria-modal="true" aria-labelledby="modalEditarAdminTitulo">
+        <div class="pu-modal-box">
+            <button class="pu-modal-close" id="btnCerrarModalAdmin" type="button" aria-label="Cerrar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h2 class="pu-modal-titulo" id="modalEditarAdminTitulo">
+                <i class="fa-solid fa-user-pen"></i> Editar perfil
+            </h2>
+            <p class="pu-modal-desc">Actualiza tus datos de administrador.</p>
+            <div class="pu-modal-fields">
+                <label class="pu-modal-field">
+                    <span class="pu-modal-label">Nombre completo</span>
+                    <input class="pu-modal-input" id="editNombreAdmin" type="text" autocomplete="name" required>
+                </label>
+                <label class="pu-modal-field">
+                    <span class="pu-modal-label">Correo de acceso</span>
+                    <input class="pu-modal-input" id="editEmailAdmin" type="email" autocomplete="email" required>
+                </label>
+                <label class="pu-modal-field">
+                    <span class="pu-modal-label">Teléfono</span>
+                    <input class="pu-modal-input" id="editTelAdmin" type="tel" autocomplete="tel">
+                </label>
+            </div>
+            <div class="pu-modal-actions">
+                <button class="pu-modal-btn-cancel" id="btnCancelarModalAdmin" type="button">Cancelar</button>
+                <button class="pu-modal-btn-save" id="btnGuardarPerfilAdmin" type="button">
+                    <i class="fa-solid fa-check"></i> Guardar cambios
+                </button>
+            </div>
+            <div class="pu-modal-toast" id="toastExitoAdmin" role="status" style="display:none">
+                <i class="fa-solid fa-circle-check"></i> Perfil actualizado correctamente.
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div id="site-footer"></div>
+    <script src="../../componentes/navegacion/pie-pagina.js?v=footer-help-guides-v3"></script>
+    <script>
+        (function() {
+            var sess = (localStorage.getItem("te_session") || sessionStorage.getItem("te_session"));
+            if (!sess) {
+                window.location.href = "../../index.html";
+                return;
+            }
+            var u = JSON.parse(sess);
+            if (u.tipo !== "admin") {
+                window.location.href = "../../index.html";
+                return;
+            }
+            var av = document.getElementById("sidebarAvatar");
+            var nm = document.getElementById("sidebarNombre");
+            var pa = document.getElementById("perfilAvatar");
+            var pn = document.getElementById("perfilNombre");
+            var ni = document.getElementById("infoNombre");
+            if (av) av.textContent = "AD";
+            if (nm) nm.textContent = "Cargando administrador…";
+            if (pa) pa.textContent = "AD";
+            if (pn) pn.textContent = "Cargando…";
+            if (ni) ni.textContent = "Cargando…";
+        })();
+
+        window.TESessionMenu.mount();
+
+        var darkModeBtn = document.getElementById("darkModeToggle");
+        var darkModeIcon = darkModeBtn.querySelector("i");
+
+        function applyTheme(dark) {
+            document.body.classList.toggle("dark-mode", dark);
+            darkModeIcon.className = dark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+            localStorage.setItem("theme", dark ? "dark" : "light");
+        }
+        var savedTheme = localStorage.getItem("theme");
+        applyTheme(
+            savedTheme ?
+            savedTheme === "dark" :
+            window.matchMedia("(prefers-color-scheme: dark)").matches,
+        );
+        darkModeBtn.addEventListener("click", function() {
+            applyTheme(!document.body.classList.contains("dark-mode"));
+        });
+
+        var logoutBtn = document.getElementById("sidebarLogout");
+        if (logoutBtn) {
+            logoutBtn.addEventListener("click", function(e) {
+                e.preventDefault();
+                window.TEUI.logoutAdmin("../../login/logout_admin.php", "../../index.html");
+            });
+        }
+    </script>
+    <script>
+        // Perfil de administrador - 100% desde la BD, sin localStorage
+        (function() {
+            var sesion = {};
+            try {
+                sesion = JSON.parse((localStorage.getItem("te_session") || sessionStorage.getItem("te_session")) || "{}");
+            } catch (e) {}
+
+            var API_BASE = new URL("../../login/", window.location.href).href;
+            var adminActual = {};
+
+            var MESES_ES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+            function formatearFechaRegistro(fechaStr) {
+                if (!fechaStr) return null;
+                var f = new Date(fechaStr.replace(" ", "T"));
+                if (isNaN(f.getTime())) return null;
+                return MESES_ES[f.getMonth()] + " " + f.getFullYear();
+            }
+
+            function set(id, val) {
+                var e = document.getElementById(id);
+                if (e) e.textContent = val;
+            }
+
+            function aplicarDatos(d) {
+                var nombreCompleto = ((d.nombre || "") + " " + (d.apellido || "")).trim() || "Administrador";
+                var email = typeof d.email_login === "string" ? d.email_login.trim() : "";
+                if (!email) throw new Error("El servidor no devolvió el correo del administrador.");
+                var rol = String(d.rol || "").toLowerCase() === "admin" ? "Administrador" : (d.rol || "No disponible");
+                var estado = String(d.estado || "").toUpperCase();
+                var estadoLabel = estado === "ACTIVO" ? "Activa" : estado === "INACTIVO" ? "Inactiva" : "No disponible";
+                var initials = nombreCompleto.split(/\s+/).map(function(w) {
+                    return w[0] || "";
+                }).join("").substring(0, 2).toUpperCase() || "AD";
+
+                set("perfilNombre", nombreCompleto);
+                set("perfilEmail", email);
+                set("perfilAvatar", initials);
+                set("perfilRol", rol);
+                set("perfilEstado", estadoLabel);
+                set("infoNombre", nombreCompleto);
+                set("infoRol", rol);
+                set("infoEmail", email);
+                set("infoTelefono", d.celular || "—");
+                set("infoIdentificacion", d.cedula || "—");
+                set("infoActivoDesde", formatearFechaRegistro(d.fecha_registro) || "—");
+                set("adminAccountState", "Cuenta " + estadoLabel.toLowerCase());
+                var accountStateIcon = document.getElementById("adminAccountStateIcon");
+                if (accountStateIcon) {
+                    accountStateIcon.className = estado === "ACTIVO" ? "fa-solid fa-circle-check" :
+                        estado === "INACTIVO" ? "fa-solid fa-circle-xmark" : "fa-solid fa-circle-question";
+                    accountStateIcon.style.color = estado === "ACTIVO" ? "#22c55e" :
+                        estado === "INACTIVO" ? "#dc2626" : "#64748b";
+                }
+
+                var sidebarAv = document.getElementById("sidebarAvatar");
+                if (sidebarAv) sidebarAv.textContent = initials;
+                var sidebarNm = document.getElementById("sidebarNombre");
+                if (sidebarNm) sidebarNm.textContent = nombreCompleto;
+                var sessionName = document.querySelector("#sessionWidget .session-name");
+                var sessionAvatar = document.querySelector("#sessionWidget .session-avatar");
+                if (sessionName) sessionName.textContent = nombreCompleto;
+                if (sessionAvatar) sessionAvatar.textContent = initials;
+
+            }
+
+            function cargarPerfil() {
+                if (sesion.tipo !== "admin") return Promise.reject(new Error("No se encontró la sesión del administrador."));
+                return fetch(API_BASE + 'get_perfil_admin.php', {
+                        credentials: 'include',
+                        cache: 'no-store'
+                    })
+                    .then(function(r) {
+                        if (!r.ok) throw new Error("HTTP " + r.status);
+                        return r.json();
+                    })
+                    .then(function(data) {
+                        if (data.ok && data.admin) {
+                            adminActual = data.admin;
+                            aplicarDatos(adminActual);
+                            btnAbrir.disabled = false;
+                            return true;
+                        }
+                        throw new Error(data.error || "La respuesta del perfil no es válida.");
+                    })
+                    .catch(function(err) {
+                        console.error("No se pudo cargar el perfil del administrador:", err);
+                        set("perfilEmail", "No se pudo cargar el correo");
+                        set("infoEmail", "No se pudo cargar el correo");
+                        set("perfilNombre", "No disponible");
+                        set("infoNombre", "No disponible");
+                        set("infoTelefono", "No disponible");
+                        set("infoIdentificacion", "No disponible");
+                        set("infoActivoDesde", "No disponible");
+                        set("perfilRol", "No disponible");
+                        set("perfilEstado", "No disponible");
+                        set("adminAccountState", "Estado no disponible");
+                        var accountStateIcon = document.getElementById("adminAccountStateIcon");
+                        if (accountStateIcon) {
+                            accountStateIcon.className = "fa-solid fa-circle-question";
+                            accountStateIcon.style.color = "#64748b";
+                        }
+                        set("sidebarNombre", "No disponible");
+                        var sessionName = document.querySelector("#sessionWidget .session-name");
+                        if (sessionName) sessionName.textContent = "No disponible";
+                        return false;
+                    });
+            }
+            var perfilPromise = cargarPerfil();
+
+            function tiempoRelativo(fechaStr) {
+                var f = new Date((fechaStr || "").replace(" ", "T"));
+                if (isNaN(f.getTime())) return "";
+                var ahora = new Date();
+                var diffMin = Math.floor((ahora - f) / 60000);
+
+                if (diffMin < 1) return "Hace un momento";
+                if (diffMin < 60) return "Hace " + diffMin + " min";
+
+                var diffH = Math.floor(diffMin / 60);
+                var esHoy = f.toDateString() === ahora.toDateString();
+                if (esHoy) {
+                    return "Hoy, " + f.toLocaleTimeString("es-CO", {
+                        hour: "numeric",
+                        minute: "2-digit"
+                    });
+                }
+                if (diffH < 24) return "Hace " + diffH + (diffH === 1 ? " hora" : " horas");
+
+                var diffD = Math.floor(diffH / 24);
+                if (diffD < 7) return "Hace " + diffD + (diffD === 1 ? " día" : " días");
+
+                return f.toLocaleDateString("es-CO");
+            }
+
+            function cargarUltimaActividad() {
+                var cont = document.getElementById("ultimaActividadList");
+                if (!cont) return;
+
+                var activityUrl = new URL("../../soli_empresas/get_auditoria.php", window.location.href);
+                fetch(activityUrl, {
+                        credentials: 'include',
+                        cache: 'no-store'
+                    })
+                    .then(function(r) {
+                        if (!r.ok) throw new Error("HTTP " + r.status);
+                        return r.json();
+                    })
+                    .then(function(data) {
+                        if (!data.ok || !Array.isArray(data.data)) {
+                            throw new Error(data.error || "La respuesta de auditoría no es válida.");
+                        }
+                        var emailAdmin = String(adminActual.email_login || "").toLowerCase();
+                        var actividadPropia = data.data.filter(function(ev) {
+                            return String(ev.usuario || "").toLowerCase() === emailAdmin;
+                        }).slice(0, 3);
+                        cont.replaceChildren();
+                        if (!actividadPropia.length) {
+                            var vacio = document.createElement("p");
+                            vacio.className = "pe-actividad-titulo";
+                            vacio.textContent = "Sin actividad registrada para esta cuenta.";
+                            cont.appendChild(vacio);
+                            return;
+                        }
+                        actividadPropia.forEach(function(ev) {
+                            var item = document.createElement("div");
+                            item.className = "pe-actividad-item";
+                            var icon = document.createElement("div");
+                            icon.className = "pe-actividad-icon pe-actividad-icon--purple";
+                            icon.innerHTML = '<i class="fa-solid fa-circle-dot"></i>';
+                            var content = document.createElement("div");
+                            var action = document.createElement("p");
+                            action.className = "pe-actividad-titulo";
+                            action.textContent = ev.accion || "Actividad administrativa";
+                            var when = document.createElement("p");
+                            when.className = "pe-actividad-hora";
+                            when.textContent = tiempoRelativo(ev.fecha) || "Fecha no disponible";
+                            content.append(action, when);
+                            item.append(icon, content);
+                            cont.appendChild(item);
+                        });
+                    })
+                    .catch(function(err) {
+                        console.error("No se pudo cargar la última actividad:", err);
+                        cont.replaceChildren();
+                        var mensaje = document.createElement("p");
+                        mensaje.className = "pe-actividad-titulo";
+                        mensaje.textContent = "No se pudo cargar la actividad.";
+                        cont.appendChild(mensaje);
+                    });
+            }
+            perfilPromise.then(function(perfilDisponible) {
+                if (perfilDisponible) cargarUltimaActividad();
+            });
+
+            function cargarEstadisticas() {
+                fetch(API_BASE + 'get_estadisticas_admin.php', {
+                    credentials: 'include',
+                    cache: 'no-store'
+                })
+                    .then(function(r) {
+                        if (!r.ok) throw new Error("HTTP " + r.status);
+                        return r.json();
+                    })
+                    .then(function(data) {
+                        if (!data.ok || !data.estadisticas) {
+                            throw new Error(data.error || "La respuesta de estadísticas no es válida.");
+                        }
+                        var st = data.estadisticas;
+                        set("adminStatEmpresas", (st.empresas_registradas !== null && st.empresas_registradas !== undefined) ? st.empresas_registradas : "—");
+                        set("adminStatCalif", st.calificacion_promedio !== null ? st.calificacion_promedio.toFixed(1) : "—");
+                        set("adminStatServicios", (st.servicios_activos !== null && st.servicios_activos !== undefined) ? st.servicios_activos : "—");
+                        set("adminStatClicsWhatsapp", Number.isInteger(st.clics_whatsapp_30_dias) ? st.clics_whatsapp_30_dias.toLocaleString("es-CO") : "—");
+                    })
+                    .catch(function(err) {
+                        console.error("No se pudieron cargar las estadísticas:", err);
+                        set("adminStatEmpresas", "No disponible");
+                        set("adminStatCalif", "No disponible");
+                        set("adminStatServicios", "No disponible");
+                        set("adminStatClicsWhatsapp", "No disponible");
+                    });
+            }
+            cargarEstadisticas();
+
+            // Modal editar perfil
+            var modal = document.getElementById("modalEditarAdmin");
+            var btnAbrir = document.getElementById("btnEditPerfil");
+            var btnCerrar = document.getElementById("btnCerrarModalAdmin");
+            var btnCancelar = document.getElementById("btnCancelarModalAdmin");
+            var btnGuardar = document.getElementById("btnGuardarPerfilAdmin");
+            var toast = document.getElementById("toastExitoAdmin");
+            if (!modal || !btnAbrir) return;
+
+            function abrirModal() {
+                var nombreCompleto = ((adminActual.nombre || "") + " " + (adminActual.apellido || "")).trim() || sesion.nombre || "";
+                document.getElementById("editNombreAdmin").value = nombreCompleto;
+                document.getElementById("editEmailAdmin").value = adminActual.email_login || sesion.email || "";
+                document.getElementById("editTelAdmin").value = adminActual.celular || "";
+                window.TEUI.markClean(modal);
+                modal.style.display = "flex";
+                toast.style.display = "none";
+                document.body.style.overflow = "hidden";
+            }
+
+            function cerrarModal(notify) {
+                var estabaAbierto = modal.style.display === "flex";
+                modal.style.display = "none";
+                document.body.style.overflow = "";
+                if (notify && estabaAbierto) window.TEUI.notifyClosed("Formulario");
+            }
+
+            btnAbrir.addEventListener("click", abrirModal);
+            async function solicitarCierreModal() {
+                if (await window.TEUI.confirmDiscard(modal)) cerrarModal(true);
+            }
+            btnCerrar.addEventListener("click", solicitarCierreModal);
+            btnCancelar.addEventListener("click", solicitarCierreModal);
+            modal.addEventListener("click", function(e) {
+                if (e.target === modal) solicitarCierreModal();
+            });
+
+            btnGuardar.addEventListener("click", function() {
+                var nombreCompleto = document.getElementById("editNombreAdmin").value.trim();
+                var email = document.getElementById("editEmailAdmin").value.trim();
+                var tel = document.getElementById("editTelAdmin").value.trim();
+
+                if (!nombreCompleto) {
+                    document.getElementById("editNombreAdmin").focus();
+                    return;
+                }
+                if (!email) {
+                    document.getElementById("editEmailAdmin").focus();
+                    return;
+                }
+
+                var partes = nombreCompleto.split(/\s+/);
+                var nombre = partes.shift() || nombreCompleto;
+                var apellido = partes.join(" ") || nombre;
+
+                btnGuardar.disabled = true;
+
+                fetch(API_BASE + 'actualizar_perfil_admin.php', {
+                        method: 'POST',
+                        credentials: 'include',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            nombre: nombre,
+                            apellido: apellido,
+                            email: email,
+                            tel: tel,
+                        }),
+                    })
+                    .then(function(r) {
+                        return r.json();
+                    })
+                    .then(function(data) {
+                        btnGuardar.disabled = false;
+                        if (!data.ok) {
+                            window.TEUI.toast(data.error || "No se pudo actualizar el perfil.", "error");
+                            return;
+                        }
+
+                        adminActual.nombre = nombre;
+                        adminActual.apellido = apellido;
+                        adminActual.celular = tel;
+                        adminActual.email_login = email;
+                        aplicarDatos(adminActual);
+
+                        window.TEUI.markClean(modal);
+                        window.TEUI.toast("Perfil actualizado correctamente.");
+                        setTimeout(function() {
+                            cerrarModal(false);
+                        }, 1400);
+                    })
+                    .catch(function(err) {
+                        btnGuardar.disabled = false;
+                        console.error("Error al actualizar el perfil:", err);
+                        window.TEUI.toast("No se pudo actualizar el perfil. Intenta de nuevo.", "error");
+                    });
+            });
+
+            document.querySelectorAll("#modalEditarAdmin .pu-modal-input").forEach(function(inp) {
+                inp.addEventListener("focus", function() {
+                    this.style.borderColor = "var(--purple)";
+                });
+                inp.addEventListener("blur", function() {
+                    this.style.borderColor = "var(--gray-200)";
+                });
+            });
+
+            if (new URLSearchParams(window.location.search).get("editar") === "correo") {
+                perfilPromise.then(function(cargado) {
+                    if (cargado) abrirModal();
+                });
+            }
+        })();
+    </script>
+    <script src="../../componentes/asistente/agente-ia.js?v=private-chat-memory-v3"></script>
+    <script src="../../menu_accesibilidad/menu.js?v=editorial-v3"></script>
+</body>
+
+</html>

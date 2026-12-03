@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script defer src="js/control_tiempo_sesion.js?v=secure-session-v4"></script>
+    <script defer src="js/acceso/control_tiempo_sesion.js?v=secure-session-v4"></script>
     <title>Turismo inclusivo en Santander | TourismEasy</title>
     <meta name="description" content="Explora Santander y encuentra destinos, planes, hospedajes, transporte y experiencias turísticas inclusivas para todos." />
     <link rel="canonical" href="https://www.adsoserver.site/Tourismeasy/" />
@@ -32,20 +32,20 @@
             document.documentElement.classList.add("welcome-seen");
         }
     </script>
-    <link rel="stylesheet" href="css/index.css?v=review-controls-a11y-v1" />
-    <link rel="stylesheet" href="css/santanderianidad.css?v=editorial-agenda-db-v22" />
+    <link rel="stylesheet" href="css/general/estilos_globales.css?v=review-controls-a11y-v1" />
+    <link rel="stylesheet" href="css/contenido/santanderianidad.css?v=editorial-agenda-db-v22" />
     <link rel="stylesheet" href="home/entrada.css?v=home-editorial-v7" />
-    <link rel="stylesheet" href="css/login.css?v=admin-menu-icons-v1" />
-    <link rel="stylesheet" href="css/articulos.css" />
+    <link rel="stylesheet" href="css/acceso/autenticacion.css?v=admin-menu-icons-v1" />
+    <link rel="stylesheet" href="css/contenido/articulos.css" />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <link rel="stylesheet" href="css/captcha.css" />
-    <link rel="stylesheet" href="css/cookies.css?v=cookie-content-v1" />
-    <link rel="stylesheet" href="css/agente-ia.css?v=cookie-visible-v2" />
-    <link rel="stylesheet" href="css/resenas_likes.css" />
+    <link rel="stylesheet" href="css/acceso/captcha.css" />
+    <link rel="stylesheet" href="css/interfaz/preferencias_cookies.css?v=cookie-content-v1" />
+    <link rel="stylesheet" href="css/interfaz/asistente_ia.css?v=cookie-visible-v2" />
+    <link rel="stylesheet" href="css/contenido/resenas_reacciones.css" />
     <link rel="icon" type="image/png" href="img/TURISMEASY.png">
-    <script defer src="componentes/ui-feedback.js?v=ui-feedback-v6"></script>
-    <link rel="stylesheet" href="css/estilo-editorial.css?v=editorial-v2" />
+    <script defer src="componentes/interfaz/utilidades-interfaz.js?v=ui-feedback-v6"></script>
+    <link rel="stylesheet" href="css/general/estilo_editorial.css?v=editorial-v2" />
 </head>
 
 <body class="home-page welcome-active">
@@ -68,7 +68,7 @@
     </section>
 
     <div id="site-content" inert>
-        <!-- NAVBAR: se rellena solo con js/components/navbar.js -->
+        <!-- La barra de navegación se rellena desde componentes/navegacion/barra-navegacion.js -->
         <div id="site-navbar" data-context="root" data-active="inicio"></div>
 
     <dialog id="aviso-festividad-hoy" class="snt-home-notice-dialog"></dialog>
@@ -95,7 +95,7 @@
             <p class="hero-subtitle">
                 La plataforma que conecta a las empresas turísticas de Santander con viajeros que necesitan experiencias accesibles e inclusivas.
             </p>
-            <a href="html/planes_turisticos.html" class="btn-primary">Explorar destinos &rarr;</a>
+            <a href="html/publico/planes_turisticos.html" class="btn-primary">Explorar destinos &rarr;</a>
         </div>
     </section>
 
@@ -144,19 +144,19 @@
         </div>
     </section>
 
-    <!-- ARTICULOS: se rellena solo con componentes/articulos.js -->
+    <!-- ARTICULOS: se rellena solo con componentes/contenido/articulos.js -->
     <div id="site-articulos"></div>
 
     <div id="site-footer"></div>
     </div>
 
     <script defer src="home/entrada.js?v=cookie-welcome-v2"></script>
-    <script defer src="componentes/navbar.js?v=accessible-menu-v1"></script>
-    <script defer src="componentes/btn-acceder.js"></script>
-    <script defer src="componentes/dark-mode-toggle.js"></script>
-    <script defer src="js/catalog-cache.js?v=background-refresh-v1"></script>
-    <script defer src="js/imagen-cloudinary.js?v=cloudinary-delivery-v1"></script>
-    <script defer src="componentes/destinos.js?v=live-destinations-v2"></script>
+    <script defer src="componentes/navegacion/barra-navegacion.js?v=accessible-menu-v1"></script>
+    <script defer src="componentes/navegacion/boton-acceder.js"></script>
+    <script defer src="componentes/navegacion/alternar-modo-oscuro.js"></script>
+    <script defer src="js/interfaz/cache_catalogos.js?v=background-refresh-v1"></script>
+    <script defer src="js/interfaz/imagen_cloudinary.js?v=cloudinary-delivery-v1"></script>
+    <script defer src="componentes/contenido/destinos.js?v=live-destinations-v3"></script>
     <script>
         (function () {
             const mount = document.getElementById("site-destinos");
@@ -220,15 +220,15 @@
             observer.observe(mount);
         })();
     </script>
-    <script defer src="componentes/articulos.js?v=live-destinations-v2"></script>
-    <script defer src="componentes/control-sonido-video.js?v=video-sound-v4"></script>
-    <script defer src="componentes/footer.js?v=footer-help-guides-v2"></script>
-    <script defer src="js/captcha.js"></script>
-    <script defer src="js/cookies.js?v=cookie-visible-v3"></script>
-    <script defer src="js/auth.js?v=secure-client-session-v3"></script>
-    <script defer src="js/resenas.js?v=review-controls-a11y-v1"></script>
-    <script defer src="componentes/agente-ia.js?v=cookie-visible-v3"></script>
-    <script defer src="js/santanderianidad.js?v=live-festivals-v1"></script>
+    <script defer src="componentes/contenido/articulos.js?v=live-destinations-v3"></script>
+    <script defer src="componentes/contenido/control-sonido-video.js?v=video-sound-v4"></script>
+    <script defer src="componentes/navegacion/pie-pagina.js?v=footer-help-guides-v3"></script>
+    <script defer src="js/acceso/captcha.js"></script>
+    <script defer src="js/interfaz/preferencias_cookies.js?v=cookie-visible-v3"></script>
+    <script defer src="js/acceso/autenticacion.js?v=secure-client-session-v3"></script>
+    <script defer src="js/interfaz/resenas.js?v=review-controls-a11y-v1"></script>
+    <script defer src="componentes/asistente/agente-ia.js?v=cookie-visible-v4"></script>
+    <script defer src="js/servicios/santanderianidad.js?v=live-festivals-v1"></script>
     <script defer src="menu_accesibilidad/menu.js?v=cookie-visible-v4"></script>
 </body>
 

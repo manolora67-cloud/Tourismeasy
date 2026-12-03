@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="../../js/acceso/control_tiempo_sesion.js?v=secure-session-v4"></script>
+    <title>Hospedaje en Santander | TourismEasy</title>
+    <meta name="description" content="Encuentra hospedajes en Santander y consulta la información de accesibilidad publicada por cada alojamiento antes de planear tu estadía." />
+    <link rel="canonical" href="https://www.adsoserver.site/Tourismeasy/html/publico/hospedaje.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TourismEasy" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content="Hospedaje en Santander | TourismEasy" />
+    <meta property="og:description" content="Encuentra hospedajes en Santander y consulta la información de accesibilidad publicada por cada alojamiento antes de planear tu estadía." />
+    <meta property="og:url" content="https://www.adsoserver.site/Tourismeasy/html/publico/hospedaje.html" />
+    <meta property="og:image" content="https://www.adsoserver.site/Tourismeasy/img/web/ban_hospedaje.jpg" />
+    <meta property="og:image:alt" content="Opciones de hospedaje en Santander" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hospedaje en Santander | TourismEasy" />
+    <meta name="twitter:description" content="Encuentra hospedajes en Santander y consulta la información de accesibilidad publicada por cada alojamiento antes de planear tu estadía." />
+    <meta name="twitter:image" content="https://www.adsoserver.site/Tourismeasy/img/web/ban_hospedaje.jpg" />
+    <meta name="twitter:image:alt" content="Opciones de hospedaje en Santander" />
+    <link rel="stylesheet" href="../../css/general/estilos_globales.css?v=footer-cookie-settings-v6">
+    <link rel="stylesheet" href="../../css/acceso/autenticacion.css?v=admin-menu-icons-v1">
+    <link rel="stylesheet" href="../../css/servicios/hospedaje.css?v=company-card-buttons-v2">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="../../css/acceso/captcha.css">
+    <link rel="stylesheet" href="../../css/interfaz/asistente_ia.css?v=editorial-v1" />
+    <link rel="stylesheet" href="../../componentes/servicios/modal-empresa.css?v=company-modal-layout-v2" />
+    <link rel="icon" type="image/png" href="../../img/TURISMEASY.png">
+    <script src="../../componentes/interfaz/utilidades-interfaz.js?v=ui-dialog-focus-v1"></script>
+    <link rel="stylesheet" href="../../css/general/estilo_editorial.css?v=editorial-v2" />
+</head>
+
+<body>
+    <!-- NAVBAR: se rellena solo con componentes/navegacion/barra-navegacion.js -->
+    <div id="site-navbar" data-context="subpage" data-active="hospedaje"></div>
+
+    <main>
+        <section class="module-hero">
+            <h1 class="module-title">Reserva de Hospedaje</h1>
+            <p class="module-subtitle">Explora hospedajes para todo tipo de viajeros y consulta la información de accesibilidad publicada por cada empresa.</p>
+        </section>
+
+        <div class="search-container">
+            <div class="search-group">
+                <label for="input-destino">Destino</label>
+                <select id="input-destino">
+                    <option value="">Todos los destinos publicados</option>
+                </select>
+            </div>
+            <div class="search-group">
+                <label for="input-accesibilidad">Accesibilidad</label>
+                <input type="search" id="input-accesibilidad" maxlength="200"
+                    placeholder="Ej. rampa, baño adaptado...">
+            </div>
+            <div class="search-group">
+                <label for="input-adultos">Adultos</label>
+                <input type="number" id="input-adultos" min="1" max="10" value="1">
+            </div>
+            <div class="search-group">
+                <label for="input-ninos">Niños</label>
+                <input type="number" id="input-ninos" min="0" max="10" value="0">
+                <small>La capacidad debe cubrir el total de adultos y niños.</small>
+            </div>
+            <div class="hosp-search-actions">
+                <button class="btn-buscar" id="btn-buscar-hotel" type="button">Buscar Hotel</button>
+                <button class="btn-limpiar-hospedaje" id="btn-limpiar-hospedaje" type="button">Limpiar filtros</button>
+            </div>
+            <p class="hosp-search-note">Los resultados se filtran con datos publicados: municipio, accesibilidad y capacidad.</p>
+        </div>
+
+        <p class="hosp-search-status" id="hosp-search-status" role="status" aria-live="polite"></p>
+        <div class="results-grid" id="results-grid">
+        </div>
+        <nav class="hosp-pagination" id="hosp-pagination" aria-label="Paginación de hospedajes" hidden>
+            <button type="button" id="hosp-previous-page" aria-label="Página anterior">Anterior</button>
+            <span id="hosp-page-summary" aria-live="polite"></span>
+            <button type="button" id="hosp-next-page" aria-label="Página siguiente">Siguiente</button>
+        </nav>
+
+        <!-- Mensaje cuando no hay resultados -->
+        <div id="no-results" role="status" aria-live="polite" style="display:none; text-align:center; padding:3rem 1rem;">
+            <i class="fa-solid fa-magnifying-glass"
+                style="font-size:3rem; opacity:0.3; margin-bottom:1rem; display:block;"></i>
+            <p style="font-size:1.1rem; opacity:0.6;">No se encontraron hospedajes<span
+                    id="no-results-query"></span> en Santander.<br>Intenta con otro municipio.</p>
+        </div>
+    </main>
+
+    <!-- ================================================
+     MODAL DETALLES DE HOSPEDAJE (propio de esta página)
+     ================================================ -->
+    <div id="hosp-detalle-overlay" class="vd-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="hosp-titulo" tabindex="-1">
+        <div class="vd-box">
+            <button class="vd-cerrar" id="hosp-cerrar" type="button" aria-label="Cerrar">&times;</button>
+            <img class="vd-img" id="hosp-img" src="" alt="">
+            <div class="vd-body">
+                <h2 class="vd-titulo" id="hosp-titulo"></h2>
+                <div class="vd-info-grid">
+                    <div class="vd-info-item">
+                        <i class="fa-solid fa-hotel"></i>
+                        <div>
+                            <span class="vd-label">Tipo</span>
+                            <span class="vd-val" id="hosp-tipo"></span>
+                        </div>
+                    </div>
+                    <div class="vd-info-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <span class="vd-label">Ubicación</span>
+                            <span class="vd-val" id="hosp-ubicacion"></span>
+                        </div>
+                    </div>
+                    <div class="vd-info-item">
+                        <i class="fa-solid fa-bed"></i>
+                        <div>
+                            <span class="vd-label">Capacidad</span>
+                            <span class="vd-val" id="hosp-capacidad"></span>
+                        </div>
+                    </div>
+                    <div class="vd-info-item">
+                        <i class="fa-solid fa-concierge-bell"></i>
+                        <div>
+                            <span class="vd-label">Servicios</span>
+                            <span class="vd-val" id="hosp-servicios"></span>
+                        </div>
+                    </div>
+                    <div class="vd-info-item vd-info-full">
+                        <i class="fa-solid fa-wheelchair"></i>
+                        <div>
+                            <span class="vd-label">Accesibilidad</span>
+                            <span class="vd-val" id="hosp-accesibilidad"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="vd-footer">
+                    <span class="vd-precio" id="hosp-precio"></span>
+                    <a class="vd-whatsapp" id="hosp-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-whatsapp"></i> Escribir por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER: se rellena solo con componentes/navegacion/pie-pagina.js -->
+    <div id="site-footer"></div>
+
+    <!-- ==== COMPONENTES GLOBALES (mismo orden que index.html) ==== -->
+    <script src="../../componentes/navegacion/barra-navegacion.js?v=accessible-menu-v1"></script>
+    <script src="../../componentes/navegacion/boton-acceder.js"></script>
+    <script src="../../componentes/navegacion/alternar-modo-oscuro.js"></script>
+    <script src="../../componentes/navegacion/pie-pagina.js?v=footer-help-guides-v3"></script>
+
+    <!-- ==== SCRIPTS PROPIOS DE ESTA PÁGINA ==== -->
+
+    <script src="../../js/acceso/captcha.js"></script>
+    <script src="../../js/acceso/autenticacion.js?v=secure-client-session-v3"></script>
+    <script src="../../componentes/asistente/agente-ia.js?v=private-chat-memory-v3"></script>
+    <script src="../../js/interfaz/cache_catalogos.js?v=background-refresh-v1"></script>
+    <script src="../../js/interfaz/imagen_cloudinary.js?v=cloudinary-delivery-v1"></script>
+    <script src="../../componentes/servicios/modal-empresa.js"></script>
+    <script src="../../js/servicios/hospedaje.js?v=hospedaje-dialog-focus-v1"></script>
+    <script src="../../js/interfaz/registrar_clic_whatsapp.js"></script>
+
+    <script src="../../menu_accesibilidad/menu.js?v=editorial-v3"></script>
+</body>
+
+</html>

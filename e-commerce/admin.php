@@ -13,12 +13,12 @@ header('Pragma: no-cache');
 header('Expires: 0');
 
 if (empty($_SESSION['artesano_id'])) {
-    // Le avisamos al navegador con ?sesion_expirada=1 para que login-ecommerce.js
+    // Le avisamos al navegador con ?sesion_expirada=1 para que inicio_sesion_artesanos.js
     // borre el sessionStorage viejo. Sin esto, si el sessionStorage del navegador
     // quedó con datos de una sesión que ya no es válida en el servidor, se arma
-    // un loop infinito: login_ecommerce.html cree que hay sesión y manda para acá,
-    // acá no hay sesión de verdad y manda de vuelta a login_ecommerce.html, y así.
-    header('Location: ../html/login_ecommerce.html?sesion_expirada=1');
+    // un loop infinito: inicio_sesion_artesanos.html cree que hay sesión y manda para acá,
+    // acá no hay sesión de verdad y manda de vuelta a inicio_sesion_artesanos.html, y así.
+    header('Location: ../html/acceso/inicio_sesion_artesanos.html?sesion_expirada=1');
     exit;
 }
 
@@ -32,7 +32,7 @@ $artesanoNombreSesion = $_SESSION['artesano_nombre'] ?? 'Artesano';
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="../js/control_tiempo_sesion.js?v=secure-session-v4"></script>
+    <script src="../js/acceso/control_tiempo_sesion.js?v=secure-session-v4"></script>
     <title>Panel de Productos - TourismEasy</title>
     <script>
         // Bloquea la flecha "atrás" del navegador mientras el artesano tiene sesión activa.
@@ -51,17 +51,17 @@ $artesanoNombreSesion = $_SESSION['artesano_nombre'] ?? 'Artesano';
             }
         });
     </script>
-    <link rel="stylesheet" href="../css/e-comemerce.css" />
-    <link rel="stylesheet" href="../css/admin.css?v=artisan-products-responsive-v1" />
-    <link rel="stylesheet" href="../componentes/menu-sesion.css?v=session-menu-v3" />
-    <link rel="stylesheet" href="../componentes/cambio-contrasena.css?v=password-change-v1" />
-    <link rel="stylesheet" href="../css/click_metrics.css" />
-    <link rel="stylesheet" href="../css/agente-ia.css?v=editorial-v1" />
+    <link rel="stylesheet" href="../css/artesanos/tienda_artesanal.css" />
+    <link rel="stylesheet" href="../css/artesanos/panel_productos.css?v=artisan-products-responsive-v1" />
+    <link rel="stylesheet" href="../componentes/navegacion/menu-sesion.css?v=session-menu-v4" />
+    <link rel="stylesheet" href="../componentes/seguridad/cambio-contrasena.css?v=password-change-v1" />
+    <link rel="stylesheet" href="../css/reportes/metricas_clics.css?v=artisan-report-card-v2" />
+    <link rel="stylesheet" href="../css/interfaz/asistente_ia.css?v=editorial-v1" />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <link rel="icon" type="image/png" href="../img/TURISMEASY.png">
-    <script src="../componentes/ui-feedback.js?v=ui-feedback-v6"></script>
-    <link rel="stylesheet" href="../css/estilo-editorial.css?v=editorial-v2" />
+    <script src="../componentes/interfaz/utilidades-interfaz.js?v=ui-feedback-v6"></script>
+    <link rel="stylesheet" href="../css/general/estilo_editorial.css?v=editorial-v2" />
 </head>
 
 <body>
@@ -318,22 +318,26 @@ $artesanoNombreSesion = $_SESSION['artesano_nombre'] ?? 'Artesano';
                     </div>
                 </section>
             </div>
+            <div data-monthly-bulletin data-report-variant="artisan"
+                data-report-endpoint="../login/get_informe_mensual_artesano.php"
+                data-report-description="Descarga un resumen de los clics de WhatsApp en tus productos artesanales."></div>
         </div>
     </main>
 
     <div id="site-footer"></div>
-    <script src="../componentes/footer.js?v=footer-accessible-links-v1"></script>
-    <script src="../componentes/dark-mode-toggle.js"></script>
-    <script src="../componentes/click-metrics-dashboard.js?v=click-metrics-v2"></script>
-    <script src="../js/metricas_clics.js"></script>
-    <script src="../componentes/paginacion.js"></script>
-    <script src="../componentes/menu-sesion.js?v=session-menu-v3"></script>
+    <script src="../componentes/navegacion/pie-pagina.js?v=footer-accessible-links-v2"></script>
+    <script src="../componentes/navegacion/alternar-modo-oscuro.js"></script>
+    <script src="../componentes/reportes/panel-metricas-clics.js?v=click-metrics-v2"></script>
+    <script src="../js/administracion/metricas_clics.js"></script>
+    <script src="../componentes/interfaz/paginacion.js"></script>
+    <script src="../componentes/navegacion/menu-sesion.js?v=session-menu-v4"></script>
     <script>window.TESessionMenu.mount();</script>
-    <script src="../js/artesano-product-dashboard.js?v=product-dashboard-v1"></script>
-    <script src="../js/admin.js?v=product-dashboard-v1"></script>
-    <script src="../componentes/cambio-contrasena.js?v=password-change-v1"></script>
-    <script src="../js/configuracion_artesano.js?v=artisan-settings-v1"></script>
-    <script src="../componentes/agente-ia.js?v=private-chat-memory-v1"></script>
+    <script src="../js/artesanos/panel_productos_artesano.js?v=product-dashboard-v1"></script>
+    <script src="../js/artesanos/administrar_productos_artesanales.js?v=product-dashboard-v1"></script>
+    <script src="../componentes/seguridad/cambio-contrasena.js?v=password-change-v1"></script>
+    <script src="../componentes/reportes/boletin-mensual.js?v=monthly-bulletin-component-v2"></script>
+    <script src="../js/artesanos/configuracion_artesano.js?v=artisan-settings-v1"></script>
+    <script src="../componentes/asistente/agente-ia.js?v=private-chat-memory-v2"></script>
     <script src="../menu_accesibilidad/menu.js?v=editorial-v3"></script>
 </body>
 

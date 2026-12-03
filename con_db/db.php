@@ -1,14 +1,17 @@
 <?php
+
+require_once __DIR__ . '/cargar_entorno.php';
+
 /**
  * db.php
  * Conexión a la base de datos PostgreSQL de TourismEasy usando PDO.
  */
 
-$DB_HOST = "localhost";
-$DB_PORT = "5432";
-$DB_NAME = "db_tourismeasy";
-$DB_USER = "gr_tourismeasy";
-$DB_PASS = "dajaide";
+$DB_HOST = obtenerVariableEntornoRequerida('DB_HOST');
+$DB_PORT = obtenerVariableEntornoRequerida('DB_PORT');
+$DB_NAME = obtenerVariableEntornoRequerida('DB_NAME');
+$DB_USER = obtenerVariableEntornoRequerida('DB_USER');
+$DB_PASS = obtenerVariableEntornoRequerida('DB_PASSWORD');
 
 // ── Cadena de conexión (DSN) para PostgreSQL ──
 $dsn = "pgsql:host={$DB_HOST};port={$DB_PORT};dbname={$DB_NAME}";

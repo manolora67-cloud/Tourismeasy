@@ -75,7 +75,7 @@ foreach ($archivo in $archivos) {
 
 En los formularios, la descripción de accesibilidad es opcional y pertenece a cada publicación; la descripción general se guarda una vez en el perfil de empresa.
 
-La nueva configuración también requiere `admin/limite_edicion_perfil.php` y `componentes/configuracion-limite-perfil.js`, incluidos en el código de la aplicación.
+La nueva configuración también requiere `admin/limite_edicion_perfil.php` y `componentes/seguridad/configuracion-limite-perfil.js`, incluidos en el código de la aplicación.
 
 Las preferencias del aviso de cookies no se almacenan en PostgreSQL: el navegador las conserva localmente y el usuario puede cambiarlas desde **Preferencias de cookies** en el pie de página. No requieren tablas, cambios de esquema ni migraciones.
 
@@ -115,6 +115,7 @@ psql -v ON_ERROR_STOP=1 -U postgres -d tourismeasy -f .\functions\crud_empresas\
 psql -v ON_ERROR_STOP=1 -U postgres -d tourismeasy -f .\functions\crud_empresas\fn_actualizar_perfil_empresa.sql
 psql -v ON_ERROR_STOP=1 -U postgres -d tourismeasy -f .\functions\crud_artesanos\fn_registrar_artesano.sql
 psql -v ON_ERROR_STOP=1 -U postgres -d tourismeasy -f .\functions\crud_artesanos\fn_actualizar_contacto_artesano.sql
+psql -v ON_ERROR_STOP=1 -U postgres -d tourismeasy -f .\functions\crud_artesanos\fn_informe_mensual_artesano.sql
 psql -v ON_ERROR_STOP=1 -U postgres -d tourismeasy -f .\functions\crud_administracion\fn_actualizar_perfil_admin.sql
 psql -v ON_ERROR_STOP=1 -U postgres -d tourismeasy -f .\functions\crud_administracion\fn_actualizar_tema_global.sql
 psql -v ON_ERROR_STOP=1 -U postgres -d tourismeasy -f .\functions\crud_festividades\fn_listar_festividades.sql
@@ -256,6 +257,7 @@ $user = 'postgres'
 $archivos = @(
 	'.\functions\crud_empresas\fn_obtener_meta_edicion_perfil_empresa_detallada.sql',
 	'.\functions\crud_empresas\fn_obtener_meta_edicion_perfil_empresa.sql',
+	'.\functions\crud_artesanos\fn_informe_mensual_artesano.sql',
 	'.\functions\seguridad\fn_obtener_nombre_recuperacion.sql',
 	'.\functions\crud_referencias\fn_sue_buscar_transportes_ruta.sql',
 	'.\functions\seguridad\fn_operaciones_sesion_activa.sql',
@@ -344,7 +346,7 @@ foreach ($funcion in $funciones) {
 }
 ```
 
-El cambio de contraseña de administrador, empresa y artesano usa el componente compartido `componentes/cambio-contrasena.js` y la función `functions/seguridad/fn_actualizar_contrasena_cuenta.sql`. El formulario permite hasta tres cambios exitosos por cuenta en cada mes calendario; el conteo comienza al desplegar esta función y no incluye restablecimientos desde el enlace de recuperación. La tabla de conteo y su índice están definidos en `DB_TOURISMEASY.sql`.
+El cambio de contraseña de administrador, empresa y artesano usa el componente compartido `componentes/seguridad/cambio-contrasena.js` y la función `functions/seguridad/fn_actualizar_contrasena_cuenta.sql`. El formulario permite hasta tres cambios exitosos por cuenta en cada mes calendario; el conteo comienza al desplegar esta función y no incluye restablecimientos desde el enlace de recuperación. La tabla de conteo y su índice están definidos en `DB_TOURISMEASY.sql`.
 
 Instala las funciones SQL:
 
@@ -354,11 +356,12 @@ psql -v ON_ERROR_STOP=1 -U postgres -d tourismeasy -f .\functions\crud_administr
 psql -v ON_ERROR_STOP=1 -U postgres -d tourismeasy -f .\functions\crud_empresas\fn_actualizar_contrasena_empresa.sql
 ```
 
-La configuración del artesano carga y actualiza sus datos de contacto mediante `e-commerce/perfil_artesano.php` y las funciones `functions/crud_artesanos/fn_obtener_perfil_artesano.sql` y `functions/crud_artesanos/fn_actualizar_contacto_artesano.sql`. Al cambiar el correo, se actualizan tanto el correo de acceso como el de contacto. Instala estas funciones en una base existente:
+La configuración del artesano carga y actualiza sus datos de contacto mediante `e-commerce/perfil_artesano.php` y las funciones `functions/crud_artesanos/fn_obtener_perfil_artesano.sql` y `functions/crud_artesanos/fn_actualizar_contacto_artesano.sql`. El boletín mensual requiere `functions/crud_artesanos/fn_informe_mensual_artesano.sql`, que agrupa los clics registrados por cuenta. Al cambiar el correo, se actualizan tanto el correo de acceso como el de contacto. Instala estas funciones en una base existente:
 
 ```powershell
 psql -v ON_ERROR_STOP=1 -U postgres -d tourismeasy -f .\functions\crud_artesanos\fn_obtener_perfil_artesano.sql
 psql -v ON_ERROR_STOP=1 -U postgres -d tourismeasy -f .\functions\crud_artesanos\fn_actualizar_contacto_artesano.sql
+psql -v ON_ERROR_STOP=1 -U postgres -d tourismeasy -f .\functions\crud_artesanos\fn_informe_mensual_artesano.sql
 ```
 
 Después despliega los PHP de `login/actualizar_contrasena_cuenta.php`, `login/actualizar_contrasena_admin.php`, `login/actualizar_contrasena_empresa.php`, `e-commerce/actualizar_contrasena_artesano.php` y `e-commerce/perfil_artesano.php`, además de los componentes compartidos. Reemplaza el usuario y la base de datos por los de tu instalación.

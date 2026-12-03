@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="../../js/acceso/control_tiempo_sesion.js?v=secure-session-v4"></script>
+    <title>Panel Transporte - TourismEasy</title>
+    <link rel="stylesheet" href="../../css/general/estilos_globales.css?v=session-widget-mobile-v1" />
+    <link rel="stylesheet" href="../../css/acceso/autenticacion.css?v=session-widget-mobile-v2" />
+    <link rel="stylesheet" href="../../componentes/servicios/panel_empresa_servicios.css?v=shared-panels-v1" />
+    <link rel="stylesheet" href="../../css/empresas/panel_transporte.css?v=transport-overrides-v1" />
+    <link rel="stylesheet" href="../../css/reportes/metricas_clics.css" />
+    <link rel="stylesheet" href="../../css/interfaz/asistente_ia.css?v=editorial-v1" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="icon" type="image/png" href="../../img/TURISMEASY.png">
+    <script src="../../componentes/interfaz/utilidades-interfaz.js?v=ui-feedback-v6"></script>
+    <script src="../../componentes/navegacion/menu-sesion.js?v=session-menu-v4"></script>
+    <script src="../../componentes/interfaz/panel-ventanas-modales.js?v=panel-modals-v1"></script>
+    <script src="../../componentes/interfaz/ventana-modal.js"></script>
+    <script src="../../componentes/interfaz/notificacion-flotante.js"></script>
+    <script src="../../componentes/interfaz/boton-accion.js"></script>
+    <script src="../../componentes/interfaz/lista-tarjetas.js"></script>
+    <script src="../../componentes/interfaz/panel-filtros.js"></script>
+    <script src="../../componentes/interfaz/tabla-datos.js"></script>
+    <script src="../../componentes/interfaz/filtro-etiquetas.js"></script>
+    <script src="../../componentes/interfaz/etiqueta-estado.js"></script>
+    <script src="../../componentes/interfaz/barra-busqueda.js"></script>
+    <script src="../../componentes/interfaz/paginacion.js"></script>
+    <link rel="stylesheet" href="../../css/general/estilo_editorial.css?v=editorial-v2" />
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="javascript:location.reload()" class="nav-logo">
+                <img src="../../img/TURISMEASY.png" alt="Logo" class="logo-img" />
+                <span class="logo-text">TOURISMEASY</span>
+            </a>
+            <span class="panel-navbar-label"><i class="fa-solid fa-bus"></i> Panel Transporte</span>
+            <div class="nav-slot">
+                <div id="sessionWidgetSlot" data-role="empresa" data-root="../../" data-active="panel"></div>
+                <button class="btn-dark-mode" id="darkModeToggle"><i class="fa-solid fa-moon"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="panel-main">
+
+        <div class="panel-header">
+            <div class="panel-header-info">
+                <div class="panel-empresa-avatar" id="panelAvatar">EM</div>
+                <div>
+                    <h1 class="panel-empresa-nombre" id="panelNombre" aria-live="polite">Cargando…</h1>
+                    <p class="panel-empresa-sub" id="panelPerfilEstado" aria-live="polite">Cargando datos de la empresa…</p>
+                </div>
+            </div>
+            <div class="panel-header-badges">
+                <span class="panel-badge"><i class="fa-solid fa-bus"></i> Transporte</span>
+                <span class="panel-badge panel-badge--green"><i class="fa-solid fa-circle-check"></i> Activa</span>
+            </div>
+        </div>
+
+        <div class="panel-stats">
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-blue"><i class="fa-solid fa-bus"></i></div>
+                <div class="stat-info"><span class="stat-num" id="statPublicados">Cargando…</span><span
+                        class="stat-label">Transporte publicado</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-green"><i class="fa-brands fa-whatsapp"></i></div>
+                <div class="stat-info"><span class="stat-num" data-clicks-total>Cargando…</span><span
+                        class="stat-label">Clics de WhatsApp</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-orange"><i class="fa-solid fa-sack-dollar"></i></div>
+                <div class="stat-info"><span class="stat-num" id="statPrecioPromedio">Cargando…</span><span
+                        class="stat-label">Precio promedio</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-yellow"><i class="fa-solid fa-calendar-day"></i></div>
+                <div class="stat-info"><span class="stat-num" id="statProximaSalida">Cargando…</span><span
+                        class="stat-label" id="statProximaSalidaLabel">Próxima salida</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-red"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                <div class="stat-info"><span class="stat-num" id="statRutaCara">Cargando…</span><span class="stat-label"
+                        id="statRutaCaraLabel">Ruta más cara</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-blue"><i class="fa-solid fa-arrow-trend-down"></i></div>
+                <div class="stat-info"><span class="stat-num" id="statRutaBarata">Cargando…</span><span class="stat-label"
+                        id="statRutaBarataLabel">Ruta más barata</span></div>
+            </div>
+        </div>
+
+        <section class="click-metrics" data-clicks-dashboard data-clicks-dashboard-template data-recent-item-label="Producto / ruta" aria-label="Contactos por WhatsApp"></section>
+
+        <!-- TAB: MI TRANSPORTE -->
+        <div class="panel-content active" id="tab-servicios">
+            <div class="panel-content-header">
+                <h2><i class="fa-solid fa-bus"></i> Mi Transporte</h2>
+                <button class="btn-panel-add" id="btn-nuevo"><i class="fa-solid fa-plus"></i> Nuevo transporte</button>
+            </div>
+            <div class="panel-table-wrap">
+                <table class="panel-table">
+                    <thead>
+                        <tr>
+                            <th>Ruta</th>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Precio</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-servicios">
+                        <tr>
+                            <td colspan="6" style="text-align:center;color:#64748b;padding:32px;">No hay rutas
+                                registradas aun.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <nav class="pagination panel-product-pagination" id="serviciosPaginacion" aria-label="Paginación de transportes" hidden></nav>
+        </div>
+
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="../../componentes/navegacion/pie-pagina.js?v=footer-help-guides-v3"></script>
+
+    </div>
+
+    <!-- MODAL: NUEVO/EDITAR TRANSPORTE -->
+    <div id="vModal-overlay" class="vm-overlay" aria-hidden="true">
+        <div class="vm-box" role="dialog" aria-modal="true">
+            <div class="vm-topbar"></div>
+            <div class="vm-header">
+                <h2 class="vm-title" id="vModal-title">Nuevo transporte</h2>
+                <button class="vm-close" id="vModal-close">&times;</button>
+            </div>
+            <div class="vm-body">
+                <div class="vm-grid">
+                    <div class="vm-field"><label class="vm-label" for="vm-origen">Origen</label><select
+                            class="vm-input" id="vm-origen">
+                            <option value="">Selecciona un municipio...</option>
+                        </select></div>
+                    <div class="vm-field"><label class="vm-label" for="vm-destino">Destino</label><select
+                            class="vm-input" id="vm-destino">
+                            <option value="">Selecciona un municipio...</option>
+                        </select></div>
+                    <div class="vm-field"><label class="vm-label">Fecha de salida</label><input class="vm-input"
+                            id="vm-fecha" type="date" /></div>
+                    <div class="vm-field">
+                        <label class="vm-label">Hora de salida</label>
+                        <div style="display:flex;gap:6px;align-items:center;">
+                            <select class="vm-input" id="vm-hora-h" style="flex:1;min-width:0;">
+                                <option value="01">01</option>
+                                <option value="02">02</option>
+                                <option value="03">03</option>
+                                <option value="04">04</option>
+                                <option value="05">05</option>
+                                <option value="06">06</option>
+                                <option value="07">07</option>
+                                <option value="08">08</option>
+                                <option value="09">09</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                            </select>
+                            <span style="color:var(--text-muted,#94a3b8);font-weight:700;font-size:1.1rem;">:</span>
+                            <select class="vm-input" id="vm-hora-m" style="flex:1;min-width:0;">
+                                <option value="00">00</option>
+                                <option value="01">01</option>
+                                <option value="02">02</option>
+                                <option value="03">03</option>
+                                <option value="04">04</option>
+                                <option value="05">05</option>
+                                <option value="06">06</option>
+                                <option value="07">07</option>
+                                <option value="08">08</option>
+                                <option value="09">09</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                                <option value="13">13</option>
+                                <option value="14">14</option>
+                                <option value="15">15</option>
+                                <option value="16">16</option>
+                                <option value="17">17</option>
+                                <option value="18">18</option>
+                                <option value="19">19</option>
+                                <option value="20">20</option>
+                                <option value="21">21</option>
+                                <option value="22">22</option>
+                                <option value="23">23</option>
+                                <option value="24">24</option>
+                                <option value="25">25</option>
+                                <option value="26">26</option>
+                                <option value="27">27</option>
+                                <option value="28">28</option>
+                                <option value="29">29</option>
+                                <option value="30">30</option>
+                                <option value="31">31</option>
+                                <option value="32">32</option>
+                                <option value="33">33</option>
+                                <option value="34">34</option>
+                                <option value="35">35</option>
+                                <option value="36">36</option>
+                                <option value="37">37</option>
+                                <option value="38">38</option>
+                                <option value="39">39</option>
+                                <option value="40">40</option>
+                                <option value="41">41</option>
+                                <option value="42">42</option>
+                                <option value="43">43</option>
+                                <option value="44">44</option>
+                                <option value="45">45</option>
+                                <option value="46">46</option>
+                                <option value="47">47</option>
+                                <option value="48">48</option>
+                                <option value="49">49</option>
+                                <option value="50">50</option>
+                                <option value="51">51</option>
+                                <option value="52">52</option>
+                                <option value="53">53</option>
+                                <option value="54">54</option>
+                                <option value="55">55</option>
+                                <option value="56">56</option>
+                                <option value="57">57</option>
+                                <option value="58">58</option>
+                                <option value="59">59</option>
+                            </select>
+                            <select class="vm-input" id="vm-hora-ampm" style="flex:1;min-width:0;">
+                                <option value="AM">AM</option>
+                                <option value="PM">PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="vm-field"><label class="vm-label">Precio (/ persona)</label><input class="vm-input"
+                            id="vm-precio" type="text" placeholder="Ej: $180.000" /></div>
+                    <div class="vm-field">
+                        <label class="vm-label">Clase de servicio</label>
+                        <select class="vm-input" id="vm-clase">
+                            <option value="">Selecciona una clase...</option>
+                        </select>
+                    </div>
+                    <div class="vm-field vm-field--full"><label class="vm-label">Descripcion (opcional)</label><textarea
+                            class="vm-input" id="vm-descripcion" rows="3"
+                            placeholder="Ej: Servicio directo con aire acondicionado..."
+                            style="resize:vertical;"></textarea></div>
+                    <div class="vm-field vm-field--full">
+                        <label class="vm-label" for="vm-acc">Accesibilidad de esta ruta (opcional)</label>
+                        <textarea class="vm-input" id="vm-acc" rows="4" maxlength="2000"
+                            placeholder="Describe las condiciones y apoyos disponibles en esta ruta."
+                            style="resize:vertical;"></textarea>
+                    </div>
+                    <div class="vm-field vm-field--full">
+                        <label class="vm-label">Estado</label>
+                        <select class="vm-input" id="vm-estado">
+                            <option value="activo">Activo</option>
+                            <option value="pendiente">Pendiente</option>
+                            <option value="cancelado">Cancelado</option>
+                        </select>
+                    </div>
+                    <div class="vm-field vm-field--full">
+                        <label class="vm-label">Foto de referencia (opcional)</label>
+                        <input class="vm-input" id="vm-foto" type="file" accept="image/*"
+                            style="padding:8px 12px;cursor:pointer;">
+                        <div id="vm-foto-preview" style="margin-top:8px;display:none;">
+                            <img id="vm-foto-img" src="" alt="Vista previa"
+                                style="width:100%;max-height:160px;object-fit:cover;border-radius:10px;border:1.5px solid #334155;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="vm-footer">
+                <button class="vm-btn-cancel" id="vModal-cancel">Cancelar</button>
+                <button class="vm-btn-save" id="vModal-save"><i class="fa-solid fa-floppy-disk"></i> Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: DETALLE -->
+    <div id="vDetalle-overlay" class="vm-overlay" aria-hidden="true">
+        <div class="vm-box" role="dialog" aria-modal="true">
+            <div class="vm-topbar"></div>
+            <div class="vm-header">
+                <h2 class="vm-title" id="vDetalle-title">Detalle del transporte</h2>
+                <button class="vm-close" id="vDetalle-close">&times;</button>
+            </div>
+            <div class="vm-body">
+                <div id="vDetalle-foto-wrap" style="display:none;margin-bottom:16px;">
+                    <img id="vDetalle-foto" src="" alt="Foto"
+                        style="width:100%;max-height:180px;object-fit:cover;border-radius:10px;border:1.5px solid #334155;">
+                </div>
+                <h3 id="vDetalle-ruta" style="color:var(--theme-primary-light,#a855f7);font-size:1.2rem;margin:0 0 18px 0;"></h3>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;">
+                    <div>
+                        <p style="font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#64748b;margin:0 0 4px">
+                            ORIGEN</p>
+                        <p id="vDetalle-origen" style="margin:0;font-weight:600"></p>
+                    </div>
+                    <div>
+                        <p style="font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#64748b;margin:0 0 4px">
+                            DESTINO</p>
+                        <p id="vDetalle-destino" style="margin:0;font-weight:600"></p>
+                    </div>
+                    <div>
+                        <p style="font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#64748b;margin:0 0 4px">
+                            FECHA</p>
+                        <p id="vDetalle-fecha" style="margin:0;font-weight:600"></p>
+                    </div>
+                    <div>
+                        <p style="font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#64748b;margin:0 0 4px">
+                            HORA</p>
+                        <p id="vDetalle-hora" style="margin:0;font-weight:600"></p>
+                    </div>
+                    <div>
+                        <p style="font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#64748b;margin:0 0 4px">
+                            PRECIO</p>
+                        <p id="vDetalle-precio" style="margin:0;font-weight:700;color:var(--theme-primary-light,#a855f7);font-size:1.1rem"></p>
+                    </div>
+                    <div>
+                        <p style="font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#64748b;margin:0 0 4px">
+                            CLASE DE SERVICIO</p>
+                        <p id="vDetalle-clase" style="margin:0;font-weight:600"></p>
+                    </div>
+                    <div style="grid-column:1/-1">
+                        <p style="font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#64748b;margin:0 0 6px">
+                            ACCESIBILIDAD</p>
+                        <div id="vDetalle-acc"></div>
+                    </div>
+                    <div>
+                        <p style="font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#64748b;margin:0 0 4px">
+                            ESTADO</p>
+                        <div id="vDetalle-estado"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="vm-footer"><button class="vm-btn-cancel" id="vDetalle-close2">Cerrar</button></div>
+        </div>
+    </div>
+
+    <script>
+        // SESION
+        (function () {
+            var sess = (localStorage.getItem("te_session") || sessionStorage.getItem("te_session"));
+            if (!sess) {
+                window.location.href = "../../index.html";
+                return;
+            }
+            var u = JSON.parse(sess);
+            if (u.tipo !== "empresa") {
+                window.location.href = "../../index.html";
+                return;
+            }
+            var av = document.getElementById("panelAvatar"),
+                nm = document.getElementById("panelNombre");
+            if (av) av.textContent = "EM";
+            if (nm) nm.textContent = "Cargando…";
+        })();
+
+        // DARK MODE
+        var dmBtn = document.getElementById("darkModeToggle"),
+            dmIcon = dmBtn.querySelector("i");
+
+        function applyTheme(d) {
+            document.body.classList.toggle("dark-mode", d);
+            dmIcon.className = d ? "fa-solid fa-sun" : "fa-solid fa-moon";
+            localStorage.setItem("theme", d ? "dark" : "light");
+        }
+        var st = localStorage.getItem("theme");
+        applyTheme(st ? st === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches);
+        dmBtn.addEventListener("click", function () {
+            applyTheme(!document.body.classList.contains("dark-mode"));
+        });
+
+        window.TESessionMenu.mount();
+
+        var EST_MAP = {
+            activo: '<span class="status-badge status-badge--active">Activo</span>',
+            pendiente: '<span class="status-badge status-badge--warning">Pendiente</span>',
+            cancelado: '<span class="status-badge status-badge--inactive">Cancelado</span>'
+        };
+
+        // CRUD TRANSPORTE
+        var _foto64 = "",
+            editRow = null,
+            _editId = null,
+            clasesTransporte = [];
+
+        function cargarClasesTransporte() {
+            return fetch("../../transporte/clases.php", {
+                credentials: "include"
+            })
+                .then(function (r) {
+                    return r.json();
+                })
+                .then(function (res) {
+                    if (!res.ok || !res.data) {
+                        throw new Error("No se pudieron cargar las clases.");
+                    }
+
+                    clasesTransporte = res.data;
+
+                    var select = document.getElementById("vm-clase");
+                    select.innerHTML = '<option value="">Selecciona una clase...</option>';
+
+                    clasesTransporte.forEach(function (clase) {
+                        var option = document.createElement("option");
+                        option.value = clase.id;
+                        option.textContent = clase.nombre;
+                        select.appendChild(option);
+                    });
+                })
+                .catch(function (error) {
+                    console.error("Error cargando clases de transporte:", error);
+                    document.getElementById("vm-clase").innerHTML =
+                        '<option value="">No se pudieron cargar las clases</option>';
+                });
+        }
+
+        var clasesTransportePromise = cargarClasesTransporte();
+
+        function cargarCiudadesTransporte() {
+            return fetch("../../datos_referencia.php?tipo=ciudades", {
+                credentials: "include"
+            })
+                .then(function (response) {
+                    return response.json();
+                })
+                .then(function (result) {
+                    if (!result.ok || !result.data || !Array.isArray(result.data.ciudades)) {
+                        throw new Error("No se pudieron cargar los municipios.");
+                    }
+
+                    ["vm-origen", "vm-destino"].forEach(function (id) {
+                        var select = document.getElementById(id);
+                        select.innerHTML = '<option value="">Selecciona un municipio...</option>';
+                        result.data.ciudades.forEach(function (ciudad) {
+                            var option = document.createElement("option");
+                            option.value = ciudad.id;
+                            option.textContent = ciudad.nombre;
+                            select.appendChild(option);
+                        });
+                    });
+                })
+                .catch(function (error) {
+                    console.error("Error cargando municipios de transporte:", error);
+                    ["vm-origen", "vm-destino"].forEach(function (id) {
+                        document.getElementById(id).innerHTML =
+                            '<option value="">No se pudieron cargar los municipios</option>';
+                    });
+                });
+        }
+
+        cargarCiudadesTransporte();
+
+        function fmtDate(iso) {
+            if (!iso || iso.indexOf("-") === -1) return iso || "--";
+            var p = iso.split("-"),
+                mo = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+            return parseInt(p[2], 10) + " de " + mo[parseInt(p[1], 10) - 1] + " de " + p[0];
+        }
+
+        function fmt12(t) {
+            if (!t || t === "--") return t || "--";
+            var p = t.split(":");
+            if (p.length < 2) return t;
+            var h = parseInt(p[0], 10),
+                m = p[1];
+            return (h % 12 || 12) + ":" + m + " " + (h >= 12 ? "PM" : "AM");
+        }
+
+        async function openModal(row) {
+            editRow = row || null;
+            _editId = row ? parseInt(row.dataset.id || "0", 10) : null;
+            document.getElementById("vModal-title").textContent = row ? "Editar transporte" : "Nuevo transporte";
+            if (row) {
+                await clasesTransportePromise;
+                var claseSelect = document.getElementById("vm-clase");
+                if (!Array.from(claseSelect.options).some(function(option) { return option.value === row.dataset.idClase; })) {
+                    var claseInactiva = new Option((row.dataset.nombreClase || row.dataset.idClase || "Clase") + " (inactiva)", row.dataset.idClase);
+                    claseInactiva.disabled = true;
+                    claseSelect.add(claseInactiva);
+                }
+                var cells = row.querySelectorAll("td");
+                document.getElementById("vm-origen").value = row.dataset.idCiudadOrigen || "";
+                document.getElementById("vm-destino").value = row.dataset.idCiudadDestino || "";
+                document.getElementById("vm-fecha").value = row.dataset.fechaSalida || "";
+                // Cargar hora en selects AM/PM
+                (function () {
+                    var t = row.dataset.horaSalida || "08:00";
+                    var p = t.split(":");
+                    var hh = parseInt(p[0] || "8", 10);
+                    var mm = p[1] ? p[1].substring(0, 2) : "00";
+                    var ampm = hh >= 12 ? "PM" : "AM";
+                    var h12 = hh % 12 || 12;
+                    document.getElementById("vm-hora-h").value = h12 < 10 ? "0" + h12 : "" + h12;
+                    document.getElementById("vm-hora-m").value = mm;
+                    document.getElementById("vm-hora-ampm").value = ampm;
+                })();
+                document.getElementById("vm-precio").value = cells[3].textContent.trim();
+                claseSelect.value = row.dataset.idClase || "";
+                document.getElementById("vm-descripcion").value = row.dataset.descripcion || "";
+                document.getElementById("vm-acc").value = row.dataset.accesibilidad || "";
+                var estTexto = cells[4].textContent.trim().toLowerCase();
+                document.getElementById("vm-estado").value = (estTexto === "activo") ? "activo" : "cancelado";
+                var fp = document.getElementById("vm-foto-preview"),
+                    fi = document.getElementById("vm-foto-img");
+                if (row.dataset.imgUrl) {
+                    fi.src = row.dataset.imgUrl;
+                    _foto64 = "";
+                    fp.style.display = "block";
+                } else {
+                    fp.style.display = "none";
+                    fi.src = "";
+                    _foto64 = "";
+                }
+            } else {
+                ["vm-precio", "vm-descripcion"].forEach(function (id) {
+                    document.getElementById(id).value = "";
+                });
+                document.getElementById("vm-acc").value = "";
+                document.getElementById("vm-origen").value = "";
+                document.getElementById("vm-destino").value = "";
+                document.getElementById("vm-fecha").value = "";
+                document.getElementById("vm-clase").value = "";
+                document.getElementById("vm-hora-h").value = "08";
+                document.getElementById("vm-hora-m").value = "00";
+                document.getElementById("vm-hora-ampm").value = "AM";
+                document.getElementById("vm-estado").value = "activo";
+                document.getElementById("vm-foto").value = "";
+                document.getElementById("vm-foto-preview").style.display = "none";
+                document.getElementById("vm-foto-img").src = "";
+                _foto64 = "";
+            }
+            window.TEPanelModals.open("#vModal-overlay");
+            window.TEUI.markClean(document.querySelector("#vModal-overlay .vm-box"));
+        }
+
+        function closeModal() {
+            window.TEPanelModals.close("#vModal-overlay");
+            editRow = null;
+            document.getElementById("vm-foto").value = "";
+            document.getElementById("vm-foto").value = "";
+            document.getElementById("vm-foto-preview").style.display = "none";
+            document.getElementById("vm-foto-img").src = "";
+            _foto64 = "";
+        }
+
+        document.getElementById("vm-foto").addEventListener("change", function (e) {
+            var file = e.target.files[0];
+            if (!file) return;
+            var r = new FileReader();
+            r.onload = function (ev) {
+                _foto64 = ev.target.result;
+                document.getElementById("vm-foto-img").src = _foto64;
+                document.getElementById("vm-foto-preview").style.display = "block";
+            };
+            r.readAsDataURL(file);
+        });
+
+        document.getElementById("btn-nuevo").addEventListener("click", function () {
+            openModal(null);
+        });
+        window.TEPanelModals.bindDiscardClose(
+            "#vModal-overlay",
+            ["#vModal-close", "#vModal-cancel"],
+            closeModal
+        );
+
+        document.getElementById("vModal-save").addEventListener("click", function () {
+            var idCiudadOrigen = document.getElementById("vm-origen").value;
+            var idCiudadDestino = document.getElementById("vm-destino").value;
+            var precioRaw = document.getElementById("vm-precio").value.trim().replace(/[^0-9]/g, "");
+            var fecha = document.getElementById("vm-fecha").value;
+            // Construir hora en 24h desde los selects AM/PM
+            var horaH = parseInt(document.getElementById("vm-hora-h").value, 10);
+            var horaM = document.getElementById("vm-hora-m").value;
+            var horaAmpm = document.getElementById("vm-hora-ampm").value;
+            if (horaAmpm === "PM" && horaH !== 12) horaH += 12;
+            if (horaAmpm === "AM" && horaH === 12) horaH = 0;
+            var hora = (horaH < 10 ? "0" + horaH : "" + horaH) + ":" + horaM;
+            if (!idCiudadOrigen || !idCiudadDestino || idCiudadOrigen === idCiudadDestino
+                || !precioRaw || !fecha || !hora) {
+                window.TEUI.toast("Selecciona municipios distintos para origen y destino, y completa fecha, hora y precio.", "error");
+                return;
+            }
+            var estVal = document.getElementById("vm-estado").value;
+            var desc = document.getElementById("vm-descripcion").value.trim();
+            var accesibilidad = document.getElementById("vm-acc").value.trim();
+            var clase = document.getElementById("vm-clase").value;
+
+            if (!clase) {
+                window.TEUI.toast("Selecciona una clase de servicio.", "error");
+                return;
+            }
+
+            var payload = {
+                id_ciudad_origen: idCiudadOrigen,
+                id_ciudad_destino: idCiudadDestino,
+                fecha_salida: fecha,
+                hora_salida: hora,
+                precio: parseInt(precioRaw, 10),
+                id_clase: parseInt(clase, 10),
+                descripcion: desc,
+                accesibilidad: accesibilidad,
+                disponible: estVal === "activo"
+            };
+            var _fotoFile = document.getElementById("vm-foto").files[0];
+
+            function _doSave(imgUrl) {
+                payload.img_url = imgUrl;
+                if (_editId) payload.id = _editId;
+                var btn = document.getElementById("vModal-save");
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Guardando...';
+                fetch("../../transporte/crear.php", {
+                    method: "POST",
+                    credentials: "include",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(payload)
+                })
+                    .then(function (r) {
+                        return r.json();
+                    })
+                    .then(function (res) {
+                        if (!res.ok) {
+                            window.TEUI.toast(res.error || "No se pudo guardar el transporte.", "error");
+                            return;
+                        }
+                        cargarTransportes();
+                        window.TEUI.toast(_editId ? "Transporte actualizado correctamente." : "Transporte guardado correctamente.");
+                        closeModal();
+                    })
+                    .catch(function () {
+                        window.TEUI.toast("No se pudo conectar para guardar el transporte.", "error");
+                    })
+                    .finally(function () {
+                        btn.disabled = false;
+                        btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Guardar';
+                    });
+            }
+            var _imgActual = document.getElementById("vm-foto-img").src;
+            var _imgUrl = _imgActual && !_imgActual.startsWith("data:") ? _imgActual : null;
+            if (_fotoFile) {
+                var fd = new FormData();
+                fd.append("imagen", _fotoFile);
+                fetch("../../subir_imagen.php", {
+                    method: "POST",
+                    credentials: "include",
+                    body: fd
+                })
+                    .then(function (r) {
+                        return r.json();
+                    })
+                    .then(function (res) {
+                        if (!res.ok || !res.url) {
+                            window.TEUI.toast(res.error || "No se pudo subir la imagen.", "error");
+                            return;
+                        }
+                        _doSave(res.url);
+                    })
+                    .catch(function (error) {
+                        console.error("Error subiendo la imagen del transporte:", error);
+                        window.TEUI.toast("No se pudo subir la imagen. La ruta no se guardó.", "error");
+                    });
+            } else {
+                _doSave(_imgUrl);
+            }
+        });
+
+        async function openDel(row) {
+            var id = parseInt(row.dataset.id || "0", 10);
+            var nombre = row.querySelectorAll("td")[0].textContent.trim();
+            if (!id) return;
+
+            await window.TEUI.confirmDelete({
+                title: "Eliminar transporte",
+                message: '¿Quieres eliminar "' + nombre + '"? Esta acción no se puede deshacer.',
+                endpoint: "../../transporte/eliminar.php",
+                payload: { id: id },
+                button: row.querySelector(".btn-tbl-del"),
+                successMessage: "Transporte eliminado correctamente.",
+                errorMessage: "No se pudo eliminar el transporte.",
+                connectionError: "No se pudo conectar para eliminar el transporte.",
+                logMessage: "Error eliminando el transporte:",
+                onSuccess: cargarTransportes
+            });
+        }
+
+        // DETALLE
+        function openDetalle(row) {
+            var cells = row.querySelectorAll("td");
+            var ruta = cells[0].textContent.trim();
+            var partes = ruta.split(" → ");
+            if (partes.length < 2) partes = ruta.split(" -> ");
+            document.getElementById("vDetalle-ruta").textContent = "Transporte " + ruta;
+            document.getElementById("vDetalle-origen").textContent = (partes[0] || "").trim();
+            document.getElementById("vDetalle-destino").textContent = (partes[1] || "--").trim();
+            document.getElementById("vDetalle-fecha").textContent = fmtDate(row.dataset.fechaSalida || "") || "--";
+            document.getElementById("vDetalle-hora").textContent = fmt12(row.dataset.horaSalida || "") || "--";
+            document.getElementById("vDetalle-precio").textContent = cells[3] ? cells[3].textContent.trim() : "--";
+            document.getElementById("vDetalle-clase").textContent = row.dataset.nombreClase || "Sin clase";
+            document.getElementById("vDetalle-acc").textContent = row.dataset.accesibilidad || "Sin información agregada.";
+            document.getElementById("vDetalle-estado").innerHTML = cells[4] ? cells[4].innerHTML : "";
+            var fw = document.getElementById("vDetalle-foto-wrap"),
+                fi = document.getElementById("vDetalle-foto");
+            if (row.dataset.imgUrl) {
+                fi.src = row.dataset.imgUrl;
+                fw.style.display = "block";
+            } else {
+                fw.style.display = "none";
+            }
+            window.TEPanelModals.open("#vDetalle-overlay");
+        }
+
+        window.TEPanelModals.bindClose("#vDetalle-overlay", ["#vDetalle-close", "#vDetalle-close2"], "Detalle");
+
+        document.getElementById("tabla-servicios").addEventListener("click", function (e) {
+            var row = e.target.closest("tr");
+            if (!row || row.closest("thead")) return;
+            if (e.target.closest(".btn-tbl-view")) openDetalle(row);
+            if (e.target.closest(".btn-tbl-edit")) openModal(row);
+            if (e.target.closest(".btn-tbl-del")) openDel(row);
+        });
+
+        // CONTADOR
+        var transportes = [];
+        var paginaActual = 1;
+        var tamanioPagina = 10;
+
+        function renderPaginaTransportes() {
+            var tbody = document.getElementById("tabla-servicios");
+            tbody.replaceChildren();
+            if (!transportes.length) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px;color:#94a3b8">Aun no has publicado rutas de transporte.</td></tr>';
+            } else {
+                var inicio = (paginaActual - 1) * tamanioPagina;
+                transportes.slice(inicio, inicio + tamanioPagina).forEach(function (item) {
+                    tbody.appendChild(renderFila(item));
+                });
+            }
+
+            var pagination = window.TourismEasyPagination.render({
+                selector: "#serviciosPaginacion",
+                currentPage: paginaActual,
+                totalItems: transportes.length,
+                pageSize: tamanioPagina,
+                label: "Mostrando",
+                onPageChange: function (page) {
+                    paginaActual = page;
+                    renderPaginaTransportes();
+                }
+            });
+            if (pagination) paginaActual = pagination.currentPage;
+        }
+
+        function actualizarContador() {
+            document.getElementById("statPublicados").textContent = transportes.length;
+        }
+
+        // PRECIO PROMEDIO
+        function actualizarPrecioPromedio(data) {
+            var el = document.getElementById("statPrecioPromedio");
+            if (!el) return;
+            if (!data || !data.length) {
+                el.textContent = "—";
+                return;
+            }
+            var suma = data.reduce(function (acc, item) {
+                return acc + (Number(item.precio) || 0);
+            }, 0);
+            var promedio = Math.round(suma / data.length);
+            el.textContent = "$" + promedio.toLocaleString("es-CO");
+        }
+
+        // FECHA CORTA para tarjetas (ej: "22 ago")
+        function fmtDateCorta(iso) {
+            if (!iso || iso.indexOf("-") === -1) return "—";
+            var p = iso.split("-"),
+                mo = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+            return parseInt(p[2], 10) + " " + mo[parseInt(p[1], 10) - 1];
+        }
+
+        // Estadísticas adicionales de precios y próximas salidas.
+        function actualizarStatsExtra(data) {
+            var elRutaCaraNum = document.getElementById("statRutaCara");
+            var elRutaCaraLabel = document.getElementById("statRutaCaraLabel");
+            var elRutaBarataNum = document.getElementById("statRutaBarata");
+            var elRutaBarataLabel = document.getElementById("statRutaBarataLabel");
+            var elProximaNum = document.getElementById("statProximaSalida");
+            var elProximaLabel = document.getElementById("statProximaSalidaLabel");
+
+            if (!data || !data.length) {
+                if (elRutaCaraNum) elRutaCaraNum.textContent = "—";
+                if (elRutaCaraLabel) elRutaCaraLabel.textContent = "Ruta más cara";
+                if (elRutaBarataNum) elRutaBarataNum.textContent = "—";
+                if (elRutaBarataLabel) elRutaBarataLabel.textContent = "Ruta más barata";
+                if (elProximaNum) elProximaNum.textContent = "—";
+                if (elProximaLabel) elProximaLabel.textContent = "Próxima salida";
+                return;
+            }
+
+            // Ruta más cara / más barata
+            var ordenPorPrecio = data.slice().sort(function (a, b) {
+                return (Number(b.precio) || 0) - (Number(a.precio) || 0);
+            });
+            var rutaCara = ordenPorPrecio[0];
+            var rutaBarata = ordenPorPrecio[ordenPorPrecio.length - 1];
+            if (elRutaCaraNum) elRutaCaraNum.textContent = "$" + Number(rutaCara.precio || 0).toLocaleString("es-CO");
+            if (elRutaCaraLabel) elRutaCaraLabel.textContent = "Más cara: " + (rutaCara.origen || "") + " → " + (rutaCara.destino || "");
+            if (elRutaBarataNum) elRutaBarataNum.textContent = "$" + Number(rutaBarata.precio || 0).toLocaleString("es-CO");
+            if (elRutaBarataLabel) elRutaBarataLabel.textContent = "Más barata: " + (rutaBarata.origen || "") + " → " + (rutaBarata.destino || "");
+
+            // Próxima salida (primera fecha_salida futura o de hoy en adelante)
+            var hoy = new Date();
+            hoy.setHours(0, 0, 0, 0);
+            var futuras = data.filter(function (item) {
+                if (!item.fecha_salida) return false;
+                var f = new Date(item.fecha_salida + "T00:00:00");
+                return f >= hoy;
+            }).sort(function (a, b) {
+                return new Date(a.fecha_salida) - new Date(b.fecha_salida);
+            });
+            if (futuras.length) {
+                var proxima = futuras[0];
+                if (elProximaNum) elProximaNum.textContent = fmtDateCorta(proxima.fecha_salida);
+                if (elProximaLabel) elProximaLabel.textContent = "Próxima: " + (proxima.origen || "") + " → " + (proxima.destino || "");
+            } else {
+                if (elProximaNum) elProximaNum.textContent = "—";
+                if (elProximaLabel) elProximaLabel.textContent = "Sin salidas próximas";
+            }
+        }
+
+        // RENDERIZAR FILA
+        function renderFila(item) {
+            var tr = document.createElement("tr");
+            tr.dataset.id = item.id || "";
+            tr.dataset.descripcion = item.descripcion || "";
+            tr.dataset.accesibilidad = item.accesibilidad || "";
+            tr.dataset.fechaSalida = item.fecha_salida || "";
+            tr.dataset.horaSalida = item.hora_salida || "";
+            tr.dataset.imgUrl = item.img_url || "";
+            tr.dataset.idClase = item.id_clase || "";
+            tr.dataset.nombreClase = item.nombre_clase || "";
+            tr.dataset.idCiudadOrigen = item.id_ciudad_origen || "";
+            tr.dataset.idCiudadDestino = item.id_ciudad_destino || "";
+            var dispHtml = item.disponible ? '<span class="estado-activo">Activo</span>' : '<span class="estado-cancelado">Inactivo</span>';
+            tr.innerHTML = "<td><strong>" + (item.origen || "") + " &rarr; " + (item.destino || "") + "</strong></td>" +
+                "<td>" + (fmtDate(item.fecha_salida) || "--") + "</td>" +
+                "<td>" + fmt12(item.hora_salida || "") + "</td>" +
+                '<td><strong class="precio-purple">$' + Number(item.precio || 0).toLocaleString("es-CO") + "</strong></td>" +
+                "<td>" + dispHtml + "</td>" +
+                '<td><div class="table-actions"><button class="btn-tbl-view" title="Ver detalle"><i class="fa-solid fa-eye"></i></button><button class="btn-tbl-edit"><i class="fa-solid fa-pen"></i></button><button class="btn-tbl-del"><i class="fa-solid fa-trash"></i></button></div></td>';
+            return tr;
+        }
+
+        // CARGAR DESDE BD
+        function cargarTransportes() {
+            var tbody = document.getElementById("tabla-servicios");
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px;color:#94a3b8"><i class="fa-solid fa-spinner fa-spin"></i> Cargando...</td></tr>';
+            fetch("../../transporte/listar.php?panel=1", {
+                credentials: "include",
+                cache: "no-store"
+            })
+                .then(function (r) {
+                    if (!r.ok) throw new Error("El servidor respondió con HTTP " + r.status);
+                    return r.json();
+                })
+                .then(function (res) {
+                    if (!res.ok || !Array.isArray(res.data)) {
+                        throw new Error(res.error || "No se recibieron las rutas de transporte.");
+                    }
+                    transportes = res.data;
+                    paginaActual = Math.min(paginaActual, Math.max(1, Math.ceil(transportes.length / tamanioPagina)));
+                    renderPaginaTransportes();
+                    actualizarContador();
+                    actualizarPrecioPromedio(res.data);
+                    actualizarStatsExtra(res.data);
+                })
+                .catch(function (error) {
+                    console.error("No se pudieron cargar las rutas de transporte:", error);
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#ef4444;padding:24px">Error al cargar las rutas. Recarga la pagina.</td></tr>';
+                    ["statPublicados", "statPrecioPromedio", "statRutaCara", "statRutaBarata", "statProximaSalida"].forEach(function (id) {
+                        var element = document.getElementById(id);
+                        if (element) element.textContent = "No disponible";
+                    });
+                });
+        }
+        cargarTransportes();
+
+        // FOOTER MODALES
+    </script>
+    <script src="../../componentes/reportes/panel-metricas-clics.js?v=click-metrics-v2"></script>
+    <script src="../../js/empresas/encabezado_perfil_empresa.js"></script>
+    <script src="../../js/administracion/metricas_clics.js"></script>
+    <script src="../../componentes/asistente/agente-ia.js?v=private-chat-memory-v3"></script>
+    <script src="../../menu_accesibilidad/menu.js?v=editorial-v3"></script>
+</body>
+
+</html>

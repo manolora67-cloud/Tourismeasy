@@ -4,6 +4,7 @@
  * Envía el correo de recuperación usando PHPMailer + Gmail SMTP.
  */
 
+require_once __DIR__ . '/../con_db/cargar_entorno.php';
 require_once __DIR__ . '/../vendor/autoload.php';
 
 use PHPMailer\PHPMailer\PHPMailer;
@@ -91,14 +92,14 @@ function crearMailerTourismEasy(string $emailDestino, string $nombreDestino): PH
 {
     $mail = new PHPMailer(true);
     $mail->isSMTP();
-    $mail->Host = 'smtp.gmail.com';
+    $mail->Host = obtenerVariableEntornoRequerida('SMTP_HOST');
     $mail->SMTPAuth = true;
-    $mail->Username = 'tourismeasyadso@gmail.com';
-    $mail->Password = 'jioq ucah vqsg hvsg';
+    $mail->Username = obtenerVariableEntornoRequerida('SMTP_USERNAME');
+    $mail->Password = obtenerVariableEntornoRequerida('SMTP_PASSWORD');
     $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-    $mail->Port = 465;
+    $smtpPort = filter_var(obtenerVariableEntornoRequerida('SMTP_PORT'), FILTER_VALIDATE_INT);     if ($smtpPort === false || $smtpPort < 1 || $smtpPort > 65535) {         throw new RuntimeException('La variable SMTP_PORT debe contener un puerto válido.');     }     $mail->Port = $smtpPort;
     $mail->CharSet = 'UTF-8';
-    $mail->setFrom('tourismeasyadso@gmail.com', 'TourismEasy Soporte');
+    $mail->setFrom(obtenerVariableEntornoRequerida('SMTP_FROM_EMAIL'), obtenerVariableEntornoRequerida('SMTP_FROM_NAME'));
     $mail->addAddress($emailDestino, $nombreDestino);
 
     return $mail;
@@ -129,7 +130,7 @@ function enviarAvisoNuevaSolicitud(PDO $pdo, string $tipoSolicitud, string $nomb
     $nombreTipo = $tipoSolicitud === 'empresa' ? 'empresa' : 'artesano';
     $nombreHtml = htmlspecialchars($nombreSolicitante, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     $seccionHtml = htmlspecialchars($secciones[$tipoSolicitud], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-    $urlRevision = 'https://www.adsoserver.site/Tourismeasy/html/login.html';
+    $urlRevision = 'https://www.adsoserver.site/Tourismeasy/html/acceso/inicio_sesion.html';
     $urlHtml = htmlspecialchars($urlRevision, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 
     foreach ($administradores as $administrador) {

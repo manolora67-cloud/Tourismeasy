@@ -55,8 +55,8 @@ TourismEasy es una plataforma web para descubrir Santander, Colombia. Conecta a 
    ```
 
 3. Crea la base de datos e importa el esquema y los datos de referencia. Sigue la [guía de la base de datos](db/README.md).
-4. Configura la conexión PostgreSQL de [con_db/db.php](con_db/db.php) para tu instancia local. La configuración está en un archivo versionado; no publiques cambios que incluyan credenciales.
-5. Configura los servicios externos que necesites. Copia `api/config.local.php.example` como `api/config.local.php` y agrega tus credenciales locales. El asistente puede usar `GROQ_API_KEY` o `groq_key` en ese archivo. `api/config.local.php` está excluido de Git: en el servidor debes cargarlo por separado y mantenerlo privado. Cloudinary y el correo aún tienen credenciales configuradas en el código; no los habilites en un entorno compartido hasta migrarlas a una configuración local y no versionada.
+4. Copia `.env.example` como `.env` y completa la conexión PostgreSQL y los servicios que vayas a utilizar. El cargador de [con_db/cargar_entorno.php](con_db/cargar_entorno.php) lee ese archivo desde la raíz; las variables definidas por el servidor tienen prioridad.
+5. Mantén `.env` fuera de Git y no lo publiques. En producción, configura las variables en el servidor o guarda `.env` fuera del directorio público. Apache bloquea el acceso web a los archivos `.env*`; en otros servidores configura una regla equivalente.
 6. Desde la raíz del proyecto, inicia el servidor integrado de PHP:
 
    ```sh
@@ -84,11 +84,30 @@ El idioma inglés se aplica inmediatamente con un glosario local de palabras y f
 | Ruta | Contenido |
 | --- | --- |
 | [index.html](index.html) | Página principal. |
-| [html/](html/) | Páginas de acceso, perfiles, paneles y catálogos. |
+| [html/](html/) | Páginas organizadas por función. |
+| [html/acceso/](html/acceso/) | Inicio de sesión y recuperación de cuenta. |
+| [html/administracion/](html/administracion/) | Panel, perfil, catálogos y configuración de administración. |
+| [html/empresas/](html/empresas/) | Paneles y perfiles de empresas. |
+| [html/publico/](html/publico/) | Tienda artesanal y páginas públicas de servicios y destinos. |
 | [metaverso/](metaverso/) | Experiencia 3D, estilos y lógica del metaverso de Santander. |
 | [css/](css/) | Estilos de la interfaz. |
-| [js/](js/) | Lógica de las páginas y controladores del navegador. |
-| [js/artesano-product-dashboard.js](js/artesano-product-dashboard.js) | Filtros, paginación y estadísticas del panel de productos de artesanos. |
+| [css/acceso/](css/acceso/) | Acceso, recuperación y CAPTCHA. |
+| [css/administracion/](css/administracion/) | Paneles, catálogos y contenido administrativo. |
+| [css/artesanos/](css/artesanos/) | Tienda artesanal y panel de productos. |
+| [css/contenido/](css/contenido/) | Artículos, festividades, reseñas y contenido editorial. |
+| [css/empresas/](css/empresas/) | Paneles de empresas y transporte. |
+| [css/general/](css/general/) | Estilos globales, páginas de usuario y errores. |
+| [css/interfaz/](css/interfaz/) | Asistente y preferencias de interfaz. |
+| [css/reportes/](css/reportes/) | Métricas y reportes. |
+| [css/servicios/](css/servicios/) | Hospedaje, transporte y planes turísticos. |
+| [js/](js/) | Lógica del navegador organizada por función. |
+| [js/acceso/](js/acceso/) | Autenticación, CAPTCHA y control de sesiones. |
+| [js/administracion/](js/administracion/) | Lógica de páginas y herramientas administrativas. |
+| [js/artesanos/](js/artesanos/) | Administración de productos y configuración de artesanos. |
+| [js/empresas/](js/empresas/) | Perfil y actividad reciente de empresas. |
+| [js/interfaz/](js/interfaz/) | Preferencias, reseñas, imágenes y utilidades compartidas. |
+| [js/servicios/](js/servicios/) | Lógica de transporte, hospedaje, planes y tienda artesanal. |
+| [js/artesanos/panel_productos_artesano.js](js/artesanos/panel_productos_artesano.js) | Filtros, paginación y estadísticas del panel de productos de artesanos. |
 | [componentes/](componentes/) | Componentes compartidos de interfaz y contenido. |
 | [login/](login/), [recuperacion/](recuperacion/), [resenas/](resenas/) | Endpoints de cuentas, recuperación y reseñas. |
 | [planes/](planes/), [hospedaje/](hospedaje/), [transporte/](transporte/) | Endpoints de servicios turísticos. |
@@ -108,39 +127,42 @@ Leaflet 1.9.4 se carga desde el CDN de unpkg mediante etiquetas `<link>` y `<scr
 
 Los componentes se cargan desde las páginas que los usan; no requieren un proceso de compilación independiente.
 
+Las subcarpetas de `componentes/`, `html/` y `js/` agrupan archivos por responsabilidad. Los nombres de las páginas y scripts se mantienen en español; las rutas nuevas se usan en los enlaces internos y externos del proyecto.
+
 | Archivo | Responsabilidad |
 | --- | --- |
-| [componentes/ui-feedback.js](componentes/ui-feedback.js) | Diálogos de confirmación, notificaciones, comprobación de formularios modificados y cierre de sesión para las páginas integradas. |
-| [componentes/panel-modals.js](componentes/panel-modals.js) | Apertura, cierre y confirmación de salida de los modales de edición de hospedaje, planes y transporte. |
-| [componentes/modal.js](componentes/modal.js) | Modal reutilizable con apertura/cierre y control de atributos ARIA para cualquier vista. |
-| [componentes/toast.js](componentes/toast.js) | Sistema de notificaciones flotantes tipo toast para mensajes de éxito, error o información. |
-| [componentes/boton-accion.js](componentes/boton-accion.js) | Botones de acción reutilizables con eventos personalizados para acciones de CTA. |
-| [componentes/lista-tarjetas.js](componentes/lista-tarjetas.js) | Renderer genérico para listas de tarjetas y contenido dinámico en páginas de catálogo. |
-| [componentes/panel-filtros.js](componentes/panel-filtros.js) | Panel de filtros reutilizable que captura el formulario y dispara eventos de búsqueda/filtro. |
-| [componentes/panel_empresa_servicios.css](componentes/panel_empresa_servicios.css) | Estilos compartidos de los paneles de servicios de empresas. |
-| [componentes/click-metrics-dashboard.js](componentes/click-metrics-dashboard.js) | Plantilla del tablero de clics de WhatsApp reutilizada por los paneles compatibles. |
-| [componentes/destinos.js](componentes/destinos.js) y [componentes/articulos.js](componentes/articulos.js) | Contenido descriptivo de destinos y fichas de municipios. |
-| [componentes/footer.js](componentes/footer.js) | Pie de página compartido y ventanas emergentes informativas, incluida la declaración de accesibilidad. |
+| [componentes/interfaz/utilidades-interfaz.js](componentes/interfaz/utilidades-interfaz.js) | Diálogos de confirmación, notificaciones, comprobación de formularios modificados y cierre de sesión para las páginas integradas. |
+| [componentes/interfaz/panel-ventanas-modales.js](componentes/interfaz/panel-ventanas-modales.js) | Apertura, cierre y confirmación de salida de los modales de edición de hospedaje, planes y transporte. |
+| [componentes/interfaz/ventana-modal.js](componentes/interfaz/ventana-modal.js) | Ventana modal reutilizable con apertura/cierre y control de atributos ARIA para cualquier vista. |
+| [componentes/interfaz/notificacion-flotante.js](componentes/interfaz/notificacion-flotante.js) | Sistema de notificaciones flotantes para mensajes de éxito, error o información. |
+| [componentes/interfaz/boton-accion.js](componentes/interfaz/boton-accion.js) | Botones de acción reutilizables para acciones principales. |
+| [componentes/interfaz/lista-tarjetas.js](componentes/interfaz/lista-tarjetas.js) | Generador genérico de listas de tarjetas y contenido dinámico en páginas de catálogo. |
+| [componentes/interfaz/panel-filtros.js](componentes/interfaz/panel-filtros.js) | Panel de filtros reutilizable que captura el formulario y dispara eventos de búsqueda/filtro. |
+| [componentes/servicios/panel_empresa_servicios.css](componentes/servicios/panel_empresa_servicios.css) | Estilos compartidos de los paneles de servicios de empresas. |
+| [componentes/reportes/panel-metricas-clics.js](componentes/reportes/panel-metricas-clics.js) | Plantilla del tablero de clics de WhatsApp reutilizada por los paneles compatibles. |
+| [componentes/contenido/destinos.js](componentes/contenido/destinos.js) y [componentes/contenido/articulos.js](componentes/contenido/articulos.js) | Contenido descriptivo de destinos y fichas de municipios. |
+| [componentes/navegacion/pie-pagina.js](componentes/navegacion/pie-pagina.js) | Pie de página compartido y ventanas emergentes informativas, incluida la declaración de accesibilidad. |
 | [menu_accesibilidad/menu.js](menu_accesibilidad/menu.js) y [menu_accesibilidad/menu.css](menu_accesibilidad/menu.css) | Menú flotante de accesibilidad, preferencias de presentación y carga del traductor local. |
 
 ### Convención de organización
 
 - La capa de base de datos sigue en [functions/](functions/) como funciones PostgreSQL y SQL reutilizables.
 - Los elementos repetidos de interfaz quedan en [componentes/](componentes/), sin crear capas extra de servicios o repositorios innecesarias.
+- Las páginas de [html/](html/) y los scripts de [js/](js/) se agrupan por área para facilitar su localización.
 - Las páginas de negocio viven en sus carpetas específicas, como [e-commerce/](e-commerce/), [hospedaje/](hospedaje/), [planes/](planes/), [transporte/](transporte/) y [admin/](admin/).
-- La lógica de navegador y UI compartida no se duplica; se reutiliza desde un mismo componente base para mantener el proyecto claro y mantenible.
+- La lógica de navegador y de interfaz compartida no se duplica; se reutiliza desde un mismo componente base para mantener el proyecto claro y mantenible.
 
 El panel artesanal reutiliza el tablero de clics, con datos limitados por la sesión de artesano. Para una base nueva, el esquema y las funciones relacionados se describen en [db/README.md](db/README.md); las funciones SQL no se ejecutan automáticamente al cargar PHP.
 
 ### Uso práctico de los componentes
 
-Los componentes compartidos se cargan directamente en la vista que los usa con etiquetas `<script>` normales, sin pipeline ni compilación. La idea es mantenerlos reutilizables y simples.
+Los componentes compartidos se cargan directamente en la vista que los usa con etiquetas `<script>` normales, sin herramientas de compilación. La idea es mantenerlos reutilizables y simples.
 
 ```html
-<script src="../componentes/modal.js"></script>
-<script src="../componentes/toast.js"></script>
-<script src="../componentes/boton-accion.js"></script>
-<script src="../componentes/filtro-chips.js"></script>
+<script src="../../componentes/interfaz/ventana-modal.js"></script>
+<script src="../../componentes/interfaz/notificacion-flotante.js"></script>
+<script src="../../componentes/interfaz/boton-accion.js"></script>
+<script src="../../componentes/interfaz/filtro-etiquetas.js"></script>
 ```
 
 #### Modal reutilizable
@@ -225,9 +247,9 @@ window.TourismEasyTableData.render({
 
 ## Configuración y seguridad
 
-- No guardes claves API, contraseñas SMTP, credenciales de Cloudinary ni contraseñas de la base de datos en Git. **La configuración actual del proyecto todavía contiene credenciales en archivos versionados**: no las reutilices en un despliegue compartido. Rótalas si siguen activas y migra la configuración a variables de entorno o archivos locales ignorados por Git.
-- `.gitignore` excluye `con_db/db.php`, `api/cloudinary_config.php` y `recuperacion/servicio_correo.php` para evitar que nuevos archivos no rastreados con esos nombres se agreguen por accidente. Como ya están rastreados por Git, esas reglas no los quitan del repositorio ni del historial; hay que migrar la configuración antes de dejar de rastrearlos. `api/config.local.php` sí es local y está ignorado.
-- La llave Groq puede configurarse en el archivo local ignorado `api/config.local.php` o como variable de entorno `GROQ_API_KEY`. No la escribas en archivos versionados ni la compartas. En esta versión, la conexión PostgreSQL, Cloudinary y SMTP siguen configurados directamente en [con_db/db.php](con_db/db.php), [api/cloudinary_config.php](api/cloudinary_config.php) y [recuperacion/servicio_correo.php](recuperacion/servicio_correo.php), respectivamente.
+- No guardes claves API, contraseñas SMTP, credenciales de Cloudinary ni contraseñas de la base de datos en Git. `.env` está excluido y `.env.example` solo contiene nombres de variables y valores vacíos/de ejemplo.
+- La aplicación lee `DB_*`, `GROQ_API_KEY`, `MAPILLARY_ACCESS_TOKEN`, `CLOUDINARY_*` y `SMTP_*` desde el entorno o el `.env` local. Rota las credenciales que antes estuvieron en los archivos versionados; eliminarlas del código actual no las borra del historial de Git.
+- Apache bloquea el acceso HTTP a archivos `.env*` mediante `.htaccess`. Si usas otro servidor, deniega ese acceso o almacena `.env` fuera del document root.
 - La sesión autenticada vive en el servidor y se identifica mediante la cookie de sesión de PHP (`HttpOnly`, `SameSite=Lax` y `Secure` cuando se detecta HTTPS). La inactividad vence a los 10 minutos; cerrar sesión invalida la sesión en el servidor. La cookie `te_device` es un token opaco de reconocimiento del dispositivo (400 días), también `HttpOnly`, `SameSite=Lax` y `Secure` cuando se detecta HTTPS; reconocer el dispositivo no prolonga una sesión vencida. Los navegadores pueden mostrar estas cookies en sus herramientas de desarrollo; `HttpOnly` impide que el JavaScript de la página las lea. Las claves de interfaz `te_session` y `te_ecommerce_session` solo conservan el rol y, para empresas, el tipo de servicio: no deben guardar identificadores, correos, nombres ni credenciales. Las listas públicas (por ejemplo, municipios) y preferencias de presentación pueden almacenarse en el navegador; no autentican al usuario. El historial de Sue se mantiene en memoria y se borra al recargar la página.
 - En las herramientas de red del navegador es normal ver las respuestas HTML, CSS, JavaScript y JSON que el sitio necesita. PHP debe ejecutarse en el servidor: el navegador puede mostrar la solicitud y su respuesta, pero no debería recibir el código fuente PHP. No incluyas secretos en HTML o JavaScript; limita los datos personales enviados por cada endpoint a los necesarios para esa pantalla.
 - Los registros insertados por el esquema son datos iniciales/de demostración; reemplázalos y revisa las cuentas antes de usar la plataforma en producción.
