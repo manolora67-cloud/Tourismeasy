@@ -53,7 +53,7 @@ $contenido = $resultado !== null
         .yes{background:var(--theme-primary-dark,#6d28d9);color:#fff}.no{background:#f7f5f1;color:#29261f}
     </style>
     <link rel="stylesheet" href="../css/general/estilo_editorial.css?v=editorial-v2">
-    <link rel="stylesheet" href="../css/general/tipografia_global.css?v=unified-typeface-v1" />
+    <link rel="stylesheet" href="../css/general/tipografia_global.css?v=mona-sans-v1" />
 </head>
 <body>
 <main>

@@ -97,7 +97,7 @@ El idioma inglés se aplica inmediatamente con un glosario local de palabras y f
 | [css/contenido/](css/contenido/) | Artículos, festividades, reseñas y contenido editorial. |
 | [css/empresas/](css/empresas/) | Paneles de empresas y transporte. |
 | [css/general/](css/general/) | Estilos globales, páginas de usuario y errores. |
-| [css/general/tipografia_global.css](css/general/tipografia_global.css) | Unifica la tipografía Open Sans en páginas, paneles, menús y controles; conserva las fuentes de iconos. |
+| [css/general/tipografia_global.css](css/general/tipografia_global.css) | Unifica la tipografía Mona Sans en páginas, paneles, menús y controles; conserva las fuentes de iconos. |
 | [css/interfaz/](css/interfaz/) | Asistente y preferencias de interfaz. |
 | [css/reportes/](css/reportes/) | Métricas y reportes. |
 | [css/servicios/](css/servicios/) | Hospedaje, transporte y planes turísticos. |
