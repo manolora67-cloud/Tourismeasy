@@ -372,7 +372,7 @@
                 const result = await response.json();
                 if (!response.ok || !result.ok) throw new Error(result.error || "No se pudo enviar la solicitud.");
                 registerForm.reset();
-                registerStatus.textContent = "Solicitud enviada. El equipo revisará la información y contactará a la empresa.";
+                registerStatus.textContent = "¡Solicitud enviada con éxito! Revisaremos tus datos y te notificaremos el resultado en el correo registrado en un plazo estimado de 24 horas. Revisa también la carpeta de correo no deseado.";
                 registerStatus.classList.add("ok");
             } catch (error) {
                 registerStatus.textContent = error.message;

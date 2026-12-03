@@ -299,7 +299,7 @@
                     showMsg('registerMsg', data.error || 'Error al registrar.', 'error');
                     return;
                 }
-                showMsg('registerMsg', 'Solicitud enviada. Un administrador revisará tus datos.', 'success');
+                showMsg('registerMsg', '¡Solicitud enviada con éxito! Revisaremos tus datos y te notificaremos el resultado en el correo registrado en un plazo estimado de 24 horas. Revisa también la carpeta de correo no deseado.', 'success');
                 formRegister.reset();
             })
             .catch(function() {

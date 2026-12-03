@@ -487,6 +487,7 @@
         "Correo enviado correctamente.": "Email sent successfully.",
         "Solicitud enviada correctamente.": "Request submitted successfully.",
         "Solicitud recibida correctamente.": "Request received successfully.",
+        "¡Solicitud enviada con éxito! Revisaremos tus datos y te notificaremos el resultado en el correo registrado en un plazo estimado de 24 horas. Revisa también la carpeta de correo no deseado.": "Your request was submitted successfully! We will review your details and email you the result within an estimated 24 hours. Please also check your spam folder.",
         "Solicitud aprobada.": "Request approved.",
         "Solicitud rechazada.": "Request rejected.",
         "Solicitud rechazada correctamente.": "Request rejected successfully.",

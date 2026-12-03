@@ -1802,6 +1802,10 @@ body.dark-mode .btn-volver:hover {
    ============================================================ */
 
 @media (max-width: 767px) {
+    .nav-container > .panel-navbar-label {
+        display: none;
+    }
+
     .logo-img {
         height: 44px;
         width: 44px;

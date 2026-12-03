@@ -852,12 +852,8 @@ body.dark-mode .panel-select option {
         font-size: 1.1rem;
     }
 
-    /* En móvil ocultamos nombre y tipo del widget de sesión para ahorrar espacio */
+    /* En móvil dejamos visible el servicio para identificar la cuenta. */
     .session-name {
-        display: none;
-    }
-
-    .session-tipo {
         display: none;
     }
 }
