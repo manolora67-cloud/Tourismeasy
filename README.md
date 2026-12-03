@@ -8,7 +8,7 @@ TourismEasy es una plataforma web para descubrir Santander, Colombia. Conecta a 
 - Metaverso 3D de Santander con consentimiento explícito antes de cargar A-Frame desde su CDN, siete provincias explorables, mapa con límites y relieve, recorrido en primera persona con gravedad, detección del suelo y colisiones. Incluye controles de teclado, joysticks táctiles y una interfaz adaptada a celulares; permite salir al sitio principal desde la experiencia.
 - Mapa interactivo de destinos de Santander en la portada, incluidos municipios, corregimientos y otros lugares. Sus marcadores son puntos dibujados en Canvas tanto en móvil como en computador para mantener una presentación uniforme. Las coordenadas de los municipios se guardan en `CIUDADES`; las de los destinos adicionales se guardan en el artículo de `CONTENIDO_PORTADA`. El panel permite buscar y seleccionar una ubicación, ajustarla en el mini mapa y decidir si se muestra en el mapa público.
 - Acceso para administración y empresas, con solicitud de registro empresarial.
-- Notificación por correo a las cuentas de administración activas cuando llega una solicitud empresarial o de artesano; el mensaje indica la sección del panel que se debe revisar e incluye un enlace al acceso.
+- Notificación por correo a las cuentas de administración activas cuando llega una solicitud empresarial o de artesano, y aviso personalizado al solicitante cuando se aprueba o rechaza su solicitud.
 - Carrusel administrable de destinos de Santander, con paginación responsive y navegación con flechas. Los municipios iniciales se consultan de `CIUDADES`; los nuevos lugares se crean desde el panel y sus tarjetas y artículos se guardan en `CONTENIDO_PORTADA`. Se pueden actualizar imágenes, videos y ubicaciones sin agregar municipios al catálogo oficial.
 - Atención y contacto de viajeros por WhatsApp; no se crean cuentas de viajeros.
 - Registro de clics de WhatsApp para empresas y artesanos. Los paneles muestran estadísticas y paginan los registros recientes de diez en diez; el backend determina la cuenta desde la sesión.
@@ -97,6 +97,7 @@ El idioma inglés se aplica inmediatamente con un glosario local de palabras y f
 | [css/contenido/](css/contenido/) | Artículos, festividades, reseñas y contenido editorial. |
 | [css/empresas/](css/empresas/) | Paneles de empresas y transporte. |
 | [css/general/](css/general/) | Estilos globales, páginas de usuario y errores. |
+| [css/general/tipografia_global.css](css/general/tipografia_global.css) | Unifica la tipografía Open Sans en páginas, paneles, menús y controles; conserva las fuentes de iconos. |
 | [css/interfaz/](css/interfaz/) | Asistente y preferencias de interfaz. |
 | [css/reportes/](css/reportes/) | Métricas y reportes. |
 | [css/servicios/](css/servicios/) | Hospedaje, transporte y planes turísticos. |

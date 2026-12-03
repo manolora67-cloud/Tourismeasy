@@ -1,0 +1,14 @@
+:root {
+    --font-head: "Open Sans", Arial, sans-serif !important;
+    --font-body: "Open Sans", Arial, sans-serif !important;
+    --ck-font-head: "Open Sans", Arial, sans-serif !important;
+    --ck-font-body: "Open Sans", Arial, sans-serif !important;
+}
+
+body {
+    font-family: "Open Sans", Arial, sans-serif !important;
+}
+
+body :not(i):not(svg):not(path):not([class*="fa-"]):not([class*="material-icons"]):not([class*="material-symbols"]):not([class*="bi-"]) {
+    font-family: "Open Sans", Arial, sans-serif !important;
+}

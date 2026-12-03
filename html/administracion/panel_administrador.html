@@ -30,6 +30,7 @@
     <script src="../../componentes/interfaz/barra-busqueda.js"></script>
     <script src="../../componentes/interfaz/paginacion.js"></script>
     <link rel="stylesheet" href="../../css/general/estilo_editorial.css?v=editorial-v2" />
+    <link rel="stylesheet" href="../../css/general/tipografia_global.css?v=unified-typeface-v1" />
 </head>
 
 <body>
@@ -1252,7 +1253,13 @@
                         cargarEmpresasBD();
                         cargarAuditoriaBD();
                         closePanelModal(false);
-                        showToast(s.nombre + " — aceptada ✓", "#16a34a");
+                        showToast(
+                            s.nombre + " — aceptada ✓" +
+                                (res.correo_enviado !== true
+                                    ? " " + (res.aviso || "El estado cambió, pero no se pudo enviar el correo.")
+                                    : " Se envió el correo al solicitante."),
+                            res.correo_enviado !== true ? "#ef4444" : "#16a34a"
+                        );
                     })
                     .catch(function() {
                         btnConf.disabled = false;
@@ -1312,7 +1319,13 @@
                         cargarSolicitudesBD();
                         cargarAuditoriaBD();
                         closePanelModal(false);
-                        showToast(s.nombre + " — rechazada", "#16a34a");
+                        showToast(
+                            s.nombre + " — rechazada." +
+                                (res.correo_enviado !== true
+                                    ? " " + (res.aviso || "El estado cambió, pero no se pudo enviar el correo.")
+                                    : " Se envió el correo al solicitante."),
+                            res.correo_enviado !== true ? "#ef4444" : "#16a34a"
+                        );
                     })
                     .catch(function() {
                         btnConf2.disabled = false;
@@ -1967,7 +1980,15 @@
                         if (data.ok) {
                             cargarArtesanos(estadoActual);
                             cargarStatsArtesanos();
-                            window.TEUI.toast(accion === 'aprobar' ? 'Artesano aprobado correctamente.' : 'Solicitud rechazada.');
+                            var mensaje = accion === 'aprobar' ?
+                                'Artesano aprobado correctamente.' :
+                                'Solicitud rechazada.';
+                            if (data.correo_enviado !== true) {
+                                mensaje += ' ' + (data.aviso || 'El estado cambió, pero no se pudo enviar el correo.');
+                            } else {
+                                mensaje += ' Se envió el correo al solicitante.';
+                            }
+                            window.TEUI.toast(mensaje, data.correo_enviado !== true ? 'error' : 'success');
                         } else {
                             window.TEUI.toast(data.error || 'No se pudo completar la acción.', 'error');
                         }

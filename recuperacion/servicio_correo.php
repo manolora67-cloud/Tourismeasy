@@ -97,12 +97,115 @@ function crearMailerTourismEasy(string $emailDestino, string $nombreDestino): PH
     $mail->Username = obtenerVariableEntornoRequerida('SMTP_USERNAME');
     $mail->Password = obtenerVariableEntornoRequerida('SMTP_PASSWORD');
     $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-    $smtpPort = filter_var(obtenerVariableEntornoRequerida('SMTP_PORT'), FILTER_VALIDATE_INT);     if ($smtpPort === false || $smtpPort < 1 || $smtpPort > 65535) {         throw new RuntimeException('La variable SMTP_PORT debe contener un puerto válido.');     }     $mail->Port = $smtpPort;
+    $smtpPort = filter_var(obtenerVariableEntornoRequerida('SMTP_PORT'), FILTER_VALIDATE_INT);
+    if ($smtpPort === false || $smtpPort < 1 || $smtpPort > 65535) {
+        throw new RuntimeException('La variable SMTP_PORT debe contener un puerto válido.');
+    }
+    $mail->Port = $smtpPort;
     $mail->CharSet = 'UTF-8';
-    $mail->setFrom(obtenerVariableEntornoRequerida('SMTP_FROM_EMAIL'), obtenerVariableEntornoRequerida('SMTP_FROM_NAME'));
+    $mail->setFrom(
+        obtenerVariableEntornoRequerida('SMTP_FROM_EMAIL'),
+        obtenerVariableEntornoRequerida('SMTP_FROM_NAME')
+    );
     $mail->addAddress($emailDestino, $nombreDestino);
 
     return $mail;
+}
+
+function enviarCorreoResultadoSolicitud(
+    string $tipoSolicitud,
+    string $emailDestino,
+    string $nombreDestino,
+    string $resultado
+): void {
+    $tipos = [
+        'empresa' => 'empresa',
+        'artesano' => 'artesano',
+    ];
+    if (!isset($tipos[$tipoSolicitud]) || !in_array($resultado, ['aprobada', 'rechazada'], true)) {
+        throw new InvalidArgumentException('Datos no válidos para notificar el resultado de la solicitud.');
+    }
+    if (!filter_var($emailDestino, FILTER_VALIDATE_EMAIL)) {
+        throw new InvalidArgumentException('El correo del solicitante no es válido.');
+    }
+
+    $aprobada = $resultado === 'aprobada';
+    $nombreEntidad = $tipos[$tipoSolicitud];
+    $nombreHtml = htmlspecialchars($nombreDestino, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $color = $aprobada ? '#15803d' : '#b45309';
+    $fondoEstado = $aprobada ? '#f0fdf4' : '#fffbeb';
+    $titulo = $aprobada ? '¡Tenemos buenas noticias!' : 'Actualización de tu solicitud';
+    $asunto = $aprobada
+        ? 'Tu solicitud fue aprobada | TourismEasy'
+        : 'Resultado de tu solicitud | TourismEasy';
+    $urlAcceso = $tipoSolicitud === 'artesano'
+        ? 'https://www.adsoserver.site/Tourismeasy/html/acceso/inicio_sesion_artesanos.html'
+        : 'https://www.adsoserver.site/Tourismeasy/html/acceso/inicio_sesion.html';
+    $urlAccesoHtml = htmlspecialchars($urlAcceso, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+
+    if ($aprobada) {
+        $mensaje = 'Tu solicitud de registro como ' . $nombreEntidad . ' fue aprobada. '
+            . 'Tu cuenta ya está activa y puedes ingresar a TourismEasy con el correo y la contraseña '
+            . 'que registraste.';
+        $detalleHtml = '
+            <p style="margin:0 0 22px;color:#334155;font-size:15px;line-height:1.7">'
+            . 'Tu solicitud de registro como <strong>' . $nombreEntidad . '</strong> fue aprobada. '
+            . 'Tu cuenta ya está activa y puedes ingresar con el correo y la contraseña que registraste.'
+            . '</p>
+            <p style="margin:0 0 24px;color:#334155;font-size:15px;line-height:1.7">'
+            . 'Por seguridad, nunca compartas tu contraseña por correo.'
+            . '</p>
+            <p style="margin:0 0 28px;text-align:center">
+                <a href="' . $urlAccesoHtml . '" style="display:inline-block;padding:13px 22px;background:#15803d;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:700">
+                    Ingresar a TourismEasy
+                </a>
+            </p>';
+        $textoPlano = $mensaje . "\n\nIngresa a TourismEasy: {$urlAcceso}\n\nPor seguridad, nunca compartas tu contraseña por correo.";
+    } else {
+        $mensaje = 'Después de revisar la información, en esta ocasión no fue posible aprobar tu solicitud '
+            . 'de registro como ' . $nombreEntidad . '. La cuenta no quedará habilitada para iniciar sesión.';
+        $detalleHtml = '
+            <p style="margin:0 0 18px;color:#334155;font-size:15px;line-height:1.7">'
+            . 'Después de revisar la información, en esta ocasión no fue posible aprobar tu solicitud '
+            . 'de registro como <strong>' . $nombreEntidad . '</strong>. La cuenta no quedará habilitada para iniciar sesión.'
+            . '</p>
+            <p style="margin:0 0 26px;color:#334155;font-size:15px;line-height:1.7">'
+            . 'Si tienes dudas sobre esta decisión, comunícate con el equipo de TourismEasy por los canales oficiales de la plataforma.'
+            . '</p>';
+        $textoPlano = $mensaje
+            . "\n\nSi tienes dudas sobre esta decisión, comunícate con el equipo de TourismEasy por los canales oficiales de la plataforma.";
+    }
+
+    $mail = crearMailerTourismEasy($emailDestino, $nombreDestino);
+    $mail->isHTML(true);
+    $mail->Subject = $asunto;
+    $mail->Body = '
+        <!doctype html>
+        <html lang="es">
+        <body style="margin:0;padding:32px 12px;background:#f8fafc;font-family:\'Open Sans\',Arial,sans-serif;color:#1e293b">
+            <div style="max-width:580px;margin:0 auto;border:1px solid #e2e8f0;border-radius:16px;background:#ffffff;overflow:hidden">
+                <div style="padding:26px 30px;background:#f5f3ff;text-align:center">
+                    <p style="margin:0;color:#6d28d9;font-size:13px;font-weight:700;letter-spacing:1.5px">TOURISMEASY</p>
+                </div>
+                <div style="padding:30px">
+                    <p style="margin:0 0 12px;color:#334155;font-size:15px">Hola <strong>' . $nombreHtml . '</strong>,</p>
+                    <h1 style="margin:0 0 18px;color:#1e293b;font-size:25px;line-height:1.3">' . $titulo . '</h1>
+                    <div style="margin:0 0 22px;padding:14px 16px;border-radius:10px;background:' . $fondoEstado . ';color:' . $color . ';font-size:15px;font-weight:700">
+                        Solicitud ' . $resultado . '
+                    </div>
+                    ' . $detalleHtml . '
+                    <p style="margin:0;color:#475569;font-size:14px;line-height:1.7">
+                        Gracias por confiar en nosotros y ser parte de la comunidad TourismEasy.
+                    </p>
+                    <p style="margin:24px 0 0;color:#64748b;font-size:13px;line-height:1.6">
+                        Un saludo,<br><strong>El equipo de TourismEasy</strong>
+                    </p>
+                </div>
+            </div>
+        </body>
+        </html>';
+    $mail->AltBody = "Hola {$nombreDestino},\n\n{$textoPlano}\n\nGracias por confiar en nosotros y ser parte de la comunidad TourismEasy.\n\nEl equipo de TourismEasy";
+    $mail->send();
 }
 
 function enviarAvisoNuevaSolicitud(PDO $pdo, string $tipoSolicitud, string $nombreSolicitante): void

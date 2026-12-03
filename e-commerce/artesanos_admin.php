@@ -57,18 +57,76 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nuevo_estado = $accion === 'aprobar' ? 'ACTIVO' : 'INACTIVO';
 
     try {
+        $pdo->beginTransaction();
+        $stmtSolicitante = $pdo->prepare("
+            SELECT u.EMAIL_LOGIN AS email,
+                   u.ESTADO AS estado,
+                   p.NOM_PERSONA_ECOMMERCE AS nombre,
+                   p.APE_PERSONA_ECOMMERCE AS apellido
+            FROM USUARIOS_ECOMMERCE u
+            JOIN PERSONAS_ECOMMERCE p
+              ON p.ID_PERSONA_ECOMMERCE = u.ID_PERSONA_ECOMMERCE
+            WHERE u.ID_PERSONA_ECOMMERCE = :id
+            FOR UPDATE OF u
+        ");
+        $stmtSolicitante->execute([':id' => $id]);
+        $solicitante = $stmtSolicitante->fetch(PDO::FETCH_ASSOC);
+
+        if (!$solicitante) {
+            $pdo->rollBack();
+            http_response_code(404);
+            echo json_encode(["ok" => false, "error" => "Artesano no encontrado."]);
+            exit;
+        }
+        if ($solicitante['estado'] !== 'PENDIENTE') {
+            $pdo->rollBack();
+            http_response_code(409);
+            echo json_encode(["ok" => false, "error" => "La solicitud ya fue procesada."]);
+            exit;
+        }
+
         $stmt = $pdo->prepare("SELECT fn_actualizar_estado_artesano(:id, :estado, :admin)");
         $stmt->execute([':id' => $id, ':estado' => $nuevo_estado, ':admin' => $idAdmin]);
 
         if (!$stmt->fetchColumn()) {
+            $pdo->rollBack();
             http_response_code(404);
             echo json_encode(["ok" => false, "error" => "Artesano no encontrado."]);
             exit;
         }
 
-        echo json_encode(["ok" => true, "estado" => $nuevo_estado]);
+        $pdo->commit();
 
+        require_once __DIR__ . '/../recuperacion/servicio_correo.php';
+        $correoEnviado = true;
+        try {
+            enviarCorreoResultadoSolicitud(
+                'artesano',
+                (string)$solicitante['email'],
+                trim((string)$solicitante['nombre'] . ' ' . (string)$solicitante['apellido']),
+                $accion === 'aprobar' ? 'aprobada' : 'rechazada'
+            );
+        } catch (\PHPMailer\PHPMailer\Exception $e) {
+            $correoEnviado = false;
+            error_log('[TourismEasy] artesanos_admin.php - No se pudo enviar el resultado de la solicitud: ' . $e->getMessage());
+        } catch (RuntimeException $e) {
+            $correoEnviado = false;
+            error_log('[TourismEasy] artesanos_admin.php - No se pudo configurar el correo del resultado: ' . $e->getMessage());
+        } catch (InvalidArgumentException $e) {
+            $correoEnviado = false;
+            error_log('[TourismEasy] artesanos_admin.php - No se pudo validar el destinatario del resultado: ' . $e->getMessage());
+        }
+
+        echo json_encode([
+            "ok" => true,
+            "estado" => $nuevo_estado,
+            "correo_enviado" => $correoEnviado,
+            "aviso" => $correoEnviado ? null : "El estado se actualizó, pero no se pudo enviar el correo.",
+        ]);
     } catch (PDOException $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
         error_log('[TourismEasy] artesanos_admin.php POST - ' . $e->getMessage());
         http_response_code(500);
         echo json_encode(["ok" => false, "error" => "No se pudo actualizar el estado del artesano. Intenta de nuevo más tarde."]);
