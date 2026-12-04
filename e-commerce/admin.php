@@ -53,7 +53,7 @@ $artesanoNombreSesion = $_SESSION['artesano_nombre'] ?? 'Artesano';
     </script>
     <link rel="stylesheet" href="../css/artesanos/tienda_artesanal.css" />
     <link rel="stylesheet" href="../css/artesanos/panel_productos.css?v=artisan-products-responsive-v1" />
-    <link rel="stylesheet" href="../componentes/navegacion/menu-sesion.css?v=session-menu-v4" />
+    <link rel="stylesheet" href="../componentes/navegacion/menu-sesion.css?v=session-menu-v5" />
     <link rel="stylesheet" href="../componentes/seguridad/cambio-contrasena.css?v=password-change-v1" />
     <link rel="stylesheet" href="../css/reportes/metricas_clics.css?v=artisan-report-card-v2" />
     <link rel="stylesheet" href="../css/interfaz/asistente_ia.css?v=editorial-v1" />

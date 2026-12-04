@@ -501,18 +501,18 @@ const tlModalData = {
     "sobre-nosotros": {
         title: "Sobre Nosotros",
         content: `
-            <p>TourismLocal es una plataforma informativa creada para dar visibilidad a los artesanos y emprendedores de Santander, Colombia.</p>
+            <p>TourismEasy es una plataforma informativa creada para dar visibilidad a los artesanos y emprendedores de Santander, Colombia.</p>
             <p>No somos una tienda en línea. Somos un directorio digital que conecta a los visitantes con los creadores locales, sus talleres y sus historias.</p>
             <h3>Nuestra misión</h3>
             <p>Promover el patrimonio artesanal de Santander, facilitando el encuentro entre artesanos y personas interesadas en conocer, visitar o contactar directamente a los creadores.</p>
-            <h3>¿Por qué TourismLocal?</h3>
+            <h3>¿Por qué TourismEasy?</h3>
             <p>Porque creemos que cada pieza artesanal tiene una historia detrás, y esa historia merece ser contada y conocida más allá del taller donde nació.</p>
           `,
     },
     artesanos: {
         title: "Nuestros Artesanos",
         content: `
-            <p>TourismLocal reúne información sobre artesanos y emprendedores verificados de todo Santander. Cada perfil incluye su historia, técnicas y formas de contacto.</p>
+            <p>TourismEasy reúne información sobre artesanos y emprendedores verificados de todo Santander. Cada perfil incluye su historia, técnicas y formas de contacto.</p>
             <h3>¿Qué tipos de artesanos encontrarás?</h3>
             <ul>
               <li>🏺 Alfareros y ceramistas de Barichara y Girón</li>
@@ -556,7 +556,7 @@ const tlModalData = {
     faq: {
         title: "Preguntas Frecuentes",
         content: `
-            <details><summary>¿TourismLocal vende productos?</summary><p>No. TourismLocal es una plataforma informativa. Mostramos los productos y talleres de artesanos santandereanos para que puedas conocerlos y contactarlos directamente.</p></details>
+            <details><summary>¿TourismEasy vende productos?</summary><p>No. TourismEasy es una plataforma informativa. Mostramos los productos y talleres de artesanos santandereanos para que puedas conocerlos y contactarlos directamente.</p></details>
             <details><summary>¿Cómo contacto a un artesano?</summary><p>Cada artesano registrado tiene sus datos de contacto visibles en su perfil. Puedes escribirles directamente para preguntar por sus productos o visitar su taller.</p></details>
             <details><summary>¿Puedo visitar los talleres?</summary><p>Sí, la mayoría de los artesanos reciben visitas. Te recomendamos contactarlos previamente para confirmar horarios y disponibilidad.</p></details>
             <details><summary>¿Cómo registro mi taller?</summary><p>El registro es gratuito. Escríbenos a tourismeasyadso@gmail.com con información y fotos de tu trabajo y te agregaremos al directorio.</p></details>
@@ -568,7 +568,7 @@ const tlModalData = {
         content: `
             <p><strong>Última actualización:</strong> Enero 2026</p>
             <h3>1. Datos que recopilamos</h3>
-            <p>TourismLocal es una plataforma informativa. Solo recopilamos datos cuando un artesano solicita registrar su taller (nombre, contacto, ubicación y fotos de productos).</p>
+            <p>TourismEasy es una plataforma informativa. Solo recopilamos datos cuando un artesano solicita registrar su taller (nombre, contacto, ubicación y fotos de productos).</p>
             <h3>2. Uso de la información</h3>
             <p>Los datos de los artesanos se publican en su perfil para que visitantes interesados puedan contactarlos. No vendemos ni compartimos información con terceros.</p>
             <h3>3. Cookies</h3>

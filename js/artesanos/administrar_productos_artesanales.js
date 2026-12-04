@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btnLogoutArtesano.addEventListener('click', async() => {
             const confirmado = await window.TEUI.confirm({
                 title: 'Cerrar sesión',
-                message: '¿Quieres cerrar tu sesión de TourismLocal?',
+                message: '¿Quieres cerrar tu sesión de TourismEasy?',
                 confirmText: 'Cerrar sesión',
                 tone: 'primary',
                 icon: 'fa-right-from-bracket'

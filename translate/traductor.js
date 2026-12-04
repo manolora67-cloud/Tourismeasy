@@ -1648,7 +1648,7 @@
         "La información no está disponible en este momento.": "This information is not available right now.",
         "Inténtalo más tarde.": "Please try again later.",
         "Bienvenido artesano": "Welcome, artisan",
-        "Accede para gestionar tus productos en TourismLocal.": "Sign in to manage your products on TourismLocal.",
+        "Accede para gestionar tus productos en TourismEasy.": "Sign in to manage your products on TourismEasy.",
         "Registra tu taller": "Register your workshop",
         "Completa el formulario. Un administrador revisará tu solicitud.": "Complete the form. An administrator will review your request.",
         "Apellido": "Last name",
