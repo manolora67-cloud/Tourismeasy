@@ -155,7 +155,8 @@
 
         var avatar = document.createElement("div");
         avatar.className = "session-avatar";
-        avatar.textContent = iniciales(nombre, configuracion.avatar);
+        avatar.textContent = configuracion.avatar;
+        avatar.style.visibility = "hidden";
         var informacion = document.createElement("div");
         informacion.className = "session-info";
         var nombreElemento = document.createElement("span");
@@ -253,10 +254,12 @@
             nombreElemento.title = nombrePerfil;
             nombreElemento.style.visibility = "visible";
             avatar.textContent = iniciales(nombrePerfil, configuracion.avatar);
+            avatar.style.visibility = "visible";
         }, function () {
             nombreElemento.textContent = "No disponible";
             nombreElemento.title = "No disponible";
             nombreElemento.style.visibility = "visible";
+            avatar.style.visibility = "visible";
         });
 
         function cerrarMenu() {

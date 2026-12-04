@@ -8,7 +8,7 @@
     <title>Perfil Empresa - TourismEasy</title>
     <link rel="stylesheet" href="../../css/general/estilos_globales.css?v=session-widget-mobile-v3" />
     <link rel="stylesheet" href="../../css/acceso/autenticacion.css?v=session-widget-mobile-v2" />
-    <link rel="stylesheet" href="../../css/empresas/panel_empresa.css?v=company-navbar-v1" />
+    <link rel="stylesheet" href="../../css/empresas/panel_empresa.css?v=company-navbar-v4" />
     <link rel="stylesheet" href="../../css/interfaz/asistente_ia.css?v=editorial-v1" />
     <link
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500&display=swap"
@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <link rel="icon" type="image/png" href="../../img/TURISMEASY.png">
     <script src="../../componentes/interfaz/utilidades-interfaz.js?v=ui-feedback-v6"></script>
-    <script src="../../componentes/navegacion/menu-sesion.js?v=session-menu-v5"></script>
+    <script src="../../componentes/navegacion/menu-sesion.js?v=session-menu-v6"></script>
     <link rel="stylesheet" href="../../css/general/estilo_editorial.css?v=editorial-v2" />
     <link rel="stylesheet" href="../../css/general/tipografia_global.css?v=mona-sans-v1" />
 </head>
@@ -42,7 +42,7 @@
         <div class="pu-container">
             <!-- ── SIDEBAR ── -->
             <aside class="pu-sidebar">
-                <div class="pu-sidebar-avatar" id="sidebarAvatar">AV</div>
+                <div class="pu-sidebar-avatar" id="sidebarAvatar">EM</div>
                 <div class="pu-sidebar-nombre" id="sidebarNombre">Cargando empresa…</div>
                 <div class="pu-sidebar-tipo">
                     <i class="fa-solid fa-bus"></i> Transporte
@@ -331,9 +331,11 @@
             }
 
             function actualizarNombreSesion(nombre, servicioRaw) {
-                var iniciales = nombre.trim().split(/\s+/).map(function (palabra) {
-                    return palabra[0] || "";
-                }).join("").toUpperCase().slice(0, 2) || "EM";
+                var palabras = nombre.trim().split(/\s+/).filter(Boolean);
+                var iniciales = palabras.length
+                    ? (palabras[0][0] + (palabras.length > 1 ? palabras[palabras.length - 1][0] : ""))
+                        .toLocaleUpperCase()
+                    : "EM";
 
                 u.tipoServicio = servicioRaw;
                 window.TourismSession.save(u);

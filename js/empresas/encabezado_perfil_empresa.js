@@ -31,9 +31,11 @@
             var empresa = data.empresa;
             var nombre = typeof empresa.nombre === "string" ? empresa.nombre.trim() : "";
             if (!nombre) throw new Error("El servidor no devolvió el nombre de la empresa.");
-            var initials = nombre.split(/\s+/).map(function (word) {
-                return word[0] || "";
-            }).join("").toUpperCase().slice(0, 2) || "EM";
+            var words = nombre.split(/\s+/).filter(Boolean);
+            var initials = words.length
+                ? (words[0][0] + (words.length > 1 ? words[words.length - 1][0] : ""))
+                    .toLocaleUpperCase()
+                : "EM";
 
             setText("#panelNombre", nombre);
             setText("#panelAvatar", initials);

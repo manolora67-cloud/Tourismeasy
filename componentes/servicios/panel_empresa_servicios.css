@@ -46,15 +46,13 @@
 }
 
 
-/* Avatar circular con gradiente rojo (color corporativo de empresas como Avianca)
-   Nota: el JS puede cambiar este gradiente dinámicamente desde la sesión */
+/* Avatar circular para la identidad visual de empresa */
 
 .panel-empresa-avatar {
     width: 56px;
     height: 56px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #e31837, #ff6b35);
-    /* Rojo → naranja para empresa */
+    background: rgba(255, 255, 255, 0.25);
     border: 2px solid rgba(255, 255, 255, 0.5);
     display: flex;
     align-items: center;
@@ -599,13 +597,13 @@
 }
 
 
-/* Avatar circular con gradiente rojo-naranja (color de empresa) */
+/* Avatar circular con el mismo gradiente del widget de administración */
 
 .session-avatar {
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #e31837, #ff6b35);
+    background: linear-gradient(135deg, var(--theme-primary, #7c3aed), #a78bfa);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -622,14 +620,14 @@
 }
 
 
-/* Nombre de la empresa (negro para contraste en modo claro) */
+/* Nombre de la cuenta */
 
 .session-name {
-    font-size: 0.82rem;
+    font-size: 0.85rem;
     font-weight: 700;
     white-space: nowrap;
     font-family: "Montserrat", sans-serif;
-    color: #000000;
+    color: #1e293b;
 }
 
 .session-tipo {
@@ -878,10 +876,6 @@ body.dark-mode .panel-select option {
         font-size: 1.1rem;
     }
 
-    /* En móvil dejamos visible el servicio para identificar la cuenta. */
-    .session-name {
-        display: none;
-    }
 }
 
 
@@ -928,13 +922,13 @@ body.dark-mode .panel-select option {
 }
 
 
-/* Avatar circular de empresa (rojo-naranja) */
+/* Avatar circular de empresa con la paleta morada del administrador */
 
 .pu-sidebar-avatar {
     width: 72px;
     height: 72px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #e31837, #ff6b35);
+    background: linear-gradient(135deg, var(--theme-primary, #7c3aed), var(--theme-primary-light, #a855f7));
     color: #fff;
     font-family: var(--font-head);
     font-weight: 800;

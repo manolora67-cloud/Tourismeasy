@@ -331,7 +331,7 @@ $artesanoNombreSesion = $_SESSION['artesano_nombre'] ?? 'Artesano';
     <script src="../componentes/reportes/panel-metricas-clics.js?v=click-metrics-v2"></script>
     <script src="../js/administracion/metricas_clics.js"></script>
     <script src="../componentes/interfaz/paginacion.js"></script>
-    <script src="../componentes/navegacion/menu-sesion.js?v=session-menu-v5"></script>
+    <script src="../componentes/navegacion/menu-sesion.js?v=session-menu-v6"></script>
     <script>window.TESessionMenu.mount();</script>
     <script src="../js/artesanos/panel_productos_artesano.js?v=product-dashboard-v1"></script>
     <script src="../js/artesanos/administrar_productos_artesanales.js?v=product-dashboard-v1"></script>
