@@ -15,6 +15,47 @@
     /* Se empuja hacia la derecha */
 }
 
+.nav-container {
+    display: flex;
+    gap: 16px;
+}
+
+.panel-navbar-label {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 7px;
+    overflow: hidden;
+    color: var(--purple);
+    font-family: var(--font-head);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.panel-navbar-label i {
+    flex-shrink: 0;
+}
+
+body.dark-mode .panel-navbar-label {
+    color: var(--theme-primary-light, #c4b5fd);
+}
+
+@media (max-width: 767px) {
+    .nav-container {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 479px) {
+    .nav-container {
+        gap: 8px;
+    }
+}
+
 
 /* ── SESSION WIDGET ───────────────────────────────── */
 

@@ -535,8 +535,34 @@
     color: var(--purple);
     display: flex;
     align-items: center;
+    justify-content: flex-start;
     gap: 7px;
     flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.panel-navbar-label i {
+    flex-shrink: 0;
+}
+
+.nav-container {
+    display: flex;
+    gap: 16px;
+}
+
+@media (max-width: 767px) {
+    .nav-container {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 479px) {
+    .nav-container {
+        gap: 8px;
+    }
 }
 
 

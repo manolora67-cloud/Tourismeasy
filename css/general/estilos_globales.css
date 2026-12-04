@@ -131,6 +131,35 @@ ul {
     flex-shrink: 0;
 }
 
+.nav-container .session-widget {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.nav-container .session-widget .session-trigger {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.nav-container .session-widget .session-info {
+    min-width: 0;
+    max-width: min(200px, 30vw);
+}
+
+.nav-container .session-widget .session-name {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .nav-container .session-widget .session-info {
+        max-width: min(84px, 22vw);
+    }
+}
+
 
 /* Logo: ícono circular + texto */
 

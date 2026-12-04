@@ -65,7 +65,7 @@
             .toLocaleUpperCase();
     }
 
-    function cargarNombrePerfil(rol, raiz, aplicarNombre) {
+    function cargarNombrePerfil(rol, raiz, aplicarNombre, manejarError) {
         var endpoints = {
             admin: "login/get_perfil_admin.php",
             empresa: "soli_empresas/get_perfil_empresa.php",
@@ -96,6 +96,7 @@
             })
             .catch(function (error) {
                 console.error("No se pudo cargar el nombre de la cuenta.", error);
+                manejarError(error);
             });
     }
 
@@ -162,6 +163,7 @@
         if (rol === "artesano") nombreElemento.id = "artesanoNombre";
         nombreElemento.textContent = nombre;
         nombreElemento.title = nombre;
+        nombreElemento.style.visibility = "hidden";
         var tipo = document.createElement("span");
         tipo.className = "session-tipo";
         tipo.textContent = configuracion.etiqueta;
@@ -249,7 +251,12 @@
         cargarNombrePerfil(rol, raiz, function (nombrePerfil) {
             nombreElemento.textContent = nombrePerfil;
             nombreElemento.title = nombrePerfil;
+            nombreElemento.style.visibility = "visible";
             avatar.textContent = iniciales(nombrePerfil, configuracion.avatar);
+        }, function () {
+            nombreElemento.textContent = "No disponible";
+            nombreElemento.title = "No disponible";
+            nombreElemento.style.visibility = "visible";
         });
 
         function cerrarMenu() {
