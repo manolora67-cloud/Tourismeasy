@@ -117,6 +117,7 @@ function mostrarDetallePlan(plan) {
     var requestInFlight = false;
     var lastPlanSnapshot = null;
     var filterOptionsLoaded = false;
+    var accessibilitySearchTimer = null;
 
     noResults.className = "plan-empty-state";
     noResults.textContent = "No encontramos planes con esos filtros. ¡Intenta otra combinación!";
@@ -338,19 +339,36 @@ function mostrarDetallePlan(plan) {
         grid.appendChild(card);
     }
 
-    document.getElementById("btn-explorar").addEventListener("click", function () {
+    function searchPlansNow() {
+        window.clearTimeout(accessibilitySearchTimer);
         searchPlans();
+    }
+
+    document.getElementById("btn-explorar").addEventListener("click", function () {
+        searchPlansNow();
     });
     document.getElementById("btn-limpiar-planes").addEventListener("click", function () {
+        window.clearTimeout(accessibilitySearchTimer);
         selectLugar.value = "";
         selectTipo.value = "";
         selectAccesibilidad.value = "";
-        searchPlans();
+        searchPlansNow();
     });
-    [selectLugar, selectTipo, selectAccesibilidad].forEach(function (select) {
+    [selectLugar, selectTipo].forEach(function (select) {
         select.addEventListener("change", function () {
-            searchPlans();
+            searchPlansNow();
         });
+    });
+    selectAccesibilidad.addEventListener("input", function () {
+        window.clearTimeout(accessibilitySearchTimer);
+        accessibilitySearchTimer = window.setTimeout(searchPlans, 250);
+    });
+    selectAccesibilidad.addEventListener("change", searchPlansNow);
+    selectAccesibilidad.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            searchPlansNow();
+        }
     });
     previousPage.addEventListener("click", function () {
         if (currentPage > 1) {
