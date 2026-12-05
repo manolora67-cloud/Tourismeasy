@@ -1,0 +1,29 @@
+PROPUESTA: VERIFICACION DE EMPRESAS Y ARTESANOS
+Documento para conversar con el equipo
+
+OBJETIVO
+Definir una revision sencilla, consistente y respetuosa de la privacidad antes de aprobar cuentas de empresas y artesanos.
+
+EMPRESAS
+- Solicitar un solo documento: el Certificado de Existencia y Representacion Legal de la Camara de Comercio, reciente.
+- El administrador verifica que la empresa exista y que el nombre, NIT, representante y actividad coincidan con el registro.
+- No pedir el RUT como documento adicional en el proceso general.
+- La cuenta queda pendiente hasta que el administrador termine la revision.
+
+ARTESANOS
+- Al finalizar el registro, generar un codigo aleatorio de seis digitos vinculado a esa solicitud.
+- El codigo debe ser de un solo uso, privado y con vencimiento. Si vence, se puede generar otro.
+- Solicitar una sola foto tomada para esa solicitud: el codigo escrito a mano en un papel junto a un ejemplo del producto que el artesano realiza.
+- No pedir que muestre el rostro ni documentos personales.
+- No exigir un video a todos, para no hacer mas dificil el registro. Si la foto parece reutilizada o no coincide con lo ofrecido, el administrador puede pedir una verificacion adicional, como un video breve del proceso.
+
+REVISION Y DECISION
+- Comprobar que el codigo de la foto coincida con el codigo de la solicitud.
+- Revisar que el producto de la foto sea coherente con el catalogo o la actividad declarada.
+- Aprobar, solicitar una correccion o rechazar explicando el motivo.
+- Mantener la cuenta pendiente hasta tomar una decision.
+
+PRIVACIDAD Y LIMITES
+- Los documentos y fotos solo deben estar disponibles para las personas que revisan las solicitudes; no deben aparecer en el perfil publico.
+- Conservarlos solo durante el tiempo necesario, segun la politica de privacidad que defina el equipo.
+- El codigo y la foto dificultan reutilizar imagenes antiguas, pero no prueban por si solos la autoria del producto. La verificacion adicional se reserva para los casos dudosos.

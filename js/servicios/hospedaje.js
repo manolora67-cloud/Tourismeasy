@@ -98,12 +98,9 @@ var hospedajeDialogFocus = null;
     var requestInFlight = false;
     var lastHospedajeQuery = null;
     var lastHospedajeSnapshot = null;
+    var accessibilitySearchTimer = null;
     var defaultAdults = 1;
     var defaultChildren = 0;
-
-    function normalize(value) {
-        return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-    }
 
     function setSearchStatus(message, error) {
         searchStatus.textContent = message;
@@ -112,17 +109,10 @@ var hospedajeDialogFocus = null;
 
     function populateFilterOptions(items) {
         var destinations = new Map();
-        var accessibilityOptions = new Map();
         items.forEach(function(item) {
             var id = String(item.id_ciudad || "").trim();
             var name = String(item.ciudad || "").trim();
             if (id && name) destinations.set(id, name);
-
-            var accessibility = String(item.accesibilidad || "").trim();
-            var accessibilityKey = normalize(accessibility);
-            if (accessibility && accessibilityKey && !accessibilityOptions.has(accessibilityKey)) {
-                accessibilityOptions.set(accessibilityKey, accessibility);
-            }
         });
         Array.from(destinations.entries()).sort(function(a, b) {
             return a[1].localeCompare(b[1], "es");
@@ -131,15 +121,6 @@ var hospedajeDialogFocus = null;
             option.value = entry[0];
             option.textContent = entry[1];
             inputDestino.appendChild(option);
-        });
-
-        Array.from(accessibilityOptions.values()).sort(function(a, b) {
-            return a.localeCompare(b, "es");
-        }).forEach(function(accessibility) {
-            var option = document.createElement("option");
-            option.value = accessibility;
-            option.textContent = accessibility;
-            inputAccesibilidad.appendChild(option);
         });
     }
 
@@ -251,11 +232,19 @@ var hospedajeDialogFocus = null;
     }
 
     inputDestino.addEventListener("change", filterHospedajes);
-    inputAccesibilidad.addEventListener("change", filterHospedajes);
+    inputAccesibilidad.addEventListener("input", function() {
+        window.clearTimeout(accessibilitySearchTimer);
+        accessibilitySearchTimer = window.setTimeout(filterHospedajes, 250);
+    });
+    inputAccesibilidad.addEventListener("change", function() {
+        window.clearTimeout(accessibilitySearchTimer);
+        filterHospedajes();
+    });
     inputAdultos.addEventListener("input", filterHospedajes);
     inputNinos.addEventListener("input", filterHospedajes);
     document.getElementById("btn-buscar-hotel").addEventListener("click", filterHospedajes);
     document.getElementById("btn-limpiar-hospedaje").addEventListener("click", function() {
+        window.clearTimeout(accessibilitySearchTimer);
         inputDestino.value = "";
         inputAccesibilidad.value = "";
         inputAdultos.value = "1";
@@ -276,6 +265,9 @@ var hospedajeDialogFocus = null;
         control.addEventListener("keydown", function(event) {
             if (event.key === "Enter" && control.type !== "number") {
                 event.preventDefault();
+                if (control === inputAccesibilidad) {
+                    window.clearTimeout(accessibilitySearchTimer);
+                }
                 filterHospedajes();
             }
         });

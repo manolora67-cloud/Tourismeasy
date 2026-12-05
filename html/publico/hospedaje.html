@@ -56,9 +56,8 @@
             </div>
             <div class="search-group">
                 <label for="input-accesibilidad">Accesibilidad</label>
-                <select id="input-accesibilidad">
-                    <option value="">Todas las opciones publicadas</option>
-                </select>
+                <input type="search" id="input-accesibilidad" maxlength="200"
+                    placeholder="Ej. rampa, baño adaptado...">
             </div>
             <div class="search-group">
                 <label for="input-adultos">Adultos</label>
@@ -73,7 +72,7 @@
                 <button class="btn-buscar" id="btn-buscar-hotel" type="button">Buscar Hotel</button>
                 <button class="btn-limpiar-hospedaje" id="btn-limpiar-hospedaje" type="button">Limpiar filtros</button>
             </div>
-            <p class="hosp-search-note">Las opciones de accesibilidad reflejan lo registrado por cada hospedaje; los resultados también consideran destino y capacidad.</p>
+            <p class="hosp-search-note">Escribe una característica de accesibilidad para filtrar; los resultados también consideran destino y capacidad.</p>
         </div>
 
         <p class="hosp-search-status" id="hosp-search-status" role="status" aria-live="polite"></p>
@@ -165,7 +164,7 @@
     <script src="../../js/interfaz/cache_catalogos.js?v=background-refresh-v1"></script>
     <script src="../../js/interfaz/imagen_cloudinary.js?v=cloudinary-delivery-v1"></script>
     <script src="../../componentes/servicios/modal-empresa.js"></script>
-    <script src="../../js/servicios/hospedaje.js?v=hospedaje-accessibility-select-v1"></script>
+    <script src="../../js/servicios/hospedaje.js?v=hospedaje-accessibility-search-v1"></script>
     <script src="../../js/interfaz/registrar_clic_whatsapp.js"></script>
 
     <script src="../../menu_accesibilidad/menu.js?v=editorial-v5"></script>
