@@ -23,7 +23,7 @@
     <meta name="twitter:image:alt" content="Opciones de hospedaje en Santander" />
     <link rel="stylesheet" href="../../css/general/estilos_globales.css?v=footer-cookie-settings-v6-mobile-logo-v1">
     <link rel="stylesheet" href="../../css/acceso/autenticacion.css?v=admin-menu-icons-v1">
-    <link rel="stylesheet" href="../../css/servicios/hospedaje.css?v=company-card-buttons-v2">
+    <link rel="stylesheet" href="../../css/servicios/hospedaje.css?v=mobile-filter-status-v1">
     <link
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500&display=swap"
         rel="stylesheet">
@@ -86,11 +86,9 @@
         </nav>
 
         <!-- Mensaje cuando no hay resultados -->
-        <div id="no-results" role="status" aria-live="polite" style="display:none; text-align:center; padding:3rem 1rem;">
-            <i class="fa-solid fa-magnifying-glass"
-                style="font-size:3rem; opacity:0.3; margin-bottom:1rem; display:block;"></i>
-            <p style="font-size:1.1rem; opacity:0.6;">No se encontraron hospedajes<span
-                    id="no-results-query"></span> en Santander.<br>Intenta con otro municipio.</p>
+        <div id="no-results" role="status" aria-live="polite" style="display:none;">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <p>No se encontraron hospedajes para <span id="no-results-query"></span> en Santander.<br>Intenta con otro municipio.</p>
         </div>
     </main>
 

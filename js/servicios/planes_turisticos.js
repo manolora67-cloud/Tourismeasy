@@ -118,7 +118,7 @@ function mostrarDetallePlan(plan) {
     var lastPlanSnapshot = null;
     var filterOptionsLoaded = false;
 
-    noResults.style.cssText = "grid-column:1/-1;text-align:center;color:var(--theme-primary,#7c3aed);font-family:Montserrat,sans-serif;font-weight:700;font-size:1.1rem;padding:40px 0;";
+    noResults.className = "plan-empty-state";
     noResults.textContent = "No encontramos planes con esos filtros. ¡Intenta otra combinación!";
 
     function setSearchStatus(message, error) {
