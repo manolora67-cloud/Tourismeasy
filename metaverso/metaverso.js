@@ -1,5 +1,7 @@
 (() => {
     const aframeCdn = "https://aframe.io/releases/1.6.0/aframe.min.js";
+    const translateText = (text) =>
+        typeof window.TE_TRANSLATE === "function" ? window.TE_TRANSLATE(text) : text;
     const modelAssets = {
         casa1: { file: "casa1.glb", width: 4.2, height: 3.6, depth: 3.8 },
         casa2: { file: "casa2.glb", width: 4.2, height: 3.6, depth: 3.8 },
@@ -448,11 +450,11 @@
         context.font = "700 17px Segoe UI, Arial, sans-serif";
         context.textAlign = "center";
         context.textBaseline = "middle";
-        context.fillText(label, x + width / 2, y + height / 2, width - 12);
+        context.fillText(translateText(label), x + width / 2, y + height / 2, width - 12);
     }
 
     function drawWrappedText(context, text, x, y, maxWidth, lineHeight, maxLines) {
-        const words = text.split(/\s+/);
+        const words = translateText(text).split(/\s+/);
         let line = "";
         let lineCount = 0;
         for (const word of words) {
@@ -532,7 +534,7 @@
         context.fillText(municipality, 28, 292, 584);
         context.fillStyle = "#dce6f3";
         context.font = "600 21px Segoe UI, Arial, sans-serif";
-        context.fillText("Foto de referencia · Ver en 360°", 28, 336, 584);
+        context.fillText(translateText("Foto de referencia · Ver en 360°"), 28, 336, 584);
 
         roundedRect(context, 28, 362, 584, 42, 12);
         context.fillStyle = province.color;
@@ -540,7 +542,7 @@
         context.fillStyle = "#07111a";
         context.font = "800 22px Segoe UI, Arial, sans-serif";
         context.textAlign = "center";
-        context.fillText("ELEGIR MUNICIPIO", 320, 383);
+        context.fillText(translateText("ELEGIR MUNICIPIO"), 320, 383);
 
         context.strokeStyle = province.color;
         context.lineWidth = 6;
@@ -572,7 +574,7 @@
         context.font = "800 48px Segoe UI, Arial, sans-serif";
         context.textAlign = "center";
         context.textBaseline = "middle";
-        context.fillText(label, 256, 80);
+        context.fillText(translateText(label), 256, 80);
         municipalityCarouselControlTexture.needsUpdate = true;
         municipalityCarouselControl.setAttribute("aria-label", label);
     }
@@ -857,7 +859,7 @@
         context.shadowColor = "rgba(0, 0, 0, 0.25)";
         context.shadowBlur = 18;
 
-        drawPanel(context, 18, 16, 178, 56, 16);
+        drawPanel(context, 18, 16, 230, 56, 16);
         context.save();
         context.beginPath();
         context.arc(47, 44, 21, 0, Math.PI * 2);
@@ -878,12 +880,12 @@
         context.fillText("TourismEasy", 77, 39);
         context.fillStyle = "#c5ccdb";
         context.font = "600 14px Segoe UI, Arial, sans-serif";
-        context.fillText("Santander inmersivo", 77, 57);
+        context.fillText(translateText("Santander inmersivo"), 77, 57);
 
         drawPanel(context, 725, 16, 150, 54, 15);
         context.fillStyle = "#c5ccdb";
         context.font = "600 15px Segoe UI, Arial, sans-serif";
-        context.fillText("Provincias", 740, 34);
+        context.fillText(translateText("Provincias"), 740, 34);
         context.fillStyle = "#30d890";
         context.font = "800 16px Segoe UI, Arial, sans-serif";
         context.textAlign = "right";
@@ -903,8 +905,8 @@
         context.fillStyle = "#fff1bd";
         context.font = "600 15px Segoe UI, Arial, sans-serif";
         context.textAlign = "right";
-        if (soundStatusMessage) context.fillText(soundStatusMessage, 1580, 128, 300);
-        if (vrStatusMessage) context.fillText(vrStatusMessage, 1580, 148, 300);
+        if (soundStatusMessage) context.fillText(translateText(soundStatusMessage), 1580, 128, 300);
+        if (vrStatusMessage) context.fillText(translateText(vrStatusMessage), 1580, 148, 300);
 
         drawPanel(context, 18, 82, 255, 328, 14);
         provinces.forEach((province, index) => {
@@ -941,7 +943,7 @@
             context.textAlign = "left";
             context.fillStyle = "#30d890";
             context.font = "800 14px Segoe UI, Arial, sans-serif";
-            context.fillText("TERRITORIO ACTIVO", cardX + 18, cardY + 27);
+            context.fillText(translateText("TERRITORIO ACTIVO"), cardX + 18, cardY + 27);
             context.textAlign = "center";
             drawHudButton(context, cardX + cardWidth - 44, cardY + 10, 30, 30, "×", "#283647");
             context.textAlign = "left";
@@ -949,10 +951,22 @@
             const province = selectedProvinceIndex === null ? null : provinces[selectedProvinceIndex];
             context.fillStyle = "#f7f8ff";
             context.font = "800 22px Segoe UI, Arial, sans-serif";
-            context.fillText(province ? `${province.icon} Provincia ${province.name}` : "Explora Santander", cardX + 18, cardY + 61, cardWidth - 68);
+            context.fillText(
+                province
+                    ? `${province.icon} ${translateText(`Provincia ${province.name}`)}`
+                    : translateText("Explora Santander"),
+                cardX + 18,
+                cardY + 61,
+                cardWidth - 68
+            );
             context.fillStyle = "#b7ffe0";
             context.font = "700 16px Segoe UI, Arial, sans-serif";
-            context.fillText(province ? `Capital: ${province.capital}` : "Elige una provincia en el menú 3D", cardX + 18, cardY + 91, cardWidth - 36);
+            context.fillText(
+                province ? translateText(`Capital: ${province.capital}`) : translateText("Elige una provincia en el menú 3D"),
+                cardX + 18,
+                cardY + 91,
+                cardWidth - 36
+            );
 
             context.fillStyle = "#c5ccdb";
             context.font = "600 16px Segoe UI, Arial, sans-serif";
@@ -963,7 +977,7 @@
             const municipalityTitleY = cardY + 133 + descriptionLines * 24;
             context.fillStyle = "#f7f8ff";
             context.font = "800 15px Segoe UI, Arial, sans-serif";
-            context.fillText("Municipios destacados", cardX + 18, municipalityTitleY);
+            context.fillText(translateText("Municipios destacados"), cardX + 18, municipalityTitleY);
             context.fillStyle = "#c5ccdb";
             context.font = "600 14px Segoe UI, Arial, sans-serif";
             const municipalities = province?.municipalities.join(" · ") || "La ruta evita las casas y limita el paso por las montañas.";
@@ -980,7 +994,12 @@
         context.fillStyle = "#d3dae7";
         context.font = "600 14px Segoe UI, Arial, sans-serif";
         context.textAlign = "center";
-        context.fillText("Camina con WASD o las flechas · Usa el mouse para mirar · VR: controles de las gafas", 800, 867, 680);
+        context.fillText(
+            translateText("Camina con WASD o las flechas · Usa el mouse para mirar · VR: controles de las gafas"),
+            800,
+            867,
+            680
+        );
         context.restore();
         worldHudTexture.needsUpdate = true;
     }
@@ -1074,6 +1093,7 @@
     function showLoadError(message, attempt) {
         if (attempt !== activeAttempt) return;
         window.clearTimeout(loadTimeout);
+        document.body.classList.remove("metaverso-world-active");
         activateButton.disabled = false;
         loaderScreen.hidden = false;
         loaderError.textContent = message;
@@ -2322,6 +2342,7 @@
     function beginExperience() {
         activeAttempt += 1;
         const attempt = activeAttempt;
+        document.body.classList.add("metaverso-world-active");
         window.clearTimeout(loadTimeout);
         activateButton.disabled = true;
         loaderError.hidden = true;
@@ -2335,6 +2356,12 @@
         loaderStatus.focus();
         loadAFrame(attempt);
     }
+
+    document.addEventListener("te-language-change", () => {
+        updateMunicipalityCarouselControl();
+        refreshMunicipalityCarouselTextures();
+        drawWorldHud3d();
+    });
 
     activateButton.addEventListener("click", beginExperience);
     retryButton.addEventListener("click", beginExperience);

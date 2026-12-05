@@ -112,10 +112,17 @@ var hospedajeDialogFocus = null;
 
     function populateFilterOptions(items) {
         var destinations = new Map();
+        var accessibilityOptions = new Map();
         items.forEach(function(item) {
             var id = String(item.id_ciudad || "").trim();
             var name = String(item.ciudad || "").trim();
             if (id && name) destinations.set(id, name);
+
+            var accessibility = String(item.accesibilidad || "").trim();
+            var accessibilityKey = normalize(accessibility);
+            if (accessibility && accessibilityKey && !accessibilityOptions.has(accessibilityKey)) {
+                accessibilityOptions.set(accessibilityKey, accessibility);
+            }
         });
         Array.from(destinations.entries()).sort(function(a, b) {
             return a[1].localeCompare(b[1], "es");
@@ -126,6 +133,14 @@ var hospedajeDialogFocus = null;
             inputDestino.appendChild(option);
         });
 
+        Array.from(accessibilityOptions.values()).sort(function(a, b) {
+            return a.localeCompare(b, "es");
+        }).forEach(function(accessibility) {
+            var option = document.createElement("option");
+            option.value = accessibility;
+            option.textContent = accessibility;
+            inputAccesibilidad.appendChild(option);
+        });
     }
 
     function renderPage(matches) {

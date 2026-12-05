@@ -33,8 +33,35 @@
         "Planes": "Tours & Activities",
         "E-Commerce": "Artisan Shop",
         "Festividades": "Festivities",
+        "Metaverso": "Metaverse",
         "Acceso artesanos": "Artisan login",
+        "Acceso para empresas y administración": "Business and administrator sign-in",
+        "Registro de empresa": "Business registration",
+        "Registro de artesano": "Artisan registration",
+        "Acceso para artesanos": "Artisan sign-in",
+        "Elige una contraseña segura de al menos 8 caracteres.": "Choose a secure password with at least 8 characters.",
+        "Actualizar contraseña": "Update password",
+        "Volver al inicio de sesión": "Back to sign in",
+        "Solicitud de acceso empresarial": "Business access request",
+        "Portal para empresas": "Business portal",
+        "Completa los datos de tu empresa. El acceso al panel se habilita después de la revisión.": "Complete your business details. Dashboard access is enabled after review.",
+        "Envías los datos": "Submit your details",
+        "Accedes al panel": "Access the dashboard",
+        "NIT (10 dígitos)": "NIT (10 digits)",
+        "Selecciona un servicio": "Select a service",
+        "Ciudad / municipio": "City / town",
+        "Teléfono de contacto": "Contact phone",
+        "Contraseña (mínimo 8 caracteres)": "Password (at least 8 characters)",
+        "Acepto los términos y la política de privacidad.": "I accept the terms and privacy policy.",
+        "Tipo de cuenta": "Account type",
+        "Administración": "Administration",
+        "Verificación de seguridad": "Security verification",
+        "Selecciona las imágenes correctas": "Select the matching images",
+        "Selecciona todas las imágenes de pueblos": "Select all images of towns",
+        "Selecciona todas las imágenes de naturaleza": "Select all images of nature",
+        "Verificar": "Verify",
         "Turismo inclusivo · Santander, Colombia": "Inclusive tourism · Santander, Colombia",
+        "Turismo inclusivo en Santander | TourismEasy": "Inclusive tourism in Santander | TourismEasy",
         "¡Hola, bienvenido a TourismEasy!": "Hello, welcome to TourismEasy!",
         "Explora Santander a tu ritmo. Descubre destinos, experiencias y servicios turísticos accesibles para todos.": "Explore Santander at your own pace. Discover destinations, experiences, and accessible tourism services for everyone.",
         "Comenzar a explorar": "Start exploring",
@@ -46,6 +73,7 @@
         "Pasos Libres": "Open Paths",
         "La plataforma que conecta a las empresas turísticas de Santander con viajeros que necesitan experiencias accesibles e inclusivas.": "The platform connecting tourism businesses in Santander with travelers seeking accessible and inclusive experiences.",
         "Explorar destinos": "Explore destinations",
+        "Saltar al contenido principal": "Skip to main content",
         "Lo que dicen nuestros viajeros": "What our travelers say",
         "Miles de viajeros han confiado en TourismEasy para vivir experiencias únicas e inclusivas.": "Thousands of travelers have trusted TourismEasy for unique and inclusive experiences.",
         "Deja tu reseña": "Leave a review",
@@ -67,6 +95,10 @@
         "Todas las clases": "All classes",
         "Buscar Transporte": "Search transportation",
         "Limpiar filtros": "Clear filters",
+        "Transporte turístico en Santander | TourismEasy": "Tourist transportation in Santander | TourismEasy",
+        "Ver empresa": "View business",
+        "Básico": "Basic",
+        "Preferencial": "Preferential",
         "No encontramos rutas": "No routes found",
         "No hay transporte disponible para la ruta seleccionada. Intenta con otro origen o destino.": "No transportation is available for this route. Try a different origin or destination.",
         "Ver todo el transporte": "View all transportation",
@@ -75,7 +107,12 @@
         "Cerrar": "Close",
         "© 2026 Javier Sanchez, Sergio Vasquez y David Ramirez. Código y logo originales.": "© 2026 Javier Sánchez, Sergio Vásquez and David Ramírez. Original code and logo.",
         "Autores: Javier Sanchez, Sergio Vasquez y David Ramirez.": "Authors: Javier Sánchez, Sergio Vásquez and David Ramírez.",
+        "Visitar TourismEasy en Facebook": "Visit TourismEasy on Facebook",
+        "Visitar TourismEasy en Instagram": "Visit TourismEasy on Instagram",
+        "Visitar TourismEasy en TikTok": "Visit TourismEasy on TikTok",
+        "Contactar a TourismEasy por WhatsApp": "Contact TourismEasy on WhatsApp",
         "Reserva de Hospedaje": "Find a place to stay",
+        "Explora hospedajes para todo tipo de viajeros y consulta la información de accesibilidad publicada por cada empresa.": "Explore places to stay for every kind of traveler and review the accessibility information provided by each business.",
         "Hoteles y residencias con accesibilidad garantizada.": "Hotels and guesthouses with guaranteed accessibility.",
         "Todos los destinos publicados": "All listed destinations",
         "Todas las opciones publicadas": "All listed options",
@@ -111,6 +148,8 @@
         "Municipio de Santander": "Destination in Santander",
         "Destino de Santander": "Destination in Santander",
         "Descubre los destinos": "Discover destinations",
+        "Carrusel de destinos": "Destinations carousel",
+        "Tu reseña": "Your review",
         "Límites de seguridad": "Security limits",
         "Configura intentos, ventanas y bloqueos de cada acción. Los cambios se validan en el servidor y quedan registrados en Auditoría.": "Configure attempt limits, time windows, and lockouts for each action. Changes are validated on the server and recorded in the audit log.",
         "Inicio de sesión": "Sign-in",
@@ -849,6 +888,66 @@
         "Productos artesanales": "Handcrafted products",
         "Artesanías de Santander": "Handicrafts from Santander",
         "Hospedajes en Santander": "Places to Stay in Santander",
+        "Planes Turísticos": "Tours & Activities",
+        "TURISMO RURAL": "RURAL TOURISM",
+        "TURISMO CULTURAL": "CULTURAL TOURISM",
+        "TURISMO RELIGIOSO": "RELIGIOUS TOURISM",
+        "Apartamento": "Apartment",
+        "alfareria": "Pottery",
+        "bisuteria": "Costume jewelry",
+        "talleres": "Workshops",
+        "Descubre las fechas, celebraciones y tradiciones que dan vida a nuestros municipios.": "Discover the dates, celebrations, and traditions that bring our towns to life.",
+        "Agenda cultural": "Cultural calendar",
+        "Tradiciones que nos conectan": "Traditions that connect us",
+        "Fechas y celebraciones de Santander para descubrir durante todo el año.": "Dates and celebrations to discover in Santander throughout the year.",
+        "Calendario de festividades": "Festival calendar",
+        "Consulta las celebraciones registradas durante el año.": "Browse the celebrations listed throughout the year.",
+        "Contexto cultural": "Cultural context",
+        "Festividad de hoy": "Today's festival",
+        "Aún no hay festividades registradas para mostrar.": "There are no festivals to show yet.",
+        "No hay festividades con fechas válidas para mostrar.": "There are no festivals with valid dates to show.",
+        "No hay festividades que coincidan con estos filtros.": "No festivals match these filters.",
+        "Filtrar festividades por categoría": "Filter festivals by category",
+        "Filtrar festividades por mes": "Filter festivals by month",
+        "Filtrar festividades por tipo": "Filter festivals by type",
+        "Filtrar festividades por lugar o región": "Filter festivals by place or region",
+        "Explorar municipio": "Explore town",
+        "Explorar el destino": "Explore destination",
+        "Buscar artesanos, productos o categorías": "Search artisans, products, or categories",
+        "Borrar búsqueda": "Clear search",
+        "Contactar al artesano": "Contact the artisan",
+        "Paisajes": "Landscapes",
+        "Patrimonio": "Heritage",
+        "Música": "Music",
+        "Tradición": "Tradition",
+        "Conmemoración nacional": "National commemoration",
+        "Tradición regional": "Regional tradition",
+        "Provincia de": "Province of",
+        "Provincia": "Province",
+        "enero": "January",
+        "febrero": "February",
+        "marzo": "March",
+        "abril": "April",
+        "mayo": "May",
+        "junio": "June",
+        "julio": "July",
+        "agosto": "August",
+        "septiembre": "September",
+        "octubre": "October",
+        "noviembre": "November",
+        "diciembre": "December",
+        "ene": "Jan",
+        "feb": "Feb",
+        "mar": "Mar",
+        "abr": "Apr",
+        "may": "May",
+        "jun": "Jun",
+        "jul": "Jul",
+        "ago": "Aug",
+        "sep": "Sep",
+        "oct": "Oct",
+        "nov": "Nov",
+        "dic": "Dec",
         "Planes turísticos en Santander": "Tours & Activities in Santander",
         "Rutas de transporte": "Transportation routes",
         "Destinos de Santander": "Destinations in Santander",
@@ -860,6 +959,97 @@
         "Administración de destinos": "Destination management",
         "Administración de productos": "Product management",
         "Gestión de festividades": "Festival management",
+        "Una experiencia TourismEasy": "A TourismEasy experience",
+        "Metaverso de Santander - TourismEasy": "Santander Metaverse - TourismEasy",
+        "Experiencia 360° / Realidad Virtual": "360° / Virtual Reality Experience",
+        "Para entrar al mundo 3D se cargará A-Frame desde un CDN. Los panoramas de esta demostración se sirven desde TourismEasy y son imágenes genéricas que no representan los municipios. No solicitamos acceso a tu cámara ni a tu micrófono. Si tu dispositivo es compatible, podrás entrar al modo de realidad virtual desde el mapa. Los sonidos ambientales se generan en tu navegador y se activan cuando tú lo decidas.": "To enter the 3D world, A-Frame will be loaded from a CDN. This demo's panoramas are served by TourismEasy and use generic images that do not represent the towns. We do not request access to your camera or microphone. If your device is compatible, you can enter virtual reality mode from the map. Ambient sounds are generated in your browser and only play when you choose to enable them.",
+        "Entrar al mundo 3D": "Enter the 3D world",
+        "Preparando el metaverso": "Preparing the metaverse",
+        "Conectando con la experiencia 3D...": "Connecting to the 3D experience...",
+        "Carga del metaverso": "Metaverse loading progress",
+        "Reintentar carga": "Retry loading",
+        "Mapa interactivo de las provincias de Santander": "Interactive map of Santander's provinces",
+        "Controles del metaverso": "Metaverse controls",
+        "Salir": "Exit",
+        "Provincias": "Provinces",
+        "Activar sonidos": "Enable sound",
+        "Silenciar sonidos": "Mute sound",
+        "Entrar en VR": "Enter VR",
+        "Salir de VR": "Exit VR",
+        "Salir en VR": "Exit VR",
+        "Volver a la tienda": "Back to the shop",
+        "Portal para artesanos": "Artisan portal",
+        "Solicita acceso a TourismEasy": "Request access to TourismEasy",
+        "Completa tus datos. La cuenta se habilita después de la revisión.": "Complete your details. Your account will be enabled after review.",
+        "Envías tus datos": "Submit your details",
+        "Revisamos la solicitud": "We review your request",
+        "Gestionas tus productos": "Manage your products",
+        "CEDULA DE CIUDADANIA": "NATIONAL ID",
+        "CEDULA DE EXTRANJERIA": "FOREIGN ID",
+        "Mínimo 8 caracteres": "At least 8 characters",
+        "Explorar provincias": "Explore provinces",
+        "Elige una provincia para consultar su información y trazar una ruta. En computador usa WASD o las flechas; en móvil, los joysticks.": "Choose a province to view its information and plot a route. On a computer, use WASD or the arrow keys; on mobile, use the joysticks.",
+        "Elige una provincia para consultar su información.": "Choose a province to view its information.",
+        "Seleccionar provincia": "Select a province",
+        "Joysticks de movimiento y vista": "Movement and look joysticks",
+        "Joystick izquierdo: caminar": "Left joystick: walk",
+        "Joystick derecho: girar la vista": "Right joystick: look around",
+        "CAMINAR": "WALK",
+        "MIRAR": "LOOK",
+        "Panorama de prueba": "Demo panorama",
+        "Prueba 360° - TourismEasy": "360° Demo - TourismEasy",
+        "PRUEBA 360°": "360° DEMO",
+        "Imagen genérica; no representa este municipio.": "Generic image; it does not represent this town.",
+        "Arrastra para mirar alrededor. También puedes usar el botón de realidad virtual.": "Drag to look around. You can also use the virtual reality button.",
+        "Volver al metaverso": "Back to the metaverse",
+        "Foto de referencia · Ver en 360°": "Reference photo · View in 360°",
+        "ELEGIR MUNICIPIO": "SELECT TOWN",
+        "REANUDAR GIRO": "RESUME ROTATION",
+        "PAUSAR GIRO": "PAUSE ROTATION",
+        "Carrusel pausado. Elige una tarjeta para abrir su panorama 360.": "Carousel paused. Choose a card to open its 360° panorama.",
+        "Carrusel girando. Pulsa PAUSAR GIRO para detener las tarjetas.": "Carousel rotating. Select PAUSE ROTATION to stop the cards.",
+        "Elige una tarjeta que gira sobre la rotonda celeste.": "Choose a card rotating around the blue roundabout.",
+        "Santander inmersivo": "Immersive Santander",
+        "TERRITORIO ACTIVO": "ACTIVE REGION",
+        "Capital:": "Capital:",
+        "Elige una provincia en el menú 3D": "Choose a province in the 3D menu",
+        "Selecciona una provincia para ver su información y recibir una ruta luminosa por los senderos.": "Select a province to view its information and follow a glowing trail through its paths.",
+        "Municipios destacados": "Featured towns",
+        "La ruta evita las casas y limita el paso por las montañas.": "The route avoids homes and limits travel through the mountains.",
+        "Camina con WASD o las flechas · Usa el mouse para mirar · VR: controles de las gafas": "Walk with WASD or the arrow keys · Use the mouse to look around · VR: headset controls",
+        "No se pudo preparar la experiencia.": "Could not prepare the experience.",
+        "No se pudo crear la tarjeta 3D del municipio.": "Could not create the town's 3D card.",
+        "No se pudo actualizar el control del carrusel.": "Could not update the carousel control.",
+        "No se pudo guardar tu posición; no se abrió el panorama.": "Your position could not be saved, so the panorama was not opened.",
+        "Este navegador no permite iniciar VR.": "This browser does not support starting VR.",
+        "Este navegador no admite sonido.": "This browser does not support audio.",
+        "Sonido ambiental desactivado.": "Ambient sound is off.",
+        "Aves y brisa activadas.": "Birds and breeze are on.",
+        "No se pudo activar el sonido.": "Could not enable sound.",
+        "Construyendo el espacio de Santander...": "Building the Santander environment...",
+        "¡El metaverso está listo!": "The metaverse is ready!",
+        "No se pudo preparar la interfaz 3D. Vuelve a intentarlo.": "Could not prepare the 3D interface. Please try again.",
+        "A-Frame se cargó, pero el escenario 3D tardó demasiado en iniciar. Revisa si tu navegador permite aceleración gráfica y vuelve a intentarlo.": "A-Frame loaded, but the 3D scene took too long to start. Check whether your browser supports hardware acceleration and try again.",
+        "Ocurrió un error al construir el escenario 3D. Puedes volver a intentarlo.": "An error occurred while building the 3D scene. You can try again.",
+        "Conectando con el CDN de A-Frame...": "Connecting to the A-Frame CDN...",
+        "El proveedor respondió, pero A-Frame no quedó disponible. Revisa tu conexión y vuelve a intentarlo.": "The provider responded, but A-Frame is unavailable. Check your connection and try again.",
+        "Biblioteca 3D lista. Preparando el escenario...": "3D library ready. Preparing the scene...",
+        "No fue posible descargar A-Frame desde su CDN. Revisa tu conexión o las restricciones de red e inténtalo de nuevo.": "Could not download A-Frame from its CDN. Check your connection or network restrictions and try again.",
+        "Iniciando la experiencia...": "Starting the experience...",
+        "Homenaje a la aventura del río Fonce.": "A tribute to adventure on the Fonce River.",
+        "Memoria de la libertad comunera.": "A tribute to the Comunero struggle for freedom.",
+        "Emblema de la tradición veleña.": "An emblem of Vélez tradition.",
+        "Representación de la cultura ganadera de montaña.": "A tribute to the mountain ranching culture.",
+        "Símbolo de la biodiversidad del páramo de Santurbán.": "A symbol of the biodiversity of the Santurbán páramo.",
+        "Homenaje al trabajo y la energía del Magdalena Medio.": "A tribute to the work and energy of the Magdalena Medio region.",
+        "Símbolo de la identidad santandereana.": "A symbol of Santander identity.",
+        "Recorre Bucaramanga y sus municipios vecinos: Floridablanca, Girón y Piedecuesta. Aquí se encuentran la vida urbana, los parques y las montañas que rodean la capital santandereana.": "Explore Bucaramanga and its neighboring towns: Floridablanca, Girón, and Piedecuesta. Discover urban life, parks, and the mountains surrounding Santander's capital.",
+        "Descubre San Gil, Barichara y el paisaje del cañón del Chicamocha. Sus caminos de piedra, pueblos patrimoniales y actividades al aire libre hacen de esta provincia uno de los destinos turísticos más conocidos de Santander.": "Discover San Gil, Barichara, and the Chicamocha Canyon. Its stone paths, heritage towns, and outdoor activities make this one of Santander's best-known tourist destinations.",
+        "Conoce El Socorro, Guadalupe, Oiba y Suaita: municipios de historia, cascadas, cuevas y paisajes rurales del valle del río Suárez.": "Explore El Socorro, Guadalupe, Oiba, and Suaita: towns known for history, waterfalls, caves, and rural landscapes in the Suárez River valley.",
+        "Explora el sur de Santander entre Vélez, Barbosa y Puente Nacional. La región es conocida por sus paisajes verdes, su tradición panelera y el bocadillo veleño.": "Explore southern Santander around Vélez, Barbosa, and Puente Nacional. The region is known for its green landscapes, panela-making tradition, and bocadillo veleño.",
+        "Camina por los paisajes de montaña de Málaga, Concepción, Capitanejo y San Andrés. Sus páramos, valles y pueblos de altura muestran la diversidad natural del oriente santandereano.": "Explore the mountain landscapes of Málaga, Concepción, Capitanejo, and San Andrés. Its páramos, valleys, and highland towns showcase the natural diversity of eastern Santander.",
+        "Recorre California, Vetas, Suratá y Tona entre montañas, frailejones y paisajes de páramo. En esta provincia se encuentra parte del entorno natural del páramo de Santurbán.": "Explore California, Vetas, Suratá, and Tona among mountains, frailejones, and páramo landscapes. Part of the Santurbán páramo's natural area lies in this province.",
+        "Visita Barrancabermeja, San Vicente de Chucurí, El Carmen de Chucurí y Puerto Wilches. La provincia combina paisaje ribereño, cacao y tradición petrolera.": "Visit Barrancabermeja, San Vicente de Chucurí, El Carmen de Chucurí, and Puerto Wilches. The province combines riverside landscapes, cacao, and an oil heritage.",
         "Gestión de reseñas": "Review management",
         "Gestión de empresas": "Business management",
         "CONTENIDO DEL SITIO": "SITE CONTENT",
@@ -1068,6 +1258,8 @@
         "Compartir experiencia": "Share experience",
         "Abrir menú": "Open menu",
         "Cerrar menú": "Close menu",
+        "Abrir menú de navegación": "Open navigation menu",
+        "Cerrar menú de navegación": "Close navigation menu",
         "Mostrar navegación": "Show navigation",
         "Ocultar navegación": "Hide navigation",
         "Ir al contenido principal": "Skip to main content",
@@ -1077,6 +1269,8 @@
         "Modo claro": "Light mode",
         "Activar modo oscuro": "Enable dark mode",
         "Desactivar modo oscuro": "Disable dark mode",
+        "Cambiar a modo oscuro": "Switch to dark mode",
+        "Cambiar a modo claro": "Switch to light mode",
         "Cambiar tema": "Change theme",
         "Tema del sitio": "Site theme",
         "Contraste alto": "High contrast",
@@ -1821,6 +2015,81 @@
         let match = normalizedSource.match(/^Última actualización:\s*(.+)$/);
         if (match) return `Last updated: ${match[1]}`;
 
+        match = normalizedSource.match(/^Ubicar (.+) en el mapa$/i);
+        if (match) return `Locate ${match[1]} on the map`;
+
+        match = normalizedSource.match(/^Destinos (\d+) a (\d+)$/i);
+        if (match) return `Destinations ${match[1]} to ${match[2]}`;
+
+        match = normalizedSource.match(/^En (\d+) días?$/i);
+        if (match) return `In ${match[1]} ${Number(match[1]) === 1 ? "day" : "days"}`;
+
+        match = normalizedSource.match(/^Panorama de prueba(?:\s*·\s*(.+))?$/i);
+        if (match) return `Demo panorama${match[1] ? ` · ${match[1]}` : ""}`;
+
+        match = normalizedSource.match(/^Prueba 360°(?:\s*·\s*(.+))? - TourismEasy$/i);
+        if (match) return `360° Demo${match[1] ? ` · ${match[1]}` : ""} - TourismEasy`;
+
+        match = normalizedSource.match(/^Provincia (.+?)\. Capital: (.+?)\. (.+) Municipios destacados: (.+)\.$/i);
+        if (match) {
+            return `Province ${match[1]}. Capital: ${match[2]}. ${translateValue(match[3], language)} Featured towns: ${match[4]}.`;
+        }
+
+        match = normalizedSource.match(/^Provincia (.+)$/i);
+        if (match) return `Province ${match[1]}`;
+
+        match = normalizedSource.match(/^Capital:\s*(.+)$/i);
+        if (match) return `Capital: ${match[1]}`;
+
+        match = normalizedSource.match(/^Elegir (.+) y ver su panorama 360$/i);
+        if (match) return `Choose ${match[1]} and view its 360° panorama`;
+
+        match = normalizedSource.match(/^Pisa la rotonda celeste para elegir un municipio de (.+)\.$/i);
+        if (match) return `Stand on the blue roundabout to choose a town in ${match[1]}.`;
+
+        match = normalizedSource.match(/^Ya estás en (.+)\.$/i);
+        if (match) return `You're already in ${match[1]}.`;
+
+        match = normalizedSource.match(/^Sigue la ruta luminosa hacia (.+)\.$/i);
+        if (match) return `Follow the glowing trail to ${match[1]}.`;
+
+        match = normalizedSource.match(/^Llegaste a (.+)\.$/i);
+        if (match) return `You've arrived in ${match[1]}.`;
+
+        match = normalizedSource.match(/^Hacia (.+): aproximadamente (\d+) m\.$/i);
+        if (match) return `Toward ${match[1]}: about ${match[2]} m.`;
+
+        match = normalizedSource.match(/^(.+?) no cargó; se muestra una figura sencilla\.$/i);
+        if (match) return `${match[1]} failed to load; a simple model is shown.`;
+
+        match = normalizedSource.match(/^Salida:\s*(.*)$/i);
+        if (match) return `Departure:${match[1] ? ` ${match[1]}` : ""}`;
+
+        if (/\/\s*noche\b/i.test(normalizedSource)) {
+            return normalizedSource.replace(/\/\s*noche\b/gi, "/ night");
+        }
+
+        match = normalizedSource.match(/^Filtrar por (.+), (\d+) festividad(?:es)?$/i);
+        if (match) {
+            const count = Number(match[2]);
+            return `Filter by ${translateValue(match[1], language)}, ${match[2]} ${count === 1 ? "festival" : "festivals"}`;
+        }
+
+        match = normalizedSource.match(/^(\d+) festividad(?:es)? coinciden? con los filtros\.$/i);
+        if (match) return `${match[1]} ${Number(match[1]) === 1 ? "festival matches" : "festivals match"} the filters.`;
+
+        match = normalizedSource.match(/^(\d+) festividad(?:es)?$/i);
+        if (match) return `${match[1]} ${Number(match[1]) === 1 ? "festival" : "festivals"}`;
+
+        match = normalizedSource.match(/^Ver detalles de (.+)$/i);
+        if (match) return `View details for ${match[1]}`;
+
+        match = normalizedSource.match(/^Cerrar detalles de (.+)$/i);
+        if (match) return `Close details for ${match[1]}`;
+
+        match = normalizedSource.match(/^Explorar (.+)$/i);
+        if (match) return `Explore ${translateValue(match[1], language)}`;
+
         match = normalizedSource.match(/^Mostrando solo las opciones de (.+)\.$/);
         if (match) return `Showing only the options in ${translateValue(match[1], language)}.`;
 
@@ -1829,6 +2098,12 @@
 
         match = source.match(/^Página (\d+) · Municipios (\d+)–(\d+) de (\d+)$/);
         if (match) return `Page ${match[1]} · Towns ${match[2]}–${match[3]} of ${match[4]}`;
+
+        match = normalizedSource.match(/^Página (\d+) · (\d+)[–-](\d+) de (\d+)$/i);
+        if (match) return `Page ${match[1]} · ${match[2]}–${match[3]} of ${match[4]}`;
+
+        match = normalizedSource.match(/^Página (\d+) · (\d+) resultados?$/i);
+        if (match) return `Page ${match[1]} · ${match[2]} results`;
 
         match = source.match(/^Mostrando (\d+)–(\d+) de (\d+) rutas · Página (\d+) de (\d+)$/);
         if (match) return `Showing ${match[1]}–${match[2]} of ${match[3]} routes · Page ${match[4]} of ${match[5]}`;
@@ -1920,6 +2195,11 @@
             return prefix + translations[phrase];
         });
     }
+
+    window.TE_TRANSLATE = (value) => {
+        const language = document.documentElement.lang === "en" ? "en" : "es";
+        return translateValue(String(value), language);
+    };
 
     function updateTextNode(node, language) {
         const raw = node.nodeValue;

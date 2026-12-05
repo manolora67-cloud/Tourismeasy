@@ -435,6 +435,47 @@
         const msgs = document.getElementById("teMensajes"); // Contenedor de los mensajes del chat
         const closeBtn = document.getElementById("teCloseMobile"); // Botón X para cerrar en móvil
 
+        let scrollPagina = 0;
+        let estilosBodyOriginales = null;
+
+        function establecerChatAbierto(abierto) {
+            panel.classList.toggle("open", abierto);
+            fab.classList.toggle("open", abierto);
+
+            if (abierto) {
+                scrollPagina = window.scrollY;
+                estilosBodyOriginales = {
+                    position: document.body.style.position,
+                    top: document.body.style.top,
+                    left: document.body.style.left,
+                    right: document.body.style.right,
+                    width: document.body.style.width,
+                    overflow: document.body.style.overflow,
+                    boxSizing: document.body.style.boxSizing,
+                };
+                document.documentElement.classList.add("te-chat-scroll-locked");
+                document.body.classList.add("te-chat-scroll-locked");
+                Object.assign(document.body.style, {
+                    position: "fixed",
+                    top: `-${scrollPagina}px`,
+                    left: "0",
+                    right: "0",
+                    width: "100%",
+                    overflow: "hidden",
+                    boxSizing: "border-box",
+                });
+                return;
+            }
+
+            if (estilosBodyOriginales) {
+                document.documentElement.classList.remove("te-chat-scroll-locked");
+                document.body.classList.remove("te-chat-scroll-locked");
+                Object.assign(document.body.style, estilosBodyOriginales);
+                window.scrollTo(0, scrollPagina);
+                estilosBodyOriginales = null;
+            }
+        }
+
         if (conversacion.length === 0) {
             agregarMensaje(MENSAJE_BIENVENIDA, "bot");
             conversacion.push({
@@ -454,8 +495,7 @@
         // Botón X del header para cerrar en móvil
         if (closeBtn) {
             closeBtn.addEventListener("click", () => {
-                panel.classList.remove("open");
-                fab.classList.remove("open");
+                establecerChatAbierto(false);
             });
         }
 
@@ -468,8 +508,8 @@
         }, TE_CONFIG.burbujaDelay);
 
         fab.addEventListener("click", () => {
-            const abierto = panel.classList.toggle("open");
-            fab.classList.toggle("open", abierto); // cambia el ícono del chat por una X al abrirlo
+            const abierto = !panel.classList.contains("open");
+            establecerChatAbierto(abierto);
             bubble.classList.add("hidden"); // ocultar la burbuja al abrir el chat
 
             if (abierto) {
@@ -505,8 +545,7 @@
         // cerrar el chat con la tecla escape
         document.addEventListener("keydown", (e) => {
             if (e.key === "Escape" && panel.classList.contains("open")) {
-                panel.classList.remove("open");
-                fab.classList.remove("open");
+                establecerChatAbierto(false);
             }
         });
     }

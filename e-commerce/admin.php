@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 require_once __DIR__ . '/../con_db/sesion_persistente.php';
 iniciarSesionPersistente();
@@ -339,7 +339,7 @@ $artesanoNombreSesion = $_SESSION['artesano_nombre'] ?? 'Artesano';
     <script src="../componentes/reportes/boletin-mensual.js?v=monthly-bulletin-component-v2"></script>
     <script src="../js/artesanos/configuracion_artesano.js?v=artisan-settings-v1"></script>
     <script src="../componentes/asistente/agente-ia.js?v=private-chat-memory-v2"></script>
-    <script src="../menu_accesibilidad/menu.js?v=editorial-v3"></script>
+    <script src="../menu_accesibilidad/menu.js?v=editorial-v5"></script>
 </body>
 
 </html>

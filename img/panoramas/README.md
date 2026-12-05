@@ -1,15 +1,6 @@
 # Panoramas 360 de municipios
 
-El metaverso está temporalmente en modo de demostración: al elegir un municipio abre `panorama.html?municipio=...`, una vista 360 separada que muestra `panorama-prueba.jpg`. No consulta la API de Mapillary. La imagen es genérica y no representa las ubicaciones.
-
-La integración de Mapillary está desactivada en esta demostración. Si se reactiva, el navegador solicitará la imagen directamente al CDN de Mapillary, que puede recibir la dirección IP del visitante. Configura `MAPILLARY_ACCESS_TOKEN` como variable de entorno del servidor. En desarrollo local con PowerShell:
-
-1. Ejecuta `Copy-Item api\config.local.example.php api\config.local.php`.
-2. En `api/config.local.php`, establece `mapillary_access_token` con un token nuevo.
-
-Ese archivo está excluido de Git y protegido por el servidor web. No pongas el token en JavaScript, HTML ni URLs, y no lo compartas en el chat. Revoca el token que se publicó anteriormente y utiliza uno nuevo.
-
-Mapillary puede no tener imágenes 360 en todos los municipios. Cuando se reactive, si no hay cobertura el visor lo indicará; las panorámicas encontradas muestran el nombre del autor, la licencia CC BY-SA 4.0 y un enlace a la imagen original.
+El metaverso está temporalmente en modo de demostración: al elegir un municipio abre `panorama.html?municipio=...`, una vista 360 separada que muestra `panorama-prueba.jpg`. La imagen es genérica y no representa las ubicaciones.
 
 ## Panoramas locales
 

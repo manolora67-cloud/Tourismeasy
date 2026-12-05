@@ -77,7 +77,7 @@ La página personalizada está en [404.html](404.html). En Apache, `.htaccess` c
 
 ### Traducción al inglés
 
-El idioma inglés se aplica inmediatamente con un glosario local de palabras y frases conocidas; no hace solicitudes a MyMemory ni consume una cuota externa. También se procesa contenido dinámico cuando coincide con una frase del glosario. Los textos arbitrarios de backend (por ejemplo, nombres o descripciones ingresados por usuarios) requieren una traducción explícita en el glosario; no se traducen automáticamente.
+El idioma inglés se aplica inmediatamente con un glosario local de palabras y frases conocidas, sin depender de un servicio externo de traducción. También se procesa contenido dinámico cuando coincide con una frase del glosario. Los textos arbitrarios de backend (por ejemplo, nombres o descripciones ingresados por usuarios) requieren una traducción explícita en el glosario; no se traducen automáticamente.
 
 ## Estructura principal
 
@@ -249,7 +249,7 @@ window.TourismEasyTableData.render({
 ## Configuración y seguridad
 
 - No guardes claves API, contraseñas SMTP, credenciales de Cloudinary ni contraseñas de la base de datos en Git. `.env` está excluido y `.env.example` solo contiene nombres de variables y valores vacíos/de ejemplo.
-- La aplicación lee `DB_*`, `GROQ_API_KEY`, `MAPILLARY_ACCESS_TOKEN`, `CLOUDINARY_*` y `SMTP_*` desde el entorno o el `.env` local. Rota las credenciales que antes estuvieron en los archivos versionados; eliminarlas del código actual no las borra del historial de Git.
+- La aplicación lee `DB_*`, `GROQ_API_KEY`, `CLOUDINARY_*` y `SMTP_*` desde el entorno o el `.env` local. Rota las credenciales que antes estuvieron en los archivos versionados; eliminarlas del código actual no las borra del historial de Git.
 - Apache bloquea el acceso HTTP a archivos `.env*` mediante `.htaccess`. Si usas otro servidor, deniega ese acceso o almacena `.env` fuera del document root.
 - La sesión autenticada vive en el servidor y se identifica mediante la cookie de sesión de PHP (`HttpOnly`, `SameSite=Lax` y `Secure` cuando se detecta HTTPS). La inactividad vence a los 10 minutos; cerrar sesión invalida la sesión en el servidor. La cookie `te_device` es un token opaco de reconocimiento del dispositivo (400 días), también `HttpOnly`, `SameSite=Lax` y `Secure` cuando se detecta HTTPS; reconocer el dispositivo no prolonga una sesión vencida. Los navegadores pueden mostrar estas cookies en sus herramientas de desarrollo; `HttpOnly` impide que el JavaScript de la página las lea. Las claves de interfaz `te_session` y `te_ecommerce_session` solo conservan el rol y, para empresas, el tipo de servicio: no deben guardar identificadores, correos, nombres ni credenciales. Las listas públicas (por ejemplo, municipios) y preferencias de presentación pueden almacenarse en el navegador; no autentican al usuario. El historial de Sue se mantiene en memoria y se borra al recargar la página.
 - En las herramientas de red del navegador es normal ver las respuestas HTML, CSS, JavaScript y JSON que el sitio necesita. PHP debe ejecutarse en el servidor: el navegador puede mostrar la solicitud y su respuesta, pero no debería recibir el código fuente PHP. No incluyas secretos en HTML o JavaScript; limita los datos personales enviados por cada endpoint a los necesarios para esa pantalla.

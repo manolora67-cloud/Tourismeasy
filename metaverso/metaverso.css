@@ -44,6 +44,10 @@ summary:focus-visible {
     display: none !important;
 }
 
+body.metaverso-world-active :is(.te-accessibility, .te-chat-fab, .te-chat-panel, .te-chat-bubble) {
+    display: none !important;
+}
+
 .experience-screen {
     position: fixed;
     z-index: 20;

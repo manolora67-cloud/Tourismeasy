@@ -1962,10 +1962,6 @@ body.dark-mode .btn-volver:hover {
    ============================================================ */
 
 @media (max-width: 479px) {
-    /* En móvil pequeño el texto del logo desaparece */
-    .logo-text {
-        display: none;
-    }
     .logo-img {
         height: 38px;
         width: 38px;

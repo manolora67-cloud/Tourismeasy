@@ -145,17 +145,20 @@
 
 .btn-limpiar-planes {
     padding: 14px 20px;
-    border: 1px solid var(--gray-200);
+    border: 1px solid var(--purple);
     border-radius: 10px;
-    background: white;
-    color: var(--gray-800);
-    font: inherit;
+    background: transparent;
+    color: var(--purple-dark);
+    font-family: var(--font-head);
+    font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
+    transition: background 0.2s, color 0.2s;
 }
 
 .btn-limpiar-planes:hover {
-    background: var(--gray-100);
+    color: white;
+    background: var(--purple-dark);
 }
 
 .plan-search-status {
