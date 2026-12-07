@@ -6,6 +6,7 @@
 
 require_once __DIR__ . '/../con_db/db.php';
 require_once __DIR__ . '/../con_db/seguridad_login.php';
+require_once __DIR__ . '/../functions/validaciones/validar_contrasena.php';
 
 header('Content-Type: application/json');
 header('Access-Control-Allow-Origin: *');
@@ -16,17 +17,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { http_response_code(204); exit; }
 
 $input    = json_decode(file_get_contents('php://input'), true);
 $token    = trim($input['token']    ?? '');
-$password = trim($input['password'] ?? '');
+$password = $input['password'] ?? '';
 
-if (!$token || !$password) {
+if (!$token || !is_string($password) || $password === '') {
     http_response_code(400);
     echo json_encode(['success' => false, 'message' => 'Token y contraseña son requeridos.']);
     exit;
 }
 
-if (strlen($password) < 8) {
+if (!contrasenaCumplePolitica($password)) {
     http_response_code(400);
-    echo json_encode(['success' => false, 'message' => 'La contraseña debe tener al menos 8 caracteres.']);
+    echo json_encode(['success' => false, 'message' => 'La contraseña debe tener entre 8 y 72 caracteres, incluir letras y números y usar solo letras, números, + o -.']);
     exit;
 }
 

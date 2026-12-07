@@ -25,7 +25,7 @@
                 <img src="../../img/TURISMEASY.png" alt="TourismEasy Logo" class="logo-img"> TOURISMEASY
             </a>
             <h1 class="rec-title">Nueva contraseña</h1>
-            <p class="rec-subtitle">Elige una contraseña segura de al menos 8 caracteres.</p>
+            <p class="rec-subtitle">Entre 8 y 72 caracteres: escribe primero letras, luego números y termina con un solo + o -.</p>
         </div>
 
         <!-- Formulario -->
@@ -34,7 +34,7 @@
                 <label for="password">Nueva contraseña</label>
                 <div class="field-wrap has-toggle">
                     <i class="fa-solid fa-lock field-icon"></i>
-                    <input type="password" id="password" placeholder="Mínimo 8 caracteres" minlength="8" required>
+                    <input type="password" id="password" placeholder="8 a 72: letras, números y + o - al final" minlength="8" maxlength="72" pattern="[A-Za-z]+[0-9]+[+-]" title="Entre 8 y 72 caracteres: primero letras, luego números y termina con un solo + o -." required>
                     <button type="button" class="toggle-pass" id="togglePass" aria-label="Mostrar contraseña">
                         <i class="fa-solid fa-eye"></i>
                     </button>

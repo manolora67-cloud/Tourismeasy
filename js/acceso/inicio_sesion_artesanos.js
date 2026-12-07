@@ -85,6 +85,106 @@
         document.getElementById(id).className = 'field-msg';
     }
 
+    var registerFieldMap = {
+        tipo_doc: 'regTipoDoc',
+        documento: 'regDocumento',
+        nombre: 'regNombre',
+        apellido: 'regApellido',
+        celular: 'regCelular',
+        email: 'regEmail',
+        password: 'regPassword',
+        password_confirmation: 'regPassword2'
+    };
+
+    function clearFieldError(inputId) {
+        var input = document.getElementById(inputId);
+        var message = document.getElementById(inputId + 'Msg');
+        if (!input || !message) return;
+        message.textContent = '';
+        message.className = 'field-msg';
+        input.classList.remove('invalid');
+        input.removeAttribute('aria-invalid');
+        input.removeAttribute('aria-describedby');
+    }
+
+    function showFieldError(inputId, text) {
+        var input = document.getElementById(inputId);
+        var message = document.getElementById(inputId + 'Msg');
+        if (!input || !message) return;
+        message.textContent = text;
+        message.className = 'field-msg error';
+        message.setAttribute('role', 'alert');
+        input.classList.add('invalid');
+        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-describedby', message.id);
+    }
+
+    function validateRegistrationFields() {
+        var valid = true;
+        Array.from(new Set(Object.values(registerFieldMap))).forEach(clearFieldError);
+
+        function invalid(inputId, text) {
+            showFieldError(inputId, text);
+            valid = false;
+        }
+
+        var tipoDoc = document.getElementById('regTipoDoc').value;
+        var documento = document.getElementById('regDocumento').value.trim();
+        var nombre = document.getElementById('regNombre').value.trim();
+        var apellido = document.getElementById('regApellido').value.trim();
+        var celular = document.getElementById('regCelular').value.trim();
+        var email = document.getElementById('regEmail').value.trim();
+        var password = document.getElementById('regPassword').value;
+        var passwordConfirmation = document.getElementById('regPassword2').value;
+
+        if (!tipoDoc) invalid('regTipoDoc', 'Selecciona el tipo de documento.');
+        if (!documento) invalid('regDocumento', 'Escribe el número de documento.');
+        else if (!/^[0-9]{6,10}$/.test(documento)) {
+            invalid('regDocumento', 'El documento debe tener entre 6 y 10 dígitos.');
+        }
+        if (!nombre) invalid('regNombre', 'Escribe tu nombre.');
+        else if (Array.from(nombre).length < 2 || Array.from(nombre).length > 50) {
+            invalid('regNombre', 'El nombre debe tener entre 2 y 50 caracteres.');
+        }
+        if (!apellido) invalid('regApellido', 'Escribe tu apellido.');
+        else if (Array.from(apellido).length < 2 || Array.from(apellido).length > 50) {
+            invalid('regApellido', 'El apellido debe tener entre 2 y 50 caracteres.');
+        }
+        if (!celular) invalid('regCelular', 'Escribe tu número de celular.');
+        else if (!/^\+?[0-9]{7,15}$/.test(celular)) {
+            invalid('regCelular', 'Usa de 7 a 15 dígitos; puedes anteponer +.');
+        }
+        if (!email) invalid('regEmail', 'Escribe tu correo electrónico.');
+        else if (
+            email.length > 254
+            || !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email)
+        ) {
+            invalid('regEmail', 'Escribe un correo electrónico válido.');
+        }
+        if (!password) invalid('regPassword', 'Escribe una contraseña.');
+        else if (
+            password.length < 8
+            || password.length > 72
+            || !/^[A-Za-z]+[0-9]+[+-]$/.test(password)
+        ) {
+            invalid('regPassword', 'Usa de 8 a 72 caracteres: primero letras, luego números y termina con + o -.');
+        }
+        if (!passwordConfirmation) invalid('regPassword2', 'Confirma la contraseña.');
+        else if (password !== passwordConfirmation) {
+            invalid('regPassword2', 'Las contraseñas no coinciden.');
+        }
+        return valid;
+    }
+
+    Array.from(new Set(Object.values(registerFieldMap))).forEach(function(inputId) {
+        var input = document.getElementById(inputId);
+        var eventName = input.tagName === 'SELECT' ? 'change' : 'input';
+        input.addEventListener(eventName, function() {
+            clearFieldError(inputId);
+            if (inputId === 'regPassword') clearFieldError('regPassword2');
+        });
+    });
+
     if (sessionExpiredByDevice) {
         showMsg('loginMsg', 'La sesión de este equipo se cerró porque se autorizó el acceso desde otro dispositivo. Puedes volver a iniciar sesión aquí.', 'info');
     }
@@ -260,15 +360,10 @@
     formRegister.addEventListener('submit', function(e) {
         e.preventDefault();
         hideMsg('registerMsg');
-        if (!formRegister.reportValidity()) return;
+        if (!validateRegistrationFields()) return;
 
         var pass = document.getElementById('regPassword').value;
         var pass2 = document.getElementById('regPassword2').value;
-
-        if (pass !== pass2) {
-            showMsg('registerMsg', 'Las contraseñas no coinciden.', 'error');
-            return;
-        }
 
         var btn = document.getElementById('btnRegister');
         btn.disabled = true;
@@ -287,6 +382,7 @@
                     celular: document.getElementById('regCelular').value.trim(),
                     email: document.getElementById('regEmail').value.trim(),
                     password: pass,
+                    password_confirmation: pass2,
                 })
             })
             .then(function(r) {
@@ -296,7 +392,9 @@
                 btn.disabled = false;
                 btn.innerHTML = '<i class="fa-solid fa-user-plus"></i> Enviar solicitud';
                 if (!data.ok) {
-                    showMsg('registerMsg', data.error || 'Error al registrar.', 'error');
+                    var inputId = registerFieldMap[data.field];
+                    if (inputId) showFieldError(inputId, data.error || 'Revisa este campo.');
+                    else showMsg('registerMsg', data.error || 'Error al registrar.', 'error');
                     return;
                 }
                 showMsg('registerMsg', '¡Solicitud enviada con éxito! Revisaremos tus datos y te notificaremos el resultado en el correo registrado en un plazo estimado de 24 horas. Revisa también la carpeta de correo no deseado.', 'success');

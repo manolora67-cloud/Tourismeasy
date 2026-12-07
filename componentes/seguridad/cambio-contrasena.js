@@ -15,17 +15,17 @@
         '  <h2 class="te-password-modal__title" id="tePasswordTitle">',
         '    <i class="fa-solid fa-key"></i> Cambiar contraseña',
         '  </h2>',
-        '  <p class="te-password-modal__description">Confirma tu contraseña actual y escribe una nueva de al menos 8 caracteres (máximo 72 bytes). Puedes cambiarla hasta 3 veces por mes.</p>',
+        '  <p class="te-password-modal__description">La nueva contraseña debe tener entre 8 y 72 caracteres: primero letras, luego números y terminar con un solo + o -. Puedes cambiarla hasta 3 veces por mes.</p>',
         '  <form novalidate>',
         '    <div class="te-password-modal__fields">',
         '      <label class="te-password-modal__field">Contraseña actual',
         '        <input class="te-password-modal__input" name="contrasena_actual" type="password" autocomplete="current-password" required>',
         '      </label>',
         '      <label class="te-password-modal__field">Nueva contraseña',
-        '        <input class="te-password-modal__input" name="contrasena_nueva" type="password" autocomplete="new-password" minlength="8" required>',
+        '        <input class="te-password-modal__input" name="contrasena_nueva" type="password" autocomplete="new-password" placeholder="Letras, números y + o - al final" minlength="8" maxlength="72" required>',
         '      </label>',
         '      <label class="te-password-modal__field">Confirmar nueva contraseña',
-        '        <input class="te-password-modal__input" name="confirmar_contrasena" type="password" autocomplete="new-password" minlength="8" required>',
+        '        <input class="te-password-modal__input" name="confirmar_contrasena" type="password" autocomplete="new-password" placeholder="Repite la contraseña" minlength="8" maxlength="72" required>',
         '      </label>',
         '    </div>',
         '    <p class="te-password-modal__error" role="alert" hidden></p>',
@@ -105,16 +105,10 @@
             error.hidden = false;
             return;
         }
-        if (Array.from(nueva).length < 8) {
-            error.textContent = "La nueva contraseña debe tener al menos 8 caracteres.";
-            error.hidden = false;
-            return;
-        }
-        var bytes = typeof TextEncoder === "function"
-            ? new TextEncoder().encode(nueva).length
-            : unescape(encodeURIComponent(nueva)).length;
-        if (bytes > 72) {
-            error.textContent = "La nueva contraseña no puede exceder 72 bytes.";
+        var formatoContrasena = /^[A-Za-z]+[0-9]+[+-]$/.exec(nueva);
+        if (nueva.length < 8 || nueva.length > 72
+            || !formatoContrasena || formatoContrasena[0] !== nueva) {
+            error.textContent = "La contraseña debe tener entre 8 y 72 caracteres: primero letras, luego números y terminar con un solo + o -.";
             error.hidden = false;
             return;
         }

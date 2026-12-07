@@ -80,12 +80,12 @@
                 <div class="register-field-grid">
                 <div class="field-group register-field-wide">
           <label for="eNombre">Nombre de la empresa</label>
-          <input type="text" id="eNombre" maxlength="50" required>
+          <input type="text" id="eNombre" autocomplete="organization" placeholder="Ej: Hotel Los Pinos" maxlength="50" required>
           <span class="field-msg" id="eNombreMsg"></span>
         </div>
         <div class="field-group">
           <label for="eNit">NIT (10 dígitos)</label>
-          <input type="text" id="eNit" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required>
+          <input type="text" id="eNit" inputmode="numeric" pattern="[0-9]{10}" placeholder="Ej: 9001234567" maxlength="10" required>
           <span class="field-msg" id="eNitMsg"></span>
         </div>
         <div class="field-group">
@@ -96,6 +96,7 @@
             <option value="HOSPEDAJE">Hospedaje</option>
             <option value="TRANSPORTE">Transporte</option>
           </select>
+          <span class="field-msg" id="eServiceMsg"></span>
         </div>
         <div class="field-group">
           <label for="eUbicacion">Ciudad / municipio</label>
@@ -104,21 +105,27 @@
         </div>
         <div class="field-group">
           <label for="eEmail">Correo institucional</label>
-          <input type="email" id="eEmail" autocomplete="email" required>
+          <input type="email" id="eEmail" autocomplete="email" placeholder="contacto@tuempresa.com" required>
           <span class="field-msg" id="eEmailMsg"></span>
         </div>
         <div class="field-group">
           <label for="eTel">Teléfono de contacto</label>
-          <input type="tel" id="eTel" inputmode="numeric" pattern="[0-9]{7,15}" maxlength="15" required>
+          <input type="tel" id="eTel" inputmode="tel" pattern="[+]?[0-9]{7,15}" placeholder="3001234567 o +573001234567" maxlength="16" required>
           <span class="field-msg" id="eTelMsg"></span>
         </div>
                 <div class="field-group register-field-wide">
-          <label for="ePass">Contraseña (mínimo 8 caracteres)</label>
-                  <div class="field-wrap has-toggle"><i class="fa-solid fa-lock field-icon"></i><input type="password" id="ePass" autocomplete="new-password" minlength="8" required><button type="button" class="toggle-pass" data-target="ePass" aria-label="Mostrar contraseña"><i class="fa-solid fa-eye"></i></button></div>
+                  <label for="ePass">Contraseña</label>
+                          <div class="field-wrap has-toggle"><i class="fa-solid fa-lock field-icon"></i><input type="password" id="ePass" autocomplete="new-password" placeholder="8 a 72: letras, números y + o - al final" minlength="8" maxlength="72" pattern="[A-Za-z]+[0-9]+[+-]" title="Entre 8 y 72 caracteres: primero letras, luego números y termina con un solo + o -." required><button type="button" class="toggle-pass" data-target="ePass" aria-label="Mostrar contraseña"><i class="fa-solid fa-eye"></i></button></div>
           <span class="field-msg" id="ePassMsg"></span>
         </div>
+                <div class="field-group register-field-wide">
+                  <label for="ePassConfirm">Confirmar contraseña</label>
+                  <div class="field-wrap has-toggle"><i class="fa-solid fa-lock field-icon"></i><input type="password" id="ePassConfirm" autocomplete="new-password" placeholder="Repite la contraseña" minlength="8" maxlength="72" required><button type="button" class="toggle-pass" data-target="ePassConfirm" aria-label="Mostrar contraseña"><i class="fa-solid fa-eye"></i></button></div>
+                  <span class="field-msg" id="ePassConfirmMsg"></span>
+                </div>
                 </div>
         <label class="check-row"><input type="checkbox" id="eTerms" required> Acepto los términos y la política de privacidad.</label>
+        <span class="field-msg" id="eTermsMsg"></span>
         <button type="submit" class="btn-auth" id="btnRegEmpresa"><span class="btn-text">Enviar solicitud</span><div class="btn-spinner"></div></button>
         <p class="field-msg" id="registerStatus" role="status"></p>
       </form>
@@ -142,6 +149,18 @@
         const tabRegister = document.getElementById("tabRegister");
         const loginStatus = document.getElementById("loginStatus");
         const registerStatus = document.getElementById("registerStatus");
+        const registrationFieldMap = {
+            nit: "eNit",
+            nombre: "eNombre",
+            tipo_servicio: "eService",
+            id_ciudad: "eUbicacion",
+            email_inst: "eEmail",
+            email_login: "eEmail",
+            contacto: "eTel",
+            password: "ePass",
+            password_confirmation: "ePassConfirm",
+            terms_accepted: "eTerms"
+        };
         const approvalCodeSection = document.getElementById("approvalCodeSection");
         const approvalCodeInput = document.getElementById("approvalCode");
         const verifyApprovalButton = document.getElementById("btnVerifyApproval");
@@ -152,6 +171,104 @@
         const loginEmail = document.getElementById("loginEmail");
         const loginEmailMsg = document.getElementById("loginEmailMsg");
         let recoveryRequestPending = false;
+
+        function clearRegistrationFieldError(inputId) {
+            const input = document.getElementById(inputId);
+            const message = document.getElementById(inputId + "Msg");
+            if (!input || !message) return;
+            message.textContent = "";
+            message.classList.remove("error");
+            input.classList.remove("invalid");
+            input.removeAttribute("aria-invalid");
+            input.removeAttribute("aria-describedby");
+        }
+
+        function showRegistrationFieldError(inputId, text) {
+            const input = document.getElementById(inputId);
+            const message = document.getElementById(inputId + "Msg");
+            if (!input || !message) return;
+            message.textContent = text;
+            message.classList.add("error");
+            message.setAttribute("role", "alert");
+            input.classList.add("invalid");
+            input.setAttribute("aria-invalid", "true");
+            input.setAttribute("aria-describedby", message.id);
+        }
+
+        function validateRegistrationFields() {
+            let valid = true;
+            const errors = {
+                eNombre: "",
+                eNit: "",
+                eService: "",
+                eUbicacion: "",
+                eEmail: "",
+                eTel: "",
+                ePass: "",
+                ePassConfirm: "",
+                eTerms: ""
+            };
+            const nombre = document.getElementById("eNombre").value.trim();
+            const nit = document.getElementById("eNit").value.trim();
+            const service = document.getElementById("eService").value;
+            const city = document.getElementById("eUbicacion").value;
+            const email = document.getElementById("eEmail").value.trim();
+            const phone = document.getElementById("eTel").value.trim();
+            const password = document.getElementById("ePass").value;
+            const passwordConfirmation = document.getElementById("ePassConfirm").value;
+
+            if (!nombre) errors.eNombre = "Escribe el nombre de la empresa.";
+            else if (Array.from(nombre).length < 2 || Array.from(nombre).length > 50) {
+                errors.eNombre = "El nombre debe tener entre 2 y 50 caracteres.";
+            }
+            if (!nit) errors.eNit = "Escribe el NIT.";
+            else if (!/^[0-9]{10}$/.test(nit)) errors.eNit = "El NIT debe tener exactamente 10 dígitos.";
+            if (!service) errors.eService = "Selecciona un servicio.";
+            if (!city) errors.eUbicacion = "Selecciona una ciudad o municipio.";
+            if (!email) errors.eEmail = "Escribe el correo institucional.";
+            else if (
+                email.length > 254
+                || !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email)
+            ) {
+                errors.eEmail = "Escribe un correo electrónico válido.";
+            }
+            if (!phone) errors.eTel = "Escribe el teléfono de contacto.";
+            else if (!/^\+?[0-9]{7,15}$/.test(phone)) {
+                errors.eTel = "Usa de 7 a 15 dígitos; puedes anteponer +.";
+            }
+            if (!password) errors.ePass = "Escribe una contraseña.";
+            else if (
+                password.length < 8
+                || password.length > 72
+                || !/^[A-Za-z]+[0-9]+[+-]$/.test(password)
+            ) {
+                errors.ePass = "Usa de 8 a 72 caracteres: primero letras, luego números y termina con + o -.";
+            }
+            if (!passwordConfirmation) errors.ePassConfirm = "Confirma la contraseña.";
+            else if (password !== passwordConfirmation) {
+                errors.ePassConfirm = "Las contraseñas no coinciden.";
+            }
+            if (!document.getElementById("eTerms").checked) {
+                errors.eTerms = "Debes aceptar los términos y la política de privacidad.";
+            }
+
+            Object.keys(errors).forEach((inputId) => {
+                clearRegistrationFieldError(inputId);
+                if (!errors[inputId]) return;
+                showRegistrationFieldError(inputId, errors[inputId]);
+                valid = false;
+            });
+            return valid;
+        }
+
+        Array.from(new Set(Object.values(registrationFieldMap))).forEach((inputId) => {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            input.addEventListener(input.type === "checkbox" || input.tagName === "SELECT" ? "change" : "input", () => {
+                clearRegistrationFieldError(inputId);
+                if (inputId === "ePass") clearRegistrationFieldError("ePassConfirm");
+            });
+        });
 
         if (sessionExpiredByDevice) {
             window.TourismSession.clear();
@@ -349,7 +466,9 @@
             event.preventDefault();
             registerStatus.textContent = "";
             registerStatus.classList.remove("error", "ok");
-            if (!registerForm.reportValidity()) return;
+            if (!validateRegistrationFields()) return;
+            const password = document.getElementById("ePass").value;
+            const passwordConfirmation = document.getElementById("ePassConfirm").value;
             const button = document.getElementById("btnRegEmpresa");
             button.disabled = true;
             button.classList.add("loading");
@@ -366,11 +485,20 @@
                         id_ciudad: document.getElementById("eUbicacion").value,
                         tipo_servicio: document.getElementById("eService").value,
                         email_login: email,
-                        password: document.getElementById("ePass").value
+                        password: password,
+                        password_confirmation: passwordConfirmation,
+                        terms_accepted: document.getElementById("eTerms").checked
                     })
                 });
                 const result = await response.json();
-                if (!response.ok || !result.ok) throw new Error(result.error || "No se pudo enviar la solicitud.");
+                if (!response.ok || !result.ok) {
+                    const inputId = registrationFieldMap[result.field];
+                    if (inputId) {
+                        showRegistrationFieldError(inputId, result.error || "Revisa este campo.");
+                        return;
+                    }
+                    throw new Error(result.error || "No se pudo enviar la solicitud.");
+                }
                 registerForm.reset();
                 registerStatus.textContent = "¡Solicitud enviada con éxito! Revisaremos tus datos y te notificaremos el resultado en el correo registrado en un plazo estimado de 24 horas. Revisa también la carpeta de correo no deseado.";
                 registerStatus.classList.add("ok");

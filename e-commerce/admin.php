@@ -335,7 +335,7 @@ $artesanoNombreSesion = $_SESSION['artesano_nombre'] ?? 'Artesano';
     <script>window.TESessionMenu.mount();</script>
     <script src="../js/artesanos/panel_productos_artesano.js?v=product-dashboard-v1"></script>
     <script src="../js/artesanos/administrar_productos_artesanales.js?v=product-dashboard-v1"></script>
-    <script src="../componentes/seguridad/cambio-contrasena.js?v=password-change-v1"></script>
+    <script src="../componentes/seguridad/cambio-contrasena.js?v=password-change-v2"></script>
     <script src="../componentes/reportes/boletin-mensual.js?v=monthly-bulletin-component-v2"></script>
     <script src="../js/artesanos/configuracion_artesano.js?v=artisan-settings-v1"></script>
     <script src="../componentes/asistente/agente-ia.js?v=private-chat-memory-v2"></script>

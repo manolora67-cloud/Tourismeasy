@@ -7,7 +7,7 @@
     <script src="../../js/acceso/control_tiempo_sesion.js?v=secure-session-v4"></script>
     <title>Acceder – TourismEasy</title>
     <link rel="stylesheet" href="../../css/artesanos/tienda_artesanal.css?v=hero-assets-v1" />
-    <link rel="stylesheet" href="../../css/acceso/autenticacion.css?v=artisan-auth-shared-v1" />
+    <link rel="stylesheet" href="../../css/acceso/autenticacion.css?v=auth-inline-validation-v2" />
     <link rel="stylesheet" href="../../css/acceso/acceso_artesanos.css?v=artisan-auth-layout-v1" />
     <link rel="stylesheet" href="../../css/acceso/captcha.css" />
     <link rel="stylesheet" href="../../css/interfaz/asistente_ia.css?v=chat-dark-scroll-20261205" />
@@ -92,7 +92,7 @@
                         </section>
                     </form>
 
-                    <form class="auth-form" id="formRegister" autocomplete="on">
+                    <form class="auth-form" id="formRegister" autocomplete="on" novalidate>
                         <div class="register-intro">
                             <span class="register-mark" aria-hidden="true"><i class="fa-solid fa-store"></i></span>
                             <div class="register-copy">
@@ -112,46 +112,54 @@
                                 <select id="regTipoDoc" required>
                                     <option value="">Selecciona</option>
                                 </select>
+                                <span class="field-msg" id="regTipoDocMsg"></span>
                             </div>
                             <div class="field-group">
                                 <label for="regDocumento">Número de documento</label>
-                                <input type="text" id="regDocumento" inputmode="numeric" autocomplete="off" placeholder="Número de documento" required>
+                                <input type="text" id="regDocumento" inputmode="numeric" autocomplete="off" placeholder="Número de documento" pattern="[0-9]{6,10}" minlength="6" maxlength="10" required>
+                                <span class="field-msg" id="regDocumentoMsg"></span>
                             </div>
                             <div class="field-group">
                                 <label for="regNombre">Nombre</label>
-                                <input type="text" id="regNombre" autocomplete="given-name" placeholder="Tu nombre" required>
+                                <input type="text" id="regNombre" autocomplete="given-name" placeholder="Tu nombre" minlength="2" maxlength="50" required>
+                                <span class="field-msg" id="regNombreMsg"></span>
                             </div>
                             <div class="field-group">
                                 <label for="regApellido">Apellido</label>
-                                <input type="text" id="regApellido" autocomplete="family-name" placeholder="Tu apellido" required>
+                                <input type="text" id="regApellido" autocomplete="family-name" placeholder="Tu apellido" minlength="2" maxlength="50" required>
+                                <span class="field-msg" id="regApellidoMsg"></span>
                             </div>
                             <div class="field-group">
                                 <label for="regCelular">Celular</label>
-                                <input type="tel" id="regCelular" autocomplete="tel" placeholder="300 000 0000" required>
+                                <input type="tel" id="regCelular" autocomplete="tel" placeholder="3000000000 o +573001234567" pattern="[+]?[0-9]{7,15}" maxlength="16" required>
+                                <span class="field-msg" id="regCelularMsg"></span>
                             </div>
                             <div class="field-group">
                                 <label for="regEmail">Correo electrónico</label>
                                 <input type="email" id="regEmail" autocomplete="email" placeholder="tu@correo.com" required>
+                                <span class="field-msg" id="regEmailMsg"></span>
                             </div>
                             <div class="field-group">
                                 <label for="regPassword">Contraseña</label>
                                 <div class="field-wrap has-toggle">
                                     <i class="fa-solid fa-lock field-icon" aria-hidden="true"></i>
-                                    <input type="password" id="regPassword" autocomplete="new-password" placeholder="Mínimo 8 caracteres" minlength="8" required>
+                                    <input type="password" id="regPassword" autocomplete="new-password" placeholder="8 a 72: letras, números y + o - al final" minlength="8" maxlength="72" pattern="[A-Za-z]+[0-9]+[+-]" title="Entre 8 y 72 caracteres: primero letras, luego números y termina con un solo + o -." required>
                                     <button type="button" class="toggle-pass" data-target="regPassword" aria-label="Mostrar contraseña">
                                         <i class="fa-solid fa-eye" aria-hidden="true"></i>
                                     </button>
                                 </div>
+                                <span class="field-msg" id="regPasswordMsg"></span>
                             </div>
                             <div class="field-group">
                                 <label for="regPassword2">Confirmar contraseña</label>
                                 <div class="field-wrap has-toggle">
                                     <i class="fa-solid fa-lock field-icon" aria-hidden="true"></i>
-                                    <input type="password" id="regPassword2" autocomplete="new-password" placeholder="Repite la contraseña" minlength="8" required>
+                                    <input type="password" id="regPassword2" autocomplete="new-password" placeholder="Repite la contraseña" minlength="8" maxlength="72" required>
                                     <button type="button" class="toggle-pass" data-target="regPassword2" aria-label="Mostrar contraseña">
                                         <i class="fa-solid fa-eye" aria-hidden="true"></i>
                                     </button>
                                 </div>
+                                <span class="field-msg" id="regPassword2Msg"></span>
                             </div>
                         </div>
                         <div class="field-msg" id="registerMsg" role="status" aria-live="polite"></div>
@@ -166,7 +174,7 @@
 
     <script src="../../componentes/interfaz/utilidades-interfaz.js?v=ui-feedback-v6"></script>
     <script src="../../componentes/navegacion/alternar-modo-oscuro.js"></script>
-    <script src="../../js/acceso/inicio_sesion_artesanos.js?v=artisan-auth-shared-v2"></script>
+    <script src="../../js/acceso/inicio_sesion_artesanos.js?v=artisan-auth-shared-v3"></script>
     <script src="../../js/acceso/captcha.js"></script>
     <script src="../../componentes/asistente/agente-ia.js?v=chat-dark-scroll-20261205"></script>
     <script src="../../menu_accesibilidad/menu.js?v=editorial-v5"></script>

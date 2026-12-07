@@ -51,10 +51,9 @@
     passwordInput.addEventListener("input", function () {
         const value = this.value;
         let score = 0;
-        if (value.length >= 8) score++;
-        if (/[A-Z]/.test(value)) score++;
-        if (/[0-9]/.test(value)) score++;
-        if (/[^A-Za-z0-9]/.test(value)) score++;
+        if (/^[A-Za-z]+$/.test(value)) score = 1;
+        if (/^[A-Za-z]+[0-9]+$/.test(value)) score = 2;
+        if (/^[A-Za-z]+[0-9]+[+-]$/.test(value)) score = value.length >= 8 ? 4 : 3;
 
         strengthBars.forEach(function (bar, index) {
             bar.className = "pass-strength-bar";

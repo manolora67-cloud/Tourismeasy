@@ -7,6 +7,7 @@ require_once __DIR__ . '/../con_db/sesion_persistente.php';
 iniciarSesionPersistente();
 require_once __DIR__ . '/../con_db/db.php';
 require_once __DIR__ . '/../con_db/seguridad_login.php';
+require_once __DIR__ . '/../functions/validaciones/validar_contrasena.php';
 
 header('Content-Type: application/json; charset=utf-8');
 require_once __DIR__ . '/../cors.php';
@@ -62,9 +63,9 @@ if (!is_array($input)
 
 $contrasenaActual = $input['contrasena_actual'];
 $contrasenaNueva = $input['contrasena_nueva'];
-if (!preg_match('/^.{8,}$/us', $contrasenaNueva) || strlen($contrasenaNueva) > 72) {
+if (!contrasenaCumplePolitica($contrasenaNueva)) {
     http_response_code(400);
-    echo json_encode(["ok" => false, "error" => "La nueva contraseña debe tener al menos 8 caracteres y no exceder 72 bytes."]);
+    echo json_encode(["ok" => false, "error" => "La contraseña debe tener entre 8 y 72 caracteres, incluir letras y números y usar solo letras, números, + o -."]);
     exit;
 }
 
