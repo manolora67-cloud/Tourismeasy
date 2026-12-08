@@ -1,0 +1,1240 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TourismEasy | Presentación del proyecto</title>
+  <link rel="icon" type="image/png" href="../img/TURISMEASY.png">
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #64748b;
+      --purple: #7c3aed;
+      --purple-dark: #5b21b6;
+      --gold: #f59e0b;
+      --paper: #ffffff;
+      --line: #e2e8f0;
+      --navy: #0f172a;
+      --green: #0f766e;
+    }
+
+    @page {
+      size: 13.333333in 7.5in;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      color: var(--ink);
+      background: #ffffff;
+      font-family: "Aptos", "Segoe UI", Arial, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .slide {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 13.333333in;
+      height: 7.5in;
+      padding: 0.58in 0.72in 0.48in;
+      overflow: hidden;
+      background: var(--paper);
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .slide::before {
+      position: absolute;
+      top: 0.18in;
+      right: 0.28in;
+      width: 0.68in;
+      height: 0.66in;
+      background: url("../img/SENA_PRESENTACION.png") center / contain no-repeat;
+      content: "";
+      pointer-events: none;
+    }
+
+    .slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .slide.dark {
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.12in;
+      color: var(--purple);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .dark .eyebrow {
+      color: var(--purple);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      letter-spacing: -0.035em;
+    }
+
+    h2 {
+      max-width: 10.8in;
+      margin-bottom: 0.17in;
+      font-size: 37px;
+      line-height: 1.08;
+    }
+
+    .lede {
+      max-width: 9.5in;
+      margin-bottom: 0.3in;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.45;
+    }
+
+    .dark .lede {
+      color: var(--muted);
+    }
+
+    .footer {
+      position: absolute;
+      right: 0.72in;
+      bottom: 0.22in;
+      left: 0.72in;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #94a3b8;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .footer .page {
+      color: var(--purple);
+      font-weight: 800;
+    }
+
+    .dark .footer .page {
+      color: var(--purple);
+    }
+
+    .slide.cover {
+      justify-content: center;
+      padding: 0.7in 0.82in;
+      background: #ffffff;
+    }
+
+    .cover-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 0.55in;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .cover h1 {
+      max-width: 8.6in;
+      margin: 0 0 0.22in;
+      color: var(--ink);
+      font-size: 60px;
+      line-height: 0.99;
+    }
+
+    .cover .cover-subtitle {
+      max-width: 7.2in;
+      margin-bottom: 0.35in;
+      color: var(--muted);
+      font-size: 23px;
+      line-height: 1.35;
+    }
+
+    .cover .cover-meta {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .cover .cover-meta strong {
+      color: var(--ink);
+    }
+
+    .cover .footer {
+      color: var(--muted);
+    }
+
+    .cover .footer .page {
+      color: var(--purple);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: 0.35in;
+      align-items: center;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .statement {
+      padding: 0.35in 0.38in;
+      border: 1px solid #ddd6fe;
+      border-radius: 20px;
+      background: #f3edff;
+    }
+
+    .statement .number {
+      display: block;
+      margin-bottom: 0.12in;
+      color: var(--purple);
+      font-size: 48px;
+      font-weight: 850;
+      line-height: 1;
+    }
+
+    .statement p {
+      margin: 0;
+      color: var(--purple-dark);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.32;
+    }
+
+    .bullet-list {
+      display: grid;
+      gap: 0.17in;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 25px;
+      color: #334155;
+      font-size: 18px;
+      line-height: 1.38;
+    }
+
+    .bullet-list li::before {
+      position: absolute;
+      top: 0.12em;
+      left: 0;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--gold);
+      content: "";
+    }
+
+    .columns-3,
+    .columns-4 {
+      display: grid;
+      gap: 0.17in;
+      flex: 1;
+      align-content: center;
+    }
+
+    .columns-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .columns-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .card {
+      min-height: 1.7in;
+      padding: 0.24in;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: #fff;
+    }
+
+    .card .tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 31px;
+      height: 31px;
+      margin-bottom: 0.13in;
+      border-radius: 10px;
+      color: var(--purple-dark);
+      background: #ede9fe;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .card h3 {
+      margin-bottom: 0.08in;
+      font-size: 19px;
+      line-height: 1.16;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.38;
+    }
+
+    .role-card {
+      min-height: 2.45in;
+      padding: 0.27in 0.24in;
+      border-top: 4px solid var(--purple);
+    }
+
+    .role-card:nth-child(2) {
+      border-top-color: var(--gold);
+    }
+
+    .role-card:nth-child(3) {
+      border-top-color: var(--green);
+    }
+
+    .role-card:nth-child(4) {
+      border-top-color: #2563eb;
+    }
+
+    .role-card h3 {
+      font-size: 18px;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.2in;
+      align-items: stretch;
+      margin-top: 0.2in;
+    }
+
+    .flow-step {
+      position: relative;
+      min-height: 2.18in;
+      padding: 0.27in 0.22in;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.07);
+    }
+
+    .flow-step:not(:last-child)::after {
+      position: absolute;
+      top: 0.38in;
+      right: -0.19in;
+      z-index: 1;
+      color: var(--gold);
+      content: "›";
+      font-size: 30px;
+      font-weight: 800;
+    }
+
+    .flow-step .step {
+      display: block;
+      margin-bottom: 0.17in;
+      color: var(--purple);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .flow-step h3 {
+      margin-bottom: 0.08in;
+      font-size: 18px;
+    }
+
+    .flow-step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.42;
+    }
+
+    .note {
+      margin-top: 0.24in;
+      padding: 0.16in 0.2in;
+      border-left: 4px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+      color: #475569;
+      background: #fffbeb;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .objective-general {
+      margin-bottom: 0.22in;
+      padding: 0.23in 0.28in;
+      border-left: 5px solid var(--purple);
+      border-radius: 0 15px 15px 0;
+      background: #f5f3ff;
+    }
+
+    .objective-general strong {
+      display: block;
+      margin-bottom: 0.07in;
+      color: var(--purple-dark);
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .objective-general p {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 650;
+      line-height: 1.38;
+    }
+
+    .objectives-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.17in;
+    }
+
+    .objectives-grid .card {
+      min-height: 1.62in;
+    }
+
+    .big-claim {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 1.55in;
+      margin: 0.05in 0 0.23in;
+      padding: 0.24in 0.42in;
+      border-radius: 20px;
+      color: #fff;
+      background: linear-gradient(115deg, var(--purple-dark), var(--purple));
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    .plain-card {
+      min-height: 1.5in;
+      padding: 0.2in;
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .plain-card h3 {
+      margin-bottom: 0.07in;
+      font-size: 17px;
+    }
+
+    .plain-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.38;
+    }
+
+    .roles {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.15in;
+      margin-top: 0.18in;
+    }
+
+    .role-card .role-label {
+      margin-bottom: 0.11in;
+      color: var(--purple);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .architecture {
+      display: grid;
+      grid-template-columns: 1fr 0.34fr 1fr 0.34fr 1fr;
+      gap: 0.12in;
+      align-items: center;
+      margin: 0.35in 0 0.28in;
+    }
+
+    .arch-box {
+      min-height: 1.45in;
+      padding: 0.21in;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      text-align: center;
+    }
+
+    .arch-box .arch-label {
+      display: block;
+      margin-bottom: 0.12in;
+      color: var(--purple);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .arch-box strong {
+      display: block;
+      margin-bottom: 0.07in;
+      font-size: 20px;
+    }
+
+    .arch-box span:last-child {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .arch-arrow {
+      color: var(--gold);
+      font-size: 32px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 0.18in;
+    }
+
+    .stack-pill,
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 13px;
+      border: 1px solid #ddd6fe;
+      border-radius: 999px;
+      color: var(--purple-dark);
+      background: #f5f3ff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .model-layout {
+      display: grid;
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: 0.33in;
+      flex: 1;
+      align-items: center;
+    }
+
+    .model-count {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 3.2in;
+      padding: 0.35in;
+      border-radius: 20px;
+      border: 1px solid #ddd6fe;
+      color: var(--ink);
+      background: #f5f3ff;
+      text-align: center;
+    }
+
+    .model-count strong {
+      display: block;
+      color: var(--purple);
+      font-size: 78px;
+      line-height: 0.95;
+    }
+
+    .model-count span {
+      margin-top: 0.15in;
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .model-groups {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.12in;
+    }
+
+    .model-group {
+      min-height: 1.12in;
+      padding: 0.17in 0.2in;
+      border-left: 3px solid var(--purple);
+      border-radius: 0 12px 12px 0;
+      background: #fff;
+    }
+
+    .model-group h3 {
+      margin-bottom: 0.05in;
+      font-size: 16px;
+    }
+
+    .model-group p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.34;
+    }
+
+    .model-classification {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.12in;
+      margin: 0.18in 0;
+    }
+
+    .model-classification article {
+      display: flex;
+      align-items: center;
+      gap: 0.13in;
+      min-height: 0.66in;
+      padding: 0.12in 0.15in;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .model-classification strong {
+      color: var(--purple);
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .model-classification span {
+      color: #334155;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .gantt-axis,
+    .gantt-row {
+      display: grid;
+      grid-template-columns: 1.85in repeat(16, minmax(0, 1fr));
+      gap: 3px;
+      align-items: center;
+    }
+
+    .gantt-axis {
+      margin: 0.12in 0 0.05in;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .gantt-axis span:first-child {
+      text-align: left;
+    }
+
+    .gantt-chart {
+      display: grid;
+      gap: 0.08in;
+      margin-top: 0.08in;
+    }
+
+    .gantt-row {
+      min-height: 0.43in;
+    }
+
+    .gantt-row > strong {
+      color: #334155;
+      font-size: 14px;
+    }
+
+    .phase-bar {
+      display: flex;
+      align-items: center;
+      min-height: 0.36in;
+      padding: 0 0.12in;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--purple);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .gantt-row:nth-child(2) .phase-bar,
+    .gantt-row:nth-child(5) .phase-bar {
+      background: #6d28d9;
+    }
+
+    .gantt-row:nth-child(3) .phase-bar,
+    .gantt-row:nth-child(6) .phase-bar {
+      background: #8b5cf6;
+    }
+
+    .gantt-row:nth-child(4) .phase-bar {
+      background: #5b21b6;
+    }
+
+    .req-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.14in;
+      margin: 0.05in 0 0.16in;
+    }
+
+    .req-summary article {
+      padding: 0.12in 0.16in;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .req-summary strong {
+      display: block;
+      color: var(--purple);
+      font-size: 25px;
+      line-height: 1.05;
+    }
+
+    .req-summary span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .req-table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #334155;
+      background: #fff;
+      font-size: 13px;
+    }
+
+    .req-table th,
+    .req-table td {
+      padding: 0.07in 0.12in;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+
+    .req-table th {
+      color: var(--purple-dark);
+      background: #f5f3ff;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .req-table td:not(:first-child),
+    .req-table th:not(:first-child) {
+      text-align: right;
+    }
+
+    .req-table tbody tr:last-child {
+      font-weight: 800;
+    }
+
+    .safety-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.18in;
+      margin-top: 0.2in;
+    }
+
+    .safety-card {
+      min-height: 2.2in;
+      padding: 0.27in;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .safety-card .safety-kicker {
+      display: block;
+      margin-bottom: 0.16in;
+      color: var(--purple);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .safety-card h3 {
+      margin-bottom: 0.1in;
+      font-size: 20px;
+    }
+
+    .safety-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.42;
+    }
+
+    .auth-slide {
+      padding-top: 0.48in;
+    }
+
+    .auth-slide h2 {
+      font-size: 34px;
+    }
+
+    .auth-intro {
+      margin-bottom: 0.18in;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .auth-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.17in;
+      flex: 1;
+    }
+
+    .auth-panel {
+      padding: 0.2in 0.24in;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+    }
+
+    .auth-panel h3 {
+      margin-bottom: 0.1in;
+      color: var(--purple-dark);
+      font-size: 18px;
+    }
+
+    .auth-panel ul {
+      display: grid;
+      gap: 0.07in;
+      margin: 0;
+      padding-left: 18px;
+      color: #334155;
+      font-size: 13px;
+      line-height: 1.32;
+    }
+
+    .auth-tech {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.18in;
+      margin-top: 0.14in;
+      padding: 0.12in 0.17in;
+      border-radius: 12px;
+      color: #334155;
+      background: #f1f5f9;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .auth-tech strong {
+      color: var(--purple-dark);
+    }
+
+    .close-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 0.42in;
+      align-items: center;
+      flex: 1;
+    }
+
+    .close-layout h2 {
+      max-width: 7in;
+      font-size: 46px;
+    }
+
+    .close-mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3.5in;
+      border-radius: 24px;
+      border: 1px solid #ddd6fe;
+      background: radial-gradient(circle at 50% 40%, #ede9fe, #f8fafc 72%);
+    }
+
+    .close-mark img {
+      width: 2.45in;
+      height: 2.45in;
+      border: 9px solid rgba(255, 255, 255, 0.94);
+      border-radius: 50%;
+      background: #fff;
+      object-fit: contain;
+    }
+
+    .sources {
+      max-width: 7.1in;
+      margin-top: 0.22in;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .sources strong {
+      color: var(--purple-dark);
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .slide {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="slide cover">
+    <div class="cover-brand">
+      <span>TourismEasy · Santander, Colombia</span>
+    </div>
+    <p class="eyebrow">Una vitrina digital para el territorio</p>
+    <h1>Descubrir Santander, a tu manera.</h1>
+    <p class="cover-subtitle">Plataforma web para explorar destinos, cultura y servicios turísticos del departamento.</p>
+    <p class="cover-meta"><strong>Equipo</strong>
+      <br>
+      Sergio Andrés Vásquez Camejo<br>
+      David Santiago Ramírez Becerra<br>
+      Javier Armando Sánchez Carrero<br>
+      <span>Actualización: diciembre de 2026</span>
+    </p>
+    <div class="footer"><span>Presentación del proyecto</span><span class="page">01 / 18</span></div>
+  </section>
+
+  <section class="slide">
+    <p class="eyebrow">01 · Introducción</p>
+    <h2>TourismEasy ayuda a descubrir la riqueza de Santander.</h2>
+    <p class="lede">La plataforma reúne información turística y cultural del departamento para facilitar su exploración por parte de visitantes.</p>
+    <div class="split">
+      <div class="statement">
+        <span class="number">Una vitrina digital</span>
+        <p>Para acercarse a municipios, paisajes, patrimonio, festividades, servicios y artesanías.</p>
+      </div>
+      <ul class="bullet-list">
+        <li>El visitante es el público principal; la consulta de la oferta es pública.</li>
+        <li>Empresas y artesanos mantienen información de sus servicios y productos.</li>
+        <li>La plataforma orienta el descubrimiento y conecta con la información del proveedor.</li>
+      </ul>
+    </div>
+    <div class="footer"><span>TourismEasy · Introducción</span><span class="page">02 / 18</span></div>
+  </section>
+
+  <section class="slide">
+    <p class="eyebrow">02 · Problemática</p>
+    <h2>La información turística está dispersa entre proveedores y medios.</h2>
+    <p class="lede">Cuando destinos, servicios, festividades y artesanías se consultan en lugares distintos, cuesta descubrir desde un mismo punto la variedad de experiencias de Santander.</p>
+    <div class="columns-3">
+      <article class="card">
+        <span class="tag">01</span>
+        <h3>Oferta distribuida</h3>
+        <p>La información depende de distintos municipios, empresas y artesanos.</p>
+      </article>
+      <article class="card">
+        <span class="tag">02</span>
+        <h3>Descubrimiento difícil</h3>
+        <p>Al visitante le cuesta recorrer y comparar la oferta desde una vitrina común.</p>
+      </article>
+      <article class="card">
+        <span class="tag">03</span>
+        <h3>Datos que requieren contexto</h3>
+        <p>La información de accesibilidad debe ser visible y atribuida a quien presta el servicio.</p>
+      </article>
+    </div>
+    <div class="footer"><span>TourismEasy · Problemática identificada</span><span class="page">03 / 18</span></div>
+  </section>
+
+  <section class="slide">
+    <p class="eyebrow">03 · Justificación</p>
+    <h2>Una vitrina común puede dar mayor visibilidad al territorio.</h2>
+    <p class="lede">TourismEasy organiza y presenta información disponible para ayudar a quienes visitan Santander a decidir qué explorar y a quién contactar.</p>
+    <div class="columns-3">
+      <article class="card">
+        <span class="tag">01</span>
+        <h3>Reunir</h3>
+        <p>Acercar destinos, atractivos y oferta turística y cultural en una experiencia digital.</p>
+      </article>
+      <article class="card">
+        <span class="tag">02</span>
+        <h3>Orientar</h3>
+        <p>Facilitar la consulta de municipios, mapas, planes, hospedajes, transporte y festividades.</p>
+      </article>
+      <article class="card">
+        <span class="tag">03</span>
+        <h3>Comunicar con claridad</h3>
+        <p>Mostrar la información de accesibilidad tal como la declara cada proveedor, sin certificarla.</p>
+      </article>
+    </div>
+    <div class="note">La plataforma promueve el descubrimiento y el contacto directo; no opera las actividades turísticas.</div>
+    <div class="footer"><span>TourismEasy · Justificación</span><span class="page">04 / 18</span></div>
+  </section>
+
+  <section class="slide">
+    <p class="eyebrow">04 · Objetivos</p>
+    <h2>Dar visibilidad a la riqueza turística y cultural de Santander.</h2>
+    <div class="objective-general">
+      <strong>Objetivo general</strong>
+      <p>Dar visibilidad a la riqueza paisajística, cultural, patrimonial y turística de Santander mediante una plataforma dirigida principalmente a visitantes y útil para la promoción del departamento.</p>
+    </div>
+    <p class="eyebrow">Objetivos específicos</p>
+    <div class="objectives-grid">
+      <article class="card"><span class="tag">01</span><p>Presentar contenidos sobre los municipios y atractivos de Santander.</p></article>
+      <article class="card"><span class="tag">02</span><p>Facilitar el descubrimiento de planes turísticos, hospedajes, transporte, festividades, mapas y artesanías.</p></article>
+      <article class="card"><span class="tag">03</span><p>Mostrar accesibilidad declarada por proveedores y ofrecer herramientas para mantener sus publicaciones.</p></article>
+    </div>
+    <div class="footer"><span>TourismEasy · Objetivos del proyecto</span><span class="page">05 / 18</span></div>
+  </section>
+
+  <section class="slide">
+    <p class="eyebrow">05 · Alcance</p>
+    <h2>Explorar es público. Gestionar publicaciones requiere un rol.</h2>
+    <p class="lede">La consulta turística no requiere una cuenta de viajero; las áreas privadas permiten mantener organizada la información.</p>
+    <div class="columns-3">
+      <article class="card"><span class="tag">01</span><h3>Visitantes</h3><p>Exploran destinos y servicios sin crear una cuenta.</p></article>
+      <article class="card"><span class="tag">02</span><h3>Proveedores</h3><p>Empresas y artesanos gestionan perfiles y publicaciones desde espacios privados.</p></article>
+      <article class="card"><span class="tag">03</span><h3>Administración</h3><p>Mantiene contenidos, catálogos y festividades, y revisa solicitudes de acceso.</p></article>
+    </div>
+    <div class="note"><strong>Fuera del alcance:</strong> reservas turísticas, compras, pagos, facturación, vuelos y contratación de personal auxiliar.</div>
+    <div class="footer"><span>TourismEasy · Alcance actual</span><span class="page">06 / 18</span></div>
+  </section>
+
+  <section class="slide">
+    <p class="eyebrow">06 · Experiencia de descubrimiento</p>
+    <h2>De la inspiración a la información para decidir.</h2>
+    <p class="lede">La experiencia acompaña al visitante desde la portada hasta el contacto con quien presta el servicio.</p>
+    <div class="flow">
+      <article class="flow-step"><span class="step">PASO 01</span><h3>Explora</h3><p>Conoce la portada, los municipios y los atractivos destacados.</p></article>
+      <article class="flow-step"><span class="step">PASO 02</span><h3>Ubica</h3><p>Consulta el mapa y recorre destinos y contenidos disponibles.</p></article>
+      <article class="flow-step"><span class="step">PASO 03</span><h3>Compara información</h3><p>Revisa planes, hospedajes, transporte y datos de accesibilidad publicados.</p></article>
+      <article class="flow-step"><span class="step">PASO 04</span><h3>Confirma con el proveedor</h3><p>Verifica disponibilidad y condiciones directamente antes de planear.</p></article>
+    </div>
+    <div class="note">TourismEasy presenta información para orientar el descubrimiento; no completa una reserva ni sustituye la confirmación del proveedor.</div>
+    <div class="footer"><span>TourismEasy · Recorrido del visitante</span><span class="page">07 / 18</span></div>
+  </section>
+
+  <section class="slide">
+    <p class="eyebrow">07 · Módulos de la plataforma</p>
+    <h2>Un recorrido por la oferta turística y cultural.</h2>
+    <p class="lede">Los módulos reúnen información pública y herramientas de gestión para quienes mantienen los contenidos.</p>
+    <div class="columns-3">
+      <article class="card"><span class="tag">A</span><h3>Destinos y mapa</h3><p>Municipios y lugares de Santander para explorar.</p></article>
+      <article class="card"><span class="tag">B</span><h3>Planes, hospedajes y transporte</h3><p>Servicios publicados por empresas aliadas.</p></article>
+      <article class="card"><span class="tag">C</span><h3>Festividades</h3><p>Calendario y contenidos mantenidos desde administración.</p></article>
+      <article class="card"><span class="tag">D</span><h3>Artesanías y reseñas</h3><p>Productos artesanales, opiniones y reacciones disponibles.</p></article>
+      <article class="card"><span class="tag">E</span><h3>Sue y accesibilidad</h3><p>Asistente turístico y herramientas que apoyan la navegación.</p></article>
+      <article class="card"><span class="tag">F</span><h3>Experiencia 3D</h3><p>Recorrido virtual que solicita consentimiento para cargar contenido externo.</p></article>
+    </div>
+    <div class="footer"><span>TourismEasy · Módulos actuales</span><span class="page">08 / 18</span></div>
+  </section>
+
+  <section class="slide">
+    <p class="eyebrow">08 · Accesibilidad con transparencia</p>
+    <h2>Información útil, sin prometer certificaciones que no existen.</h2>
+    <p class="lede">La plataforma permite consultar características declaradas por quienes ofrecen cada servicio.</p>
+    <div class="big-claim">La accesibilidad se informa. No se certifica.</div>
+    <div class="columns-3">
+      <article class="plain-card"><h3>Lo que muestra</h3><p>Características de accesibilidad registradas por cada proveedor, incluidas las ofertas que no cuentan con adaptaciones.</p></article>
+      <article class="plain-card"><h3>Cómo ayuda</h3><p>En los catálogos habilitados, esos datos pueden consultarse y usarse como criterio de búsqueda.</p></article>
+      <article class="plain-card"><h3>Qué debe confirmarse</h3><p>La información presencial, disponibilidad y condiciones del servicio se verifican con el proveedor.</p></article>
+    </div>
+    <div class="footer"><span>TourismEasy · Información declarada por proveedores</span><span class="page">09 / 18</span></div>
+  </section>
+
+  <section class="slide">
+    <p class="eyebrow">09 · Participantes</p>
+    <h2>Un espacio para descubrir y otro para mantener la oferta.</h2>
+    <div class="roles">
+      <article class="card role-card"><p class="role-label">Público principal</p><h3>Visitante</h3><p>Explora destinos, servicios, festividades, Sue y las herramientas de accesibilidad.</p></article>
+      <article class="card role-card"><p class="role-label">Proveedor</p><h3>Empresa turística</h3><p>Administra su perfil y publicaciones de hospedaje, planes o transporte.</p></article>
+      <article class="card role-card"><p class="role-label">Proveedor</p><h3>Artesano</h3><p>Gestiona su cuenta y productos, y puede consultar el boletín mensual disponible.</p></article>
+      <article class="card role-card"><p class="role-label">Gestión</p><h3>Administrador</h3><p>Mantiene contenidos y festividades, gestiona solicitudes y revisa aspectos de seguridad.</p></article>
+    </div>
+    <div class="note">La Gobernación de Santander es una entidad de interés para la promoción regional, pero actualmente no cuenta con un rol, panel o integración propios en la plataforma.</div>
+    <div class="footer"><span>TourismEasy · Roles y responsabilidades</span><span class="page">10 / 18</span></div>
+  </section>
+
+  <section class="slide">
+    <p class="eyebrow">10 · Arquitectura y tecnologías</p>
+    <h2>Una arquitectura cliente-servidor, conectada por endpoints.</h2>
+    <p class="lede">El navegador presenta la experiencia; el servidor procesa solicitudes y consulta la base de datos.</p>
+    <div class="architecture">
+      <div class="arch-box"><span class="arch-label">Cliente</span><strong>Navegador</strong><span>HTML · CSS · JavaScript</span></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box"><span class="arch-label">Servidor</span><strong>PHP + PDO</strong><span>Páginas y endpoints que procesan solicitudes</span></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box"><span class="arch-label">Datos</span><strong>PostgreSQL</strong><span>Esquema relacional y funciones de base de datos</span></div>
+    </div>
+    <div class="stack-row">
+      <span class="stack-pill">PHPMailer · correo SMTP</span>
+      <span class="stack-pill">Leaflet + OpenStreetMap · mapas</span>
+      <span class="stack-pill">A-Frame · experiencia 3D</span>
+      <span class="stack-pill">Cloudinary · imágenes</span>
+      <span class="stack-pill">Groq · opción para Sue</span>
+    </div>
+    <div class="note">La implementación actual es cliente-servidor; no sigue el patrón MVC.</div>
+    <div class="footer"><span>TourismEasy · Componentes técnicos</span><span class="page">11 / 18</span></div>
+  </section>
+
+  <section class="slide">
+    <p class="eyebrow">11 · Información y modelo de datos</p>
+    <h2>46 tablas, clasificadas según su función.</h2>
+    <p class="lede">Cada tabla tiene su etiqueta en el SQL vigente; la distribución ya no usa el conteo anterior de 28 tablas.</p>
+    <div class="model-classification">
+      <article><strong>7</strong><span>Maestras</span></article>
+      <article><strong>3</strong><span>Informativas</span></article>
+      <article><strong>9</strong><span>Operacionales</span></article>
+      <article><strong>3</strong><span>Transaccionales</span></article>
+      <article><strong>3</strong><span>Relacionales</span></article>
+      <article><strong>9</strong><span>Históricas</span></article>
+      <article><strong>7</strong><span>Seguridad</span></article>
+      <article><strong>4</strong><span>Soporte</span></article>
+      <article><strong>1</strong><span>Auditoría</span></article>
+    </div>
+    <div class="note"><strong>La más transaccional: LOGS_CLICS_WEB_EXTERNOS.</strong> Cada clic genera una fila independiente con fecha y hora, producto, categoría, user-agent y referencias opcionales a usuario y empresa. Al guardar cada interacción en vez de resumirla, es la tabla que más crece con la actividad de la plataforma.</div>
+    <div class="footer"><span>Fuente: db/DB_TOURISMEASY.sql · Clasificación según comentarios del esquema</span><span class="page">12 / 18</span></div>
+  </section>
+
+  <section class="slide">
+    <p class="eyebrow">12 · Cronograma propuesto</p>
+    <h2>Fases del proyecto · 16 meses estimados.</h2>
+    <p class="lede">Secuencia y duración documentadas para planificar el trabajo; no son fechas calendario ni evidencia de ejecución.</p>
+    <div class="gantt-axis">
+      <span>Fase</span>
+      <span>M1</span><span>M2</span><span>M3</span><span>M4</span><span>M5</span><span>M6</span><span>M7</span><span>M8</span>
+      <span>M9</span><span>M10</span><span>M11</span><span>M12</span><span>M13</span><span>M14</span><span>M15</span><span>M16</span>
+    </div>
+    <div class="gantt-chart">
+      <div class="gantt-row"><strong>Planificación e inicio</strong><span class="phase-bar" style="grid-column: 2 / span 1">1 mes</span></div>
+      <div class="gantt-row"><strong>Modelado</strong><span class="phase-bar" style="grid-column: 3 / span 2">2 meses</span></div>
+      <div class="gantt-row"><strong>Diseño</strong><span class="phase-bar" style="grid-column: 5 / span 3">3 meses</span></div>
+      <div class="gantt-row"><strong>Desarrollo</strong><span class="phase-bar" style="grid-column: 8 / span 5">5 meses</span></div>
+      <div class="gantt-row"><strong>Pruebas</strong><span class="phase-bar" style="grid-column: 13 / span 3">3 meses</span></div>
+      <div class="gantt-row"><strong>Calidad y despliegue</strong><span class="phase-bar" style="grid-column: 16 / span 2">2 meses</span></div>
+    </div>
+    <div class="note">Planificación: precisar requisitos · Modelado: arquitectura, datos e interfaz · Diseño: funcionalidades · Desarrollo: implementación · Pruebas: sistema completo · Calidad y despliegue: verificación y preparación de publicación.</div>
+    <div class="footer"><span>Fuente: Informe técnico actualizado · Fases y duraciones propuestas</span><span class="page">13 / 18</span></div>
+  </section>
+
+  <section class="slide">
+    <p class="eyebrow">13 · Requisitos del sistema</p>
+    <h2>2.187 requisitos registrados en el libro de requerimientos.</h2>
+    <div class="req-summary">
+      <article><strong>540</strong><span>Funcionales</span></article>
+      <article><strong>1.647</strong><span>No funcionales</span></article>
+      <article><strong>2.187</strong><span>Total</span></article>
+    </div>
+    <table class="req-table">
+      <thead><tr><th>Módulo</th><th>RF</th><th>RNF</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr><td>Home</td><td>31</td><td>93</td><td>124</td></tr>
+        <tr><td>Inicio</td><td>118</td><td>354</td><td>472</td></tr>
+        <tr><td>Menú de navegación</td><td>22</td><td>66</td><td>88</td></tr>
+        <tr><td>Agente IA (Sue)</td><td>37</td><td>111</td><td>148</td></tr>
+        <tr><td>Menú accesible</td><td>15</td><td>45</td><td>60</td></tr>
+        <tr><td>Inicio de sesión</td><td>32</td><td>96</td><td>128</td></tr>
+        <tr><td>Transporte</td><td>32</td><td>96</td><td>128</td></tr>
+        <tr><td>Hospedaje</td><td>27</td><td>81</td><td>108</td></tr>
+      </tbody>
+    </table>
+    <div class="footer"><span>Fuente: REQUERIMIENTOS_TOURISMEASY_FINAL.xlsx · Parte 1 de 2</span><span class="page">14 / 18</span></div>
+  </section>
+
+  <section class="slide">
+    <p class="eyebrow">13 · Requisitos del sistema</p>
+    <h2>Requisitos por módulo · segunda parte.</h2>
+    <table class="req-table">
+      <thead><tr><th>Módulo</th><th>RF</th><th>RNF</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr><td>Planes turísticos</td><td>26</td><td>78</td><td>104</td></tr>
+        <tr><td>E-commerce</td><td>45</td><td>135</td><td>180</td></tr>
+        <tr><td>Festividades</td><td>31</td><td>93</td><td>124</td></tr>
+        <tr><td>Metaverso</td><td>22</td><td>66</td><td>88</td></tr>
+        <tr><td>Panel administrador</td><td>40</td><td>120</td><td>160</td></tr>
+        <tr><td>Panel empresa</td><td>29</td><td>87</td><td>116</td></tr>
+        <tr><td>Empresas</td><td>21</td><td>63</td><td>84</td></tr>
+        <tr><td>Modelo WhatsApp</td><td>12</td><td>36</td><td>48</td></tr>
+        <tr><td>Requisitos no funcionales generales</td><td>0</td><td>27</td><td>27</td></tr>
+        <tr><td>Total del libro</td><td>540</td><td>1.647</td><td>2.187</td></tr>
+      </tbody>
+    </table>
+    <div class="note">Los RNF por módulo desglosan criterios de rendimiento, compatibilidad y adaptación; además, el libro registra 27 RNF generales. Los conteos corresponden a filas del archivo fuente.</div>
+    <div class="footer"><span>Fuente: REQUERIMIENTOS_TOURISMEASY_FINAL.xlsx · Parte 2 de 2</span><span class="page">15 / 18</span></div>
+  </section>
+
+  <section class="slide dark">
+    <p class="eyebrow">14 · Seguridad, privacidad y límites</p>
+    <h2>Protección en el servidor. Información clara para las personas.</h2>
+    <p class="lede">Los controles de acceso y la presentación responsable de los datos forman parte del alcance actual.</p>
+    <div class="safety-grid">
+      <article class="safety-card"><span class="safety-kicker">Autenticación</span><h3>La sesión se valida en el servidor</h3><p>Las áreas privadas requieren autenticación y autorización según el rol de la cuenta.</p></article>
+      <article class="safety-card"><span class="safety-kicker">Privacidad</span><h3>La cookie de sesión es HttpOnly</h3><p>El valor te_session del navegador conserva datos de presentación; no otorga acceso ni guarda credenciales.</p></article>
+      <article class="safety-card"><span class="safety-kicker">Transparencia</span><h3>Sin promesas de operación externa</h3><p>Las preferencias de análisis y marketing no activan servicios externos; la accesibilidad no se presenta como certificación.</p></article>
+    </div>
+    <div class="footer"><span>TourismEasy · Seguridad y privacidad</span><span class="page">16 / 18</span></div>
+  </section>
+
+  <section class="slide auth-slide">
+    <p class="eyebrow">15 · Implementación de cuentas</p>
+    <h2>Inicio de sesión y registro: así funciona actualmente.</h2>
+    <p class="auth-intro">Hay cuentas privadas para administración, empresas y artesanos; la consulta turística no requiere cuenta.</p>
+    <div class="auth-grid">
+      <article class="auth-panel">
+        <h3>Inicio de sesión</h3>
+        <ul>
+          <li>Formularios HTML/JavaScript envían solicitudes JSON a endpoints PHP; PDO consulta PostgreSQL.</li>
+          <li>PHP valida credenciales, rol y estado; usa password_hash() y password_verify(). PostgreSQL procesa el acceso con fn_procesar_login().</li>
+          <li>CAPTCHA, registro de intentos y bloqueos temporales configurables ayudan a proteger el acceso.</li>
+          <li>Un dispositivo nuevo puede requerir un código por correo: 6 dígitos, de un solo uso y con vencimiento a los 5 minutos.</li>
+          <li>La sesión PHP usa cookie HttpOnly; cerrar sesión e inactividad terminan el acceso según la configuración.</li>
+        </ul>
+      </article>
+      <article class="auth-panel">
+        <h3>Registro de empresas y artesanos</h3>
+        <ul>
+          <li>Los formularios recogen datos de la organización o persona y validan campos y contraseña en el servidor.</li>
+          <li>PHP valida los datos, calcula el hash y llama fn_registrar_empresa() o fn_registrar_artesano() en PostgreSQL.</li>
+          <li>La nueva cuenta queda PENDIENTE; un administrador revisa y aprueba o rechaza la solicitud.</li>
+          <li>El formulario informa un plazo estimado de 24 h para el aviso; la entrega depende de la configuración SMTP.</li>
+          <li>La recuperación de contraseña utiliza enlaces de un solo uso que vencen.</li>
+        </ul>
+      </article>
+    </div>
+    <div class="auth-tech"><span><strong>Flujo:</strong> HTML/JS → PHP → PDO → PostgreSQL</span><span><strong>Datos:</strong> USUARIOS · USUARIOS_EMPRESA · USUARIOS_ECOMMERCE · SESIONES_ACTIVAS · TOKENS_RECUPERACION</span></div>
+    <div class="footer"><span>TourismEasy · Implementación actual del acceso</span><span class="page">17 / 18</span></div>
+  </section>
+
+  <section class="slide dark">
+    <p class="eyebrow">TourismEasy · Cierre</p>
+    <div class="close-layout">
+      <div>
+        <h2>¡Gracias por acompañarnos!</h2>
+        <p class="lede">TourismEasy conecta la curiosidad del visitante con la riqueza turística y cultural de Santander, y ofrece a proveedores y administración herramientas para mantener contenidos.</p>
+        <p class="cover-meta"><strong>Explorar · Informarse · Confirmar con el proveedor</strong></p>
+        <p class="sources"><strong>Fuentes de actualización:</strong> Informe técnico actualizado (4 dic. 2026); Informe de análisis y diseño del sistema, versión 2.1 (4 dic. 2026); requisitos, diccionario de datos y código actual del proyecto.</p>
+      </div>
+      <div class="close-mark"><img src="../img/TURISMEASY.png" alt="Logotipo de TourismEasy"></div>
+    </div>
+    <div class="footer"><span>Santander · Colombia</span><span class="page">18 / 18</span></div>
+  </section>
+</body>
+</html>

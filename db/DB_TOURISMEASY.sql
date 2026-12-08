@@ -1,16 +1,15 @@
 /*
   Total de tablas: 46
-  Clasificación funcional (10 grupos):
+  Clasificación funcional (9 categorías):
   Maestras:                    7
-  Configuración global:        1
-  Contenido de portada:        2
-  Informativas:                4
+  Informativas:                3
   Operacionales:               9
-  Relacionales:                4
-  Soporte:                     1
+  Transaccionales:             3
+  Relacionales:                3
+  Históricas:                  9
+  Seguridad:                   7
+  Soporte:                     4
   Auditoría:                   1
-  Históricas:                  5
-  Seguridad:                  12
 */
 /*
 --******************************
@@ -67,10 +66,10 @@ DROP TABLE IF EXISTS DEPARTAMENTOS;
 -- SECCIÓN DE CREACIÓN DE TABLAS *
 -- *******************************
 
---******************************
--- MAESTRA
---******************************
 
+--**************
+-- MAESTRA
+--**************
 CREATE TABLE IF NOT EXISTS DEPARTAMENTOS
 (
     ID_DPTO      VARCHAR(2)   NOT NULL CHECK(LENGTH(ID_DPTO) = 2 AND ID_DPTO ~ '^[0-9]{2}$'),
@@ -78,10 +77,10 @@ CREATE TABLE IF NOT EXISTS DEPARTAMENTOS
     PRIMARY KEY(ID_DPTO)
 );
 
---******************************
--- MAESTRA
---******************************
 
+--**************
+-- MAESTRA
+--**************
 CREATE TABLE IF NOT EXISTS CIUDADES
 (
     ID_CIUDAD      VARCHAR(6)   NOT NULL CHECK(LENGTH(ID_CIUDAD) >= 5 AND ID_CIUDAD ~ '^[0-9A-Za-z]+$'),
@@ -100,10 +99,10 @@ CREATE TABLE IF NOT EXISTS CIUDADES
     FOREIGN KEY(ID_DPTO) REFERENCES DEPARTAMENTOS(ID_DPTO)
 );
 
+
 --**************
 -- INFORMATIVA
 --**************
-
 CREATE TABLE IF NOT EXISTS EMPRESAS
 (
     ID_EMPRESA                  VARCHAR(10)   NOT NULL CHECK(LENGTH(ID_EMPRESA) = 10),
@@ -119,10 +118,10 @@ CREATE TABLE IF NOT EXISTS EMPRESAS
     FOREIGN KEY(ID_CIUDAD) REFERENCES CIUDADES(ID_CIUDAD)
 );
 
---******************************
--- MAESTRA
---******************************
 
+--**************
+-- MAESTRA
+--**************
 CREATE TABLE IF NOT EXISTS TIPOS_DOCUMENTOS
 (
     ID_TIPO_DOC    DECIMAL(2,0) NOT NULL CHECK(ID_TIPO_DOC > 0),
@@ -130,10 +129,10 @@ CREATE TABLE IF NOT EXISTS TIPOS_DOCUMENTOS
     PRIMARY KEY(ID_TIPO_DOC)
 );
 
+
 --**************
 -- OPERACIONAL
 --**************
-
 CREATE TABLE IF NOT EXISTS USUARIOS
 (
     ID_PERSONA      VARCHAR(10)   NOT NULL CHECK(LENGTH(ID_PERSONA) >= 6 AND ID_PERSONA ~ '^[0-9]+$'),
@@ -147,10 +146,9 @@ CREATE TABLE IF NOT EXISTS USUARIOS
     PRIMARY KEY(ID_PERSONA)
 );
 
---******************************
--- CONFIGURACIÓN GLOBAL
---******************************
-
+--**************
+-- SOPORTE
+--**************
 CREATE TABLE IF NOT EXISTS CONFIGURACION_TEMA_GLOBAL
 (
     ID_TEMA_GLOBAL   SMALLINT       NOT NULL CHECK(ID_TEMA_GLOBAL = 1),
@@ -158,10 +156,9 @@ CREATE TABLE IF NOT EXISTS CONFIGURACION_TEMA_GLOBAL
     PRIMARY KEY(ID_TEMA_GLOBAL)
 );
 
---******************************
--- CONTENIDO ADMINISTRABLE DE PORTADA
---******************************
-
+--**************
+-- OPERACIONAL
+--**************
 CREATE TABLE IF NOT EXISTS CONTENIDO_PORTADA
 (
     CLAVE               VARCHAR(50)  CHECK (CLAVE ~ '^[a-z0-9-]{2,50}$'),
@@ -181,6 +178,9 @@ CREATE TABLE IF NOT EXISTS CONTENIDO_PORTADA
 
 CREATE INDEX IF NOT EXISTS IDX_CONTENIDO_PORTADA_PUBLICADO_ORDEN ON CONTENIDO_PORTADA (PUBLICADO, ORDEN, TITULO);
 
+--**************
+-- SOPORTE
+--**************
 CREATE TABLE IF NOT EXISTS ESTADO_INICIAL_PORTADA
 (
     ID                      DECIMAL(1,0) CHECK (ID = 1),
@@ -193,7 +193,6 @@ INSERT INTO ESTADO_INICIAL_PORTADA (ID, DEFAULTS_CARGADOS) VALUES (1, FALSE) ON 
 --**************
 -- INFORMATIVA
 --**************
-
 CREATE TABLE IF NOT EXISTS PERSONAS_ECOMMERCE
 (
     ID_PERSONA_ECOMMERCE        VARCHAR(10)   NOT NULL CHECK(LENGTH(ID_PERSONA_ECOMMERCE) >= 6 AND ID_PERSONA_ECOMMERCE ~ '^[0-9]+$'),
@@ -209,6 +208,9 @@ CREATE TABLE IF NOT EXISTS PERSONAS_ECOMMERCE
     FOREIGN KEY(ID_TIPO_DOC) REFERENCES TIPOS_DOCUMENTOS(ID_TIPO_DOC)
 );
 
+--**************
+-- TRANSACCIONAL
+--**************
 CREATE TABLE IF NOT EXISTS LOGS_CLICS_WEB_EXTERNOS
 (
     ID_CLICK                BIGSERIAL,
@@ -224,13 +226,12 @@ CREATE TABLE IF NOT EXISTS LOGS_CLICS_WEB_EXTERNOS
 );
 
 CREATE INDEX IF NOT EXISTS idx_logs_clicks_persona_fecha
-    ON LOGS_CLICS_WEB_EXTERNOS (ID_PERSONA_ECOMMERCE, FECHA_HORA DESC, ID_CLICK DESC)
-    WHERE ID_PERSONA_ECOMMERCE IS NOT NULL;
+ON LOGS_CLICS_WEB_EXTERNOS (ID_PERSONA_ECOMMERCE, FECHA_HORA DESC, ID_CLICK DESC)
+WHERE ID_PERSONA_ECOMMERCE IS NOT NULL;
 
---****************
+--**************
 -- OPERACIONAL
---****************
-
+--**************
 CREATE TABLE IF NOT EXISTS USUARIOS_ECOMMERCE
 (
     ID_PERSONA_ECOMMERCE   VARCHAR(10)  NOT NULL CHECK(LENGTH(ID_PERSONA_ECOMMERCE) >= 6),
@@ -241,10 +242,9 @@ CREATE TABLE IF NOT EXISTS USUARIOS_ECOMMERCE
     FOREIGN KEY(ID_PERSONA_ECOMMERCE) REFERENCES PERSONAS_ECOMMERCE(ID_PERSONA_ECOMMERCE)
 );
 
---******************************
--- SEGURIDAD
---******************************
-
+--**************
+-- HISTORICA
+--**************
 CREATE TABLE IF NOT EXISTS HISTORIAL_CONTRASENAS_USUARIO_ECOMMERCE
 (
     ID_HISTORIAL            SERIAL,
@@ -255,10 +255,9 @@ CREATE TABLE IF NOT EXISTS HISTORIAL_CONTRASENAS_USUARIO_ECOMMERCE
     FOREIGN KEY (ID_PERSONA_ECOMMERCE) REFERENCES USUARIOS_ECOMMERCE(ID_PERSONA_ECOMMERCE)
 );
 
---****************
+--**************
 -- OPERACIONAL
---****************
-
+--**************
 CREATE TABLE IF NOT EXISTS USUARIOS_EMPRESA
 (
     ID_EMPRESA                  VARCHAR(10)  NOT NULL CHECK(LENGTH(ID_EMPRESA) = 10 AND ID_EMPRESA ~ '^[0-9]+$'),
@@ -271,6 +270,9 @@ CREATE TABLE IF NOT EXISTS USUARIOS_EMPRESA
     FOREIGN KEY(ID_EMPRESA) REFERENCES EMPRESAS(ID_EMPRESA)
 );
 
+--**************
+-- HISTORICA
+--**************
 CREATE TABLE IF NOT EXISTS EDICIONES_PERFIL_EMPRESA
 (
     ID_EMPRESA  VARCHAR(10) NOT NULL,
@@ -280,11 +282,9 @@ CREATE TABLE IF NOT EXISTS EDICIONES_PERFIL_EMPRESA
     FOREIGN KEY (ID_EMPRESA) REFERENCES USUARIOS_EMPRESA(ID_EMPRESA) ON DELETE CASCADE
 );
 
-
---******************************
--- SEGURIDAD
---******************************
-
+--**************
+-- HISTORICA
+--**************
 CREATE TABLE IF NOT EXISTS HISTORIAL_CONTRASENAS_EMPRESA 
 (
     ID_HISTORIAL    SERIAL,
@@ -295,10 +295,9 @@ CREATE TABLE IF NOT EXISTS HISTORIAL_CONTRASENAS_EMPRESA
     FOREIGN KEY (ID_EMPRESA) REFERENCES USUARIOS_EMPRESA(ID_EMPRESA)
 );
 
---******************************
--- SEGURIDAD
---******************************
-
+--**************
+-- HISTORICA
+--**************
 CREATE TABLE IF NOT EXISTS CAMBIOS_CONTRASENA_CUENTA
 (
     ID_CAMBIO       BIGSERIAL PRIMARY KEY,
@@ -308,12 +307,11 @@ CREATE TABLE IF NOT EXISTS CAMBIOS_CONTRASENA_CUENTA
 );
 
 CREATE INDEX IF NOT EXISTS ix_cambios_contrasena_cuenta_fecha
-    ON CAMBIOS_CONTRASENA_CUENTA (TIPO_CUENTA, ID_CUENTA, FECHA_CAMBIO DESC);
+ON CAMBIOS_CONTRASENA_CUENTA (TIPO_CUENTA, ID_CUENTA, FECHA_CAMBIO DESC);
 
---******************************
+--**************
 -- MAESTRA
---******************************
-
+--**************
 CREATE TABLE IF NOT EXISTS TIPOS_DE_PLAN_TURISTICO
 (
     ID_TIPO_PLAN    DECIMAL(2,0) NOT NULL CHECK(ID_TIPO_PLAN > 0),
@@ -322,12 +320,10 @@ CREATE TABLE IF NOT EXISTS TIPOS_DE_PLAN_TURISTICO
     PRIMARY KEY(ID_TIPO_PLAN)
 );
 
---******************************
--- OPERACIONAL
---******************************
-
 CREATE SEQUENCE IF NOT EXISTS transporte_id_transporte_seq;
-
+--**************
+-- OPERACIONAL
+--**************
 CREATE TABLE IF NOT EXISTS TRANSPORTE
 (
     ID_TRANSPORTE       DECIMAL(10,0)   NOT NULL DEFAULT NEXTVAL('transporte_id_transporte_seq'),
@@ -352,17 +348,13 @@ CREATE TABLE IF NOT EXISTS TRANSPORTE
     CONSTRAINT fk_transporte_ciudad_destino FOREIGN KEY(ID_CIUDAD_DESTINO) REFERENCES CIUDADES(ID_CIUDAD)
 );
 
-ALTER SEQUENCE transporte_id_transporte_seq OWNED BY TRANSPORTE.ID_TRANSPORTE;
-
 CREATE INDEX IF NOT EXISTS ix_transporte_origen_fecha  ON TRANSPORTE (ID_CIUDAD_ORIGEN, FECHA_SALIDA);
 CREATE INDEX IF NOT EXISTS ix_transporte_destino_fecha ON TRANSPORTE (ID_CIUDAD_DESTINO, FECHA_SALIDA);
 
---******************************
--- MAESTRA
---******************************
-
 CREATE SEQUENCE IF NOT EXISTS clase_servicio_transporte_id_clase_seq;
-
+--**************
+-- MAESTRA
+--**************
 CREATE TABLE IF NOT EXISTS CLASE_SERVICIO_TRANSPORTE
 (
     ID_CLASE        DECIMAL(10,0)   NOT NULL DEFAULT NEXTVAL('clase_servicio_transporte_id_clase_seq'),
@@ -372,12 +364,9 @@ CREATE TABLE IF NOT EXISTS CLASE_SERVICIO_TRANSPORTE
     PRIMARY KEY(ID_CLASE)
 );
 
-ALTER SEQUENCE clase_servicio_transporte_id_clase_seq OWNED BY CLASE_SERVICIO_TRANSPORTE.ID_CLASE;
-
---******************************
+--**************
 -- RELACIONAL
---******************************
-
+--**************
 CREATE TABLE IF NOT EXISTS TRANSPORTE_CLASE
 (
     ID_TRANSPORTE   DECIMAL(10,0)   NOT NULL,
@@ -387,12 +376,10 @@ CREATE TABLE IF NOT EXISTS TRANSPORTE_CLASE
     FOREIGN KEY (ID_CLASE) REFERENCES CLASE_SERVICIO_TRANSPORTE(ID_CLASE) ON DELETE CASCADE
 );
 
---******************************
--- MAESTRA
---******************************
-
 CREATE SEQUENCE IF NOT EXISTS servicios_hospedaje_id_servicio_seq;
-
+--**************
+-- MAESTRA
+--**************
 CREATE TABLE IF NOT EXISTS SERVICIOS_HOSPEDAJE 
 (
     ID_SERVICIO       DECIMAL(10,0)   NOT NULL DEFAULT NEXTVAL('servicios_hospedaje_id_servicio_seq'),
@@ -402,12 +389,9 @@ CREATE TABLE IF NOT EXISTS SERVICIOS_HOSPEDAJE
     PRIMARY KEY(ID_SERVICIO)
 );
 
-ALTER SEQUENCE servicios_hospedaje_id_servicio_seq OWNED BY SERVICIOS_HOSPEDAJE.ID_SERVICIO;
-
---******************************
+--**************
 -- MAESTRA
---******************************
-
+--**************
 CREATE TABLE IF NOT EXISTS TIPOS_HOSPEDAJE
 (
     TIPO_HOSPEDAJE VARCHAR(30) NOT NULL CHECK (LENGTH(BTRIM(TIPO_HOSPEDAJE)) BETWEEN 2 AND 30),
@@ -420,12 +404,12 @@ INSERT INTO TIPOS_HOSPEDAJE (TIPO_HOSPEDAJE) VALUES
     ('Hotel'), ('Hotel Boutique'), ('Finca'), ('Cabaña'), ('Hostal'), ('Apartamento'), ('Glamping')
 ON CONFLICT DO NOTHING;
 
---******************************
--- OPERACIONAL
---******************************
 
 CREATE SEQUENCE IF NOT EXISTS hospedaje_id_hospedaje_seq;
 
+--**************
+-- OPERACIONAL
+--**************
 CREATE TABLE IF NOT EXISTS HOSPEDAJE
 (
     ID_HOSPEDAJE            DECIMAL(10,0)   NOT NULL DEFAULT NEXTVAL('hospedaje_id_hospedaje_seq'),  
@@ -448,14 +432,10 @@ CREATE TABLE IF NOT EXISTS HOSPEDAJE
     FOREIGN KEY(TIPO_HOSPEDAJE) REFERENCES TIPOS_HOSPEDAJE(TIPO_HOSPEDAJE) ON UPDATE CASCADE
 );
 
-ALTER SEQUENCE hospedaje_id_hospedaje_seq OWNED BY HOSPEDAJE.ID_HOSPEDAJE;
-
---******************************
--- OPERACIONAL
---******************************
-
 CREATE SEQUENCE IF NOT EXISTS planes_turisticos_id_plan_turistico_seq;
-
+--**************
+-- OPERACIONAL
+--**************
 CREATE TABLE IF NOT EXISTS PLANES_TURISTICOS
 (
     ID_PLAN_TURISTICO        DECIMAL(10,0)   NOT NULL DEFAULT NEXTVAL('planes_turisticos_id_plan_turistico_seq'),  
@@ -479,12 +459,9 @@ CREATE TABLE IF NOT EXISTS PLANES_TURISTICOS
     FOREIGN KEY(ID_CIUDAD)    REFERENCES CIUDADES(ID_CIUDAD)
 );
 
-ALTER SEQUENCE planes_turisticos_id_plan_turistico_seq OWNED BY PLANES_TURISTICOS.ID_PLAN_TURISTICO;
-
---******************************
+--**************
 -- RELACIONAL
---******************************
-
+--**************
 CREATE TABLE IF NOT EXISTS HOSPEDAJE_SERVICIOS (
     ID_HOSPEDAJE   DECIMAL(10,0)   NOT NULL,
     ID_SERVICIO    DECIMAL(10,0)   NOT NULL,
@@ -493,10 +470,9 @@ CREATE TABLE IF NOT EXISTS HOSPEDAJE_SERVICIOS (
     FOREIGN KEY (ID_SERVICIO)  REFERENCES SERVICIOS_HOSPEDAJE(ID_SERVICIO) ON DELETE CASCADE
 );
 
---******************************
+--**************
 -- RELACIONAL
---******************************
-
+--**************
 CREATE TABLE IF NOT EXISTS PLAN_COMPONENTES
 (
     ID_PLAN_COMP         SERIAL          NOT NULL,
@@ -509,12 +485,11 @@ CREATE TABLE IF NOT EXISTS PLAN_COMPONENTES
     FOREIGN KEY(ID_HOSPEDAJE)         REFERENCES HOSPEDAJE(ID_HOSPEDAJE)
 );
 
---******************************
--- SOPORTE
---******************************
-
 CREATE SEQUENCE IF NOT EXISTS resenas_plataforma_id_resena_seq;
 
+--**************
+-- TRANSACCIONAL
+--**************
 CREATE TABLE IF NOT EXISTS RESENAS_PLATAFORMA
 (
     ID_RESENA          DECIMAL(10,0) NOT NULL DEFAULT NEXTVAL('resenas_plataforma_id_resena_seq'),
@@ -527,12 +502,9 @@ CREATE TABLE IF NOT EXISTS RESENAS_PLATAFORMA
     CONSTRAINT CHK_RESENAS_NOMBRE_ANONIMO CHECK (LENGTH(TRIM(NOMBRE_ANONIMO)) BETWEEN 2 AND 60)
 );
 
-ALTER SEQUENCE resenas_plataforma_id_resena_seq OWNED BY RESENAS_PLATAFORMA.ID_RESENA;
-
---****************
--- OPERACIONAL
---****************
-
+--**************
+-- SOPORTE
+--**************
 CREATE TABLE IF NOT EXISTS CONTROL_LIMPIEZA_RESENAS 
 (
     ID_CONTROL          SERIAL,
@@ -540,10 +512,9 @@ CREATE TABLE IF NOT EXISTS CONTROL_LIMPIEZA_RESENAS
     PRIMARY KEY(ID_CONTROL)
 );
 
---******************************
+--**************
 -- AUDITORIA
---******************************
-
+--**************
 CREATE TABLE IF NOT EXISTS AUDITORIA
 (
     ID_AUDITORIA           SERIAL        NOT NULL,
@@ -563,10 +534,9 @@ CREATE TABLE IF NOT EXISTS AUDITORIA
     FOREIGN KEY(ID_PERSONA_ECOMMERCE) REFERENCES PERSONAS_ECOMMERCE(ID_PERSONA_ECOMMERCE)
 );
 
---******************************
+--**************
 -- OPERACIONAL
---******************************
-
+--**************
 CREATE TABLE IF NOT EXISTS CATEGORIAS_ARTESANIA
 (
     CODIGO           VARCHAR(20) NOT NULL CHECK (CODIGO ~ '^[a-z0-9_]{2,20}$'),
@@ -582,6 +552,9 @@ INSERT INTO CATEGORIAS_ARTESANIA (CODIGO, NOMBRE_CATEGORIA) VALUES
     ('alfareria', 'Alfarería')
 ON CONFLICT DO NOTHING;
 
+--**************
+-- OPERACIONAL
+--**************
 CREATE TABLE IF NOT EXISTS PRODUCTOS_ARTESANALES
 (
     ID_PRODUCTO             SERIAL          NOT NULL,
@@ -603,10 +576,9 @@ CREATE TABLE IF NOT EXISTS PRODUCTOS_ARTESANALES
     FOREIGN KEY(CATEGORIA) REFERENCES CATEGORIAS_ARTESANIA(CODIGO)
 );
 
---*****************
+--**************
 -- INFORMATIVA
---*****************
-
+--**************
 CREATE TABLE IF NOT EXISTS FESTIVIDADES_SANTANDER
 (
     ID_FESTIVIDAD   VARCHAR(40)     NOT NULL,
@@ -629,10 +601,9 @@ CREATE TABLE IF NOT EXISTS FESTIVIDADES_SANTANDER
     FOREIGN KEY(ID_CIUDAD) REFERENCES CIUDADES(ID_CIUDAD)
 );
 
---******************************
+--**************
 -- HISTORICA
---******************************
-
+--**************
 CREATE TABLE IF NOT EXISTS HISTORICO_USUARIO_ECOMMERCE 
 (
     ID_HIST_USU_ECOMMERCE           SERIAL,
@@ -644,10 +615,9 @@ CREATE TABLE IF NOT EXISTS HISTORICO_USUARIO_ECOMMERCE
     PRIMARY KEY(ID_HIST_USU_ECOMMERCE)
 );
 
---******************************
+--**************
 -- HISTORICA
---******************************
-
+--**************
 CREATE TABLE IF NOT EXISTS HISTORICO_PLAN_TURISTICO (
     ID_HIST_PLAN        SERIAL,
     ID_PLAN_ORIGINAL    DECIMAL(10,0) NOT NULL,
@@ -658,10 +628,9 @@ CREATE TABLE IF NOT EXISTS HISTORICO_PLAN_TURISTICO (
     PRIMARY KEY(ID_HIST_PLAN)
 );
 
---******************************
+--**************
 -- HISTORICA
---******************************
-
+--**************
 CREATE TABLE IF NOT EXISTS HISTORICO_HOSPEDAJE (
     ID_HIST_HOSPEDAJE       SERIAL,
     ID_HOSPEDAJE_ORIGINAL   DECIMAL(10,0) NOT NULL,
@@ -672,10 +641,9 @@ CREATE TABLE IF NOT EXISTS HISTORICO_HOSPEDAJE (
     PRIMARY KEY(ID_HIST_HOSPEDAJE)
 );
 
---******************************
+--**************
 -- HISTORICA
---******************************
-
+--**************
 CREATE TABLE IF NOT EXISTS HISTORICO_TRANSPORTE (
     ID_HIST_TRANSPORTE      SERIAL,
     ID_TRANSPORTE_ORIGINAL  DECIMAL(10,0) NOT NULL,
@@ -686,10 +654,9 @@ CREATE TABLE IF NOT EXISTS HISTORICO_TRANSPORTE (
     PRIMARY KEY(ID_HIST_TRANSPORTE)
 );
 
---******************************
+--**************
 -- HISTORICA
---******************************
-
+--**************
 CREATE TABLE IF NOT EXISTS HISTORICO_PRODUCTO_ARTESANAL (
     ID_HIST_PRODUCTO        SERIAL,
     ID_PRODUCTO_ORIGINAL    INTEGER NOT NULL,
@@ -700,10 +667,9 @@ CREATE TABLE IF NOT EXISTS HISTORICO_PRODUCTO_ARTESANAL (
     PRIMARY KEY(ID_HIST_PRODUCTO)
 );
 
---******************************
+--**************
 -- SEGURIDAD
---******************************
-
+--**************
 CREATE TABLE IF NOT EXISTS INTENTOS_LOGIN
 (
     ID_INTENTO      SERIAL          NOT NULL,
@@ -714,6 +680,9 @@ CREATE TABLE IF NOT EXISTS INTENTOS_LOGIN
     PRIMARY KEY(ID_INTENTO)
 );
 
+--**************
+-- SEGURIDAD
+--**************
 CREATE TABLE IF NOT EXISTS CONFIGURACION_SEGURIDAD
 (
     ID_CONTROL                      VARCHAR(30) PRIMARY KEY,
@@ -748,6 +717,9 @@ VALUES
     ('codigo_dispositivo', 5, 5, 5, FALSE, NULL)
 ON CONFLICT (ID_CONTROL) DO NOTHING;
 
+--**************
+-- SOPORTE
+--**************
 CREATE TABLE IF NOT EXISTS CONFIGURACION_LIMITE_PERFIL_EMPRESA
 (
     ID_CONFIG          SMALLINT    PRIMARY KEY CHECK (ID_CONFIG = 1),
@@ -760,6 +732,9 @@ INSERT INTO CONFIGURACION_LIMITE_PERFIL_EMPRESA (ID_CONFIG, LIMITE_MENSUAL)
 VALUES (1, 3)
 ON CONFLICT (ID_CONFIG) DO NOTHING;
 
+--**************
+-- SEGURIDAD
+--**************
 CREATE TABLE IF NOT EXISTS INTENTOS_SEGURIDAD
 (
     ID_INTENTO      BIGSERIAL PRIMARY KEY,
@@ -771,8 +746,11 @@ CREATE TABLE IF NOT EXISTS INTENTOS_SEGURIDAD
 );
 
 CREATE INDEX IF NOT EXISTS IDX_INTENTOS_SEGURIDAD_CONTROL_SUJETO_FECHA
-    ON INTENTOS_SEGURIDAD (CONTROL, SUJETO, FECHA_INTENTO DESC);
+ON INTENTOS_SEGURIDAD (CONTROL, SUJETO, FECHA_INTENTO DESC);
 
+--**************
+-- SEGURIDAD
+--**************
 CREATE TABLE IF NOT EXISTS BLOQUEOS_SEGURIDAD
 (
     CONTROL         VARCHAR(30) NOT NULL REFERENCES CONFIGURACION_SEGURIDAD(ID_CONTROL),
@@ -781,10 +759,9 @@ CREATE TABLE IF NOT EXISTS BLOQUEOS_SEGURIDAD
     PRIMARY KEY (CONTROL, SUJETO)
 );
 
---******************************
+--**************
 -- SEGURIDAD
---******************************
-
+--**************
 CREATE TABLE IF NOT EXISTS TOKENS_RECUPERACION
 (
     ID_TOKEN                SERIAL          NOT NULL,
@@ -808,10 +785,9 @@ CREATE TABLE IF NOT EXISTS TOKENS_RECUPERACION
     )
 );
 
---******************************
--- SESIONES ACTIVAS POR CUENTA
---******************************
-
+--**************
+-- SEGURIDAD
+--**************
 CREATE TABLE IF NOT EXISTS SESIONES_ACTIVAS
 (
     TIPO_CUENTA             VARCHAR(10) NOT NULL CHECK(TIPO_CUENTA IN ('admin', 'empresa', 'artesano')),
@@ -823,6 +799,9 @@ CREATE TABLE IF NOT EXISTS SESIONES_ACTIVAS
     PRIMARY KEY(TIPO_CUENTA, ID_CUENTA)
 );
 
+--**************
+-- SEGURIDAD
+--**************
 CREATE TABLE IF NOT EXISTS SOLICITUDES_INICIO_SESION
 (
     ID_SOLICITUD            BIGSERIAL   NOT NULL,
@@ -842,12 +821,11 @@ CREATE TABLE IF NOT EXISTS SOLICITUDES_INICIO_SESION
 );
 
 CREATE INDEX IF NOT EXISTS IDX_SOLICITUDES_INICIO_SESION_CUENTA
-    ON SOLICITUDES_INICIO_SESION(TIPO_CUENTA, ID_CUENTA, FECHA_CREACION DESC);
+ON SOLICITUDES_INICIO_SESION(TIPO_CUENTA, ID_CUENTA, FECHA_CREACION DESC);
 
---******************************
--- RELACIONAL
---******************************
-
+--**************
+-- TRANSACCIONAL
+--**************
 CREATE TABLE IF NOT EXISTS LIKES_RESENAS
 (
     ID_LIKE      SERIAL,
@@ -864,6 +842,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS ux_likes_visitor ON LIKES_RESENAS(ID_RESENA, V
 -- Índice para contar likes rápido por reseña
 CREATE INDEX IF NOT EXISTS idx_likes_resena ON LIKES_RESENAS(ID_RESENA);
 
+--****************************
 -- SECCIÓN DE DATOS INSERTADOS
 -- ****************************
 
