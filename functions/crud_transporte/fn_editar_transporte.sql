@@ -101,7 +101,7 @@ BEGIN
         PRECIO = t_precio,
         DESCRIPCION = t_descripcion,
         ACCESIBILIDAD = NULLIF(BTRIM(t_accesibilidad), ''),
-        IMG_URL = t_img_url,
+        IMG_URL = COALESCE(t_img_url, IMG_URL),
         DISPONIBILIDAD = t_disponibilidad
     WHERE ID_TRANSPORTE = t_id_transporte
       AND ID_EMPRESA = t_id_empresa;

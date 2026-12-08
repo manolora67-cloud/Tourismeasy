@@ -651,8 +651,7 @@
                         btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Guardar';
                     });
             }
-            var _imgActual = document.getElementById("vm-foto-img").src;
-            var _imgUrl = _imgActual && !_imgActual.startsWith("data:") ? _imgActual : null;
+            var _imgUrl = editRow ? editRow.dataset.imgUrl || null : null;
             if (_fotoFile) {
                 var fd = new FormData();
                 fd.append("imagen", _fotoFile);

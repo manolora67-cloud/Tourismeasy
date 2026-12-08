@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const imgBase64 = document.getElementById('img-base64');
     const previewContainer = document.getElementById('preview-container');
     const previewImg = document.getElementById('img-preview-form');
+    let currentImageUrl = '';
 
     // ── Constantes ──
     const API_URL = '../e-commerce/listar.php?ajax=1';
@@ -221,7 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const ubicacion = document.getElementById('ubicacion').value.trim();
         const contacto = document.getElementById('contacto').value.trim();
         const description = document.getElementById('description').value.trim();
-        const imgVal = imgBase64.value;
+        const imgVal = imgBase64.value || currentImageUrl;
 
         // Nombre
         const soloLetrasNombre = /^[a-zA-ZÀ-ÿ\s\-]+$/;
@@ -634,10 +635,12 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('description').value = product.descripcion;
 
             if (product.img_url) {
-                imgBase64.value = product.img_url;
+                currentImageUrl = product.img_url;
+                imgBase64.value = '';
                 previewImg.src = product.img_url;
                 previewContainer.style.display = 'block';
             } else {
+                currentImageUrl = '';
                 imgBase64.value = '';
                 previewContainer.style.display = 'none';
             }
@@ -700,6 +703,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function resetForm() {
         productForm.reset();
         document.getElementById('product-id').value = '';
+        currentImageUrl = '';
         imgBase64.value = '';
         previewContainer.style.display = 'none';
         formTitle.innerText = "Registrar Nuevo Producto";

@@ -71,7 +71,7 @@ BEGIN
         ACCESIBILIDAD      = p_accesibilidad,
         ID_CIUDAD          = p_id_ciudad,
         DISPONIBILIDAD     = p_disponibilidad,
-        IMG_URL            = p_img_url
+        IMG_URL            = COALESCE(p_img_url, IMG_URL)
     WHERE ID_PLAN_TURISTICO = p_id_plan
       AND ID_EMPRESA        = p_id_empresa;
 

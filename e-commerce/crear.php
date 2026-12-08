@@ -79,6 +79,11 @@ try {
         }
 
         $imgUrl = subirImagenCloudinary($imgBase64);
+        if (str_starts_with($imgBase64, 'data:image') && !$imgUrl) {
+            http_response_code(422);
+            echo json_encode(['ok' => false, 'error' => 'No se pudo subir la nueva imagen del producto. Inténtalo de nuevo.']);
+            exit;
+        }
         if (!$id && !$imgUrl) {
             http_response_code(422);
             echo json_encode(['ok' => false, 'error' => 'No se pudo subir la imagen del producto. Inténtalo de nuevo.']);

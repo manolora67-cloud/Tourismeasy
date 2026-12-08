@@ -493,8 +493,7 @@
                         btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Guardar';
                     });
             }
-            var _imgActual = document.getElementById("vm-foto-img").src;
-            var _imgUrl = _imgActual.includes("uploads/") ? _imgActual.replace(/.*uploads\//, "uploads/") : null;
+            var _imgUrl = editRow ? editRow.dataset.imgUrl || null : null;
             if (_fotoFile) {
                 var fd = new FormData();
                 fd.append("imagen", _fotoFile);
@@ -507,10 +506,15 @@
                         return r.json();
                     })
                     .then(function(res) {
-                        _doSave(res.ok ? res.url : _imgUrl);
+                        if (!res.ok || !res.url) {
+                            window.TEUI.toast(res.error || "No se pudo subir la imagen del hospedaje.", "error");
+                            return;
+                        }
+                        _doSave(res.url);
                     })
-                    .catch(function() {
-                        _doSave(_imgUrl);
+                    .catch(function(error) {
+                        console.error("Error subiendo la imagen del hospedaje:", error);
+                        window.TEUI.toast("No se pudo subir la imagen. El hospedaje no se guardó.", "error");
                     });
             } else {
                 _doSave(_imgUrl);
