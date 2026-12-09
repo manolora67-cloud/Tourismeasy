@@ -1075,8 +1075,8 @@
 
   <section class="slide">
     <p class="eyebrow">10 · Arquitectura y tecnologías</p>
-    <h2>Una arquitectura cliente-servidor, conectada por endpoints.</h2>
-    <p class="lede">El navegador presenta la experiencia; el servidor procesa solicitudes y consulta la base de datos.</p>
+    <h2>Arquitectura cliente-servidor de tres capas, con organización parcial tipo MVC.</h2>
+    <p class="lede">El navegador presenta la experiencia, PHP procesa las solicitudes y PostgreSQL almacena la información.</p>
     <div class="architecture">
       <div class="arch-box"><span class="arch-label">Cliente</span><strong>Navegador</strong><span>HTML · CSS · JavaScript</span></div>
       <div class="arch-arrow">→</div>
@@ -1091,7 +1091,7 @@
       <span class="stack-pill">Cloudinary · imágenes</span>
       <span class="stack-pill">Groq · opción para Sue</span>
     </div>
-    <div class="note">La implementación actual es cliente-servidor; no sigue el patrón MVC.</div>
+    <div class="note"><strong>Claridad técnica:</strong> Cliente-servidor describe cómo se comunican las capas. MVC describe cómo se organiza el código. La implementación usa MVC parcialmente: HTML/CSS/JavaScript funcionan como vista, algunos archivos PHP reciben solicitudes como controladores y las funciones SQL administran datos, pero no existe una separación MVC estricta ni una capa completa de modelos y controladores.</div>
     <div class="footer"><span>TourismEasy · Componentes técnicos</span><span class="page">11 / 18</span></div>
   </section>
 

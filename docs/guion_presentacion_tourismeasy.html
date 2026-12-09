@@ -198,10 +198,10 @@
   <div class="meta"><span>Tiempo sugerido: 60–75 s</span><span>Sección: Plataforma · 5/6</span></div>
   <div class="grid">
     <div class="script">
-      <p>“La arquitectura es cliente-servidor. El navegador usa HTML, CSS y JavaScript para presentar y enviar solicitudes.”</p>
-      <p>“PHP y PDO reciben las solicitudes, aplican validaciones y ejecutan funciones en PostgreSQL. La base de datos conserva tablas, restricciones y procedimientos.”</p>
+      <p>“La arquitectura principal de TourismEasy es cliente-servidor de tres capas. El navegador usa HTML, CSS y JavaScript como cliente; PHP recibe las solicitudes y aplica la lógica del servidor; y PostgreSQL almacena los datos.”</p>
+      <p>“PHP y PDO aplican validaciones y ejecutan funciones en PostgreSQL. La base de datos conserva tablas, restricciones y procedimientos.”</p>
       <p>“El sistema utiliza PHPMailer para correo, Leaflet y OpenStreetMap para mapas, A-Frame para experiencias 3D, Cloudinary para imágenes y Groq como opción del asistente Sue.”</p>
-      <p>“La implementación actual no sigue MVC; nuestro límite técnico debe mencionarse con claridad.”</p>
+      <p>“El proyecto también presenta una organización parcial tipo MVC: HTML, CSS y JavaScript corresponden a la vista; algunos archivos PHP actúan como controladores; y las funciones SQL representan el acceso a datos. Pero no es MVC puro, porque varias funciones PHP mezclan lógica de solicitud y consulta a la base de datos.”</p>
     </div>
     <aside class="tips"><strong>Secuencia técnica</strong><p>HTML/JavaScript → PHP/PDO → PostgreSQL.</p><strong>Defensa</strong><p>Cliente-servidor no significa que JavaScript controle permisos.</p></aside>
   </div>
