@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const imgBase64 = document.getElementById('img-base64');
     const previewContainer = document.getElementById('preview-container');
     const previewImg = document.getElementById('img-preview-form');
+    let artesanoNombre = document.getElementById('provider').value.trim() || 'Artesano';
     let currentImageUrl = '';
 
     // ── Constantes ──
@@ -728,12 +729,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // dejando el campo bloqueado y en blanco tras el primer producto.
     function precargarProveedor(nombre) {
         const providerInput = document.getElementById('provider');
-        providerInput.value = nombre || 'Artesano';
+        artesanoNombre = nombre || artesanoNombre;
+        providerInput.value = artesanoNombre;
         providerInput.readOnly = true;
         providerInput.style.background = 'var(--gray-100)';
         providerInput.style.cursor = 'not-allowed';
     }
-    precargarProveedor('Artesano');
+    precargarProveedor(artesanoNombre);
     fetch('../e-commerce/perfil_artesano.php', {
         credentials: 'include',
         headers: { Accept: 'application/json' },
@@ -745,7 +747,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 throw new Error(data.error || 'No se pudo cargar el perfil del artesano.');
             }
             const name = [data.perfil.nombre, data.perfil.apellido].filter(Boolean).join(' ').trim();
-            if (!name) return;
+            if (!name) throw new Error('El perfil no contiene el nombre del artesano.');
             precargarProveedor(name);
             if (artesanoNombreEl) artesanoNombreEl.textContent = name;
         })

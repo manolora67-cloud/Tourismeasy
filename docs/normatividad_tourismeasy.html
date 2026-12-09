@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Normatividad y referencias | TourismEasy</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #526179;
+      --purple: #6d35c5;
+      --pale: #f3edff;
+      --line: #dce3ed;
+      --green: #0f766e;
+      --paper: #fff;
+    }
+
+    @page {
+      size: letter;
+      margin: 0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #e9edf4;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.48;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .sheet {
+      position: relative;
+      width: 8.5in;
+      min-height: 11in;
+      margin: 18px auto;
+      padding: .68in .72in .72in;
+      background: var(--paper);
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .sheet:last-child {
+      break-after: auto;
+      page-break-after: auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--purple);
+      font-size: 9pt;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 14px; font-size: 30pt; line-height: 1.08; letter-spacing: -.04em; }
+    h2 { margin: 0 0 8px; font-size: 16pt; line-height: 1.2; }
+    h3 { margin: 0 0 5px; font-size: 11.5pt; }
+    p { margin-bottom: 10px; }
+    a { color: #4b27a8; overflow-wrap: anywhere; }
+
+    .subtitle {
+      max-width: 6.3in;
+      color: var(--muted);
+      font-size: 14pt;
+      line-height: 1.4;
+    }
+
+    .rule {
+      width: 68px;
+      height: 5px;
+      margin: 25px 0;
+      border-radius: 6px;
+      background: var(--purple);
+    }
+
+    .callout {
+      margin: 16px 0;
+      padding: 14px 16px;
+      border: 1px solid #ddd2f7;
+      border-left: 5px solid var(--purple);
+      border-radius: 9px;
+      background: var(--pale);
+    }
+
+    .callout p:last-child, .card p:last-child { margin-bottom: 0; }
+
+    .card {
+      margin: 14px 0;
+      padding: 15px 17px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 7px;
+      color: var(--green);
+      font-size: 8.5pt;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .small { color: var(--muted); font-size: 9.5pt; }
+    .source { margin-top: 8px; font-size: 9pt; }
+    ul { margin: 5px 0 10px; padding-left: 20px; }
+    li { margin: 3px 0; }
+
+    .footer {
+      position: absolute;
+      right: .72in;
+      bottom: .34in;
+      left: .72in;
+      display: flex;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      color: #748198;
+      font-size: 8pt;
+    }
+
+    .cover { display: flex; flex-direction: column; justify-content: center; }
+    .cover .footer { position: absolute; }
+    .numbered { color: var(--purple); font-weight: 800; }
+
+    @media print {
+      body { background: white; }
+      .sheet { margin: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="sheet cover">
+      <p class="eyebrow">TourismEasy · Documento informativo</p>
+      <h1>Normatividad y referencias de la plataforma</h1>
+      <p class="subtitle">Resumen de las disposiciones sobre protección de datos personales y accesibilidad mencionadas en la plataforma.</p>
+      <div class="rule"></div>
+      <div class="callout">
+        <h2>Alcance de este documento</h2>
+        <p>Este material identifica las referencias normativas visibles en TourismEasy y explica su relación general con el proyecto. No reproduce íntegramente las normas, no es asesoría jurídica y no certifica el cumplimiento de la plataforma.</p>
+        <p>La obligación concreta y la vigencia aplicable dependen del contexto de operación. Para decisiones legales, consulta los textos oficiales actualizados y asesoría profesional.</p>
+      </div>
+      <p class="small">Incluye leyes, un decreto reglamentario, una resolución y una pauta técnica. Se distinguen porque no todos estos instrumentos tienen la misma naturaleza jurídica.</p>
+      <div class="footer"><span>Marco normativo y referencias</span><span>1</span></div>
+    </section>
+
+    <section class="sheet">
+      <p class="eyebrow">01 · Protección de datos personales</p>
+      <h2>Ley Estatutaria 1581 de 2012</h2>
+      <p>Establece el marco general colombiano para el tratamiento de datos personales en bases de datos públicas y privadas. Entre otros aspectos, fija principios para recolectar y usar datos, derechos de sus titulares y deberes de responsables y encargados.</p>
+      <div class="card">
+        <span class="tag">Relación con TourismEasy</span>
+        <ul>
+          <li>La plataforma recoge datos de cuentas y solicitudes, y utiliza datos técnicos del navegador y preferencias.</li>
+          <li>El aviso de privacidad debe explicar las finalidades y los medios para ejercer los derechos de conocer, actualizar, rectificar y solicitar la supresión de datos, así como revocar la autorización cuando proceda.</li>
+          <li>Las cookies esenciales y las preferencias no esenciales deben describirse con claridad. En la versión actual, guardar preferencias de análisis o marketing no activa por sí mismo servicios externos.</li>
+        </ul>
+      </div>
+      <p class="source"><a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981">Consultar Ley 1581 de 2012 · Gestor Normativo de Función Pública</a></p>
+
+      <div class="rule"></div>
+      <h2>Decreto 1377 de 2013</h2>
+      <p>Reglamenta parcialmente la Ley 1581 de 2012. Desarrolla temas como la autorización, los avisos y políticas de tratamiento, los derechos de los titulares y ciertas reglas sobre circulación y transmisión de datos.</p>
+      <div class="callout">
+        <p><strong>Nota de vigencia:</strong> el Gestor Normativo oficial advierte que el Decreto 1377 tuvo derogatoria parcial. La plataforma lo menciona en su política, pero antes de usarlo como única referencia jurídica se debe consultar su texto vigente y las normas que compilan o modifican sus disposiciones.</p>
+      </div>
+      <p class="source"><a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=53646">Consultar Decreto 1377 de 2013 y su estado · Función Pública</a></p>
+      <div class="footer"><span>Protección de datos personales</span><span>2</span></div>
+    </section>
+
+    <section class="sheet">
+      <p class="eyebrow">02 · Accesibilidad e inclusión</p>
+      <h2>Ley 1618 de 2013</h2>
+      <p>Establece disposiciones para garantizar el ejercicio efectivo de los derechos de las personas con discapacidad y promover inclusión, accesibilidad, igualdad y ajustes razonables. La ley asigna responsabilidades según el ámbito y los sujetos a los que se dirige.</p>
+      <div class="card">
+        <span class="tag">Relación con TourismEasy</span>
+        <p>La plataforma declara que trabaja para facilitar el acceso a sus contenidos y ofrece controles como ajuste del texto, alto contraste y lectura en voz alta cuando el navegador lo permite. Estas funciones son apoyos de navegación: no demuestran por sí solas conformidad con una norma ni sustituyen una evaluación de accesibilidad.</p>
+      </div>
+      <p class="source"><a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=52081">Consultar Ley 1618 de 2013 · Gestor Normativo de Función Pública</a></p>
+
+      <div class="rule"></div>
+      <h2>Resolución 1519 de 2020 · MinTIC</h2>
+      <p>Adopta lineamientos para la publicación y divulgación de información, incluyendo directrices de accesibilidad web en su anexo técnico. Su aplicación concreta depende, entre otros factores, del tipo de entidad y de las obligaciones que le correspondan.</p>
+      <p class="small">La resolución desarrolla, entre otras, la Ley 1712 de 2014 sobre transparencia y acceso a la información pública. Sus obligaciones se dirigen a los sujetos obligados y a los ámbitos definidos por la normativa; no se debe asumir que aplican automáticamente a cualquier sitio web. TourismEasy la presenta como referencia, no como certificación de conformidad.</p>
+      <p class="source"><a href="https://normograma.mintic.gov.co/mintic/compilacion/docs/resolucion_mintic_1519_2020.htm">Consultar Resolución 1519 de 2020 · Normograma MinTIC</a></p>
+
+      <div class="rule"></div>
+      <h2>WCAG 2.1 · nivel AA</h2>
+      <p>Las Pautas de Accesibilidad para el Contenido Web (WCAG) son una recomendación técnica del W3C, no una ley colombiana por sí misma. Sus criterios ayudan a evaluar si el contenido puede percibirse, operarse, entenderse y utilizarse con tecnologías diversas.</p>
+      <p class="source"><a href="https://www.w3.org/TR/WCAG21/">Consultar WCAG 2.1 · W3C</a></p>
+      <div class="footer"><span>Accesibilidad e inclusión</span><span>3</span></div>
+    </section>
+
+    <section class="sheet">
+      <p class="eyebrow">03 · Lectura responsable</p>
+      <h2>Qué significa para la plataforma</h2>
+      <div class="card">
+        <h3 class="numbered">1. Informar con transparencia</h3>
+        <p>Describir qué datos se solicitan, con qué fines se usan, cómo se gestionan las preferencias y cómo contactar a la plataforma para ejercer derechos.</p>
+      </div>
+      <div class="card">
+        <h3 class="numbered">2. Proteger los datos</h3>
+        <p>Limitar el tratamiento a los fines informados, proteger la información y restringir su acceso a quienes lo necesiten para operar el servicio.</p>
+      </div>
+      <div class="card">
+        <h3 class="numbered">3. Mejorar la accesibilidad</h3>
+        <p>Revisar contenido, navegación por teclado, etiquetas, contraste y compatibilidad con tecnologías de asistencia. Las herramientas visuales disponibles no equivalen a una certificación.</p>
+      </div>
+      <div class="callout">
+        <h3>Importante</h3>
+        <p>Este resumen reúne las referencias que aparecen en las políticas y la declaración de accesibilidad del proyecto. No es una lista exhaustiva de todas las normas que podrían resultar aplicables a una plataforma digital, ni confirma cumplimiento legal o técnico.</p>
+      </div>
+      <h3>Fuentes oficiales y técnicas</h3>
+      <ul class="small">
+        <li><a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981">Ley 1581 de 2012</a> y <a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=53646">Decreto 1377 de 2013</a> · Función Pública.</li>
+        <li><a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=52081">Ley 1618 de 2013</a> y <a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=56882">Ley 1712 de 2014</a> · Función Pública.</li>
+        <li><a href="https://normograma.mintic.gov.co/mintic/compilacion/docs/resolucion_mintic_1519_2020.htm">Resolución 1519 de 2020</a> · Normograma MinTIC.</li>
+        <li><a href="https://www.w3.org/TR/WCAG21/">WCAG 2.1</a> · W3C.</li>
+      </ul>
+      <p class="small">Consulta siempre las versiones oficiales consolidadas y la fecha de actualización antes de citar una disposición.</p>
+      <div class="footer"><span>TourismEasy · Documento informativo</span><span>4</span></div>
+    </section>
+  </main>
+</body>
+</html>

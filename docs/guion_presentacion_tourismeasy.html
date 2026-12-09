@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guion de exposición - TourismEasy</title>
+  <link rel="icon" type="image/png" href="../img/TURISMEASY.png">
+  <style>
+    @page { size: 13.333333in 7.5in; margin: 0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: #172033; font-family: "Aptos", "Segoe UI", Arial, sans-serif; }
+    .page { position: relative; width: 13.333333in; height: 7.5in; padding: .38in .58in .42in; overflow: hidden; background: #fff; page-break-after: always; }
+    .page:last-child { page-break-after: auto; }
+    .page::before { position: absolute; top: .16in; right: .22in; width: .58in; height: .56in; background: url("../img/SENA_PRESENTACION.png") center/contain no-repeat; content: ""; }
+    .speaker { display: inline-block; margin-bottom: .08in; border-radius: 999px; padding: 7px 12px; background: #ede9fe; color: #5b21b6; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .slide-no { float: right; margin: .1in .72in 0 0; color: #7c3aed; font-size: 12px; font-weight: 800; }
+    h1 { margin: .06in 0 .12in; max-width: 10.7in; font-size: 34px; line-height: 1.05; }
+    h2 { margin: 0 0 .08in; color: #334155; font-size: 19px; }
+    .meta { display: flex; gap: 12px; margin: 0 0 .15in; color: #64748b; font-size: 12px; }
+    .meta span { border: 1px solid #e2e8f0; border-radius: 8px; padding: 5px 8px; }
+    .grid { display: grid; grid-template-columns: 1.45fr .55fr; gap: .22in; height: 5.55in; }
+    .script { border: 1px solid #e2e8f0; border-radius: 12px; padding: .18in .22in; background: #fbfbff; font-size: 17px; line-height: 1.38; }
+    .script p { margin: 0 0 .11in; }
+    .script p:last-child { margin-bottom: 0; }
+    .tips { border-left: 5px solid #7c3aed; border-radius: 8px; padding: .12in .14in; background: #f5f3ff; color: #334155; font-size: 14px; line-height: 1.35; }
+    .tips strong { display: block; margin-bottom: 5px; color: #5b21b6; }
+    .tips ul { margin: 0; padding-left: 18px; }
+    .tips li { margin-bottom: 5px; }
+    .handover { margin-top: .12in; border-radius: 8px; padding: 8px 10px; background: #fffbeb; color: #78350f; font-size: 13px; }
+    .footer { position: absolute; right: .58in; bottom: .16in; left: .58in; display: flex; justify-content: space-between; color: #94a3b8; font-size: 9px; text-transform: uppercase; letter-spacing: .06em; }
+  </style>
+</head>
+<body>
+
+<section class="page">
+  <span class="speaker">Javier Armando Sánchez Carrero</span><span class="slide-no">Diapositiva 1 de 18</span>
+  <h1>Presentación del proyecto · Portada</h1>
+  <div class="meta"><span>Tiempo sugerido: 45–60 s</span><span>Sección: Inicio · 1/6</span></div>
+  <div class="grid">
+    <div class="script">
+      <p>“Buenos días. Mi nombre es Javier Sánchez, junto a mis compañeros Sergio Vásquez y David Ramírez conformamos el equipo de TourismEasy.”</p>
+      <p>“Nuestro proyecto es una plataforma web para acercar a visitantes, turistas y proveedores con la riqueza paisajística, cultural y turística de Santander.”</p>
+      <p>“La presentación mostrará el problema que identificamos, la solución propuesta, sus módulos, su arquitectura, el modelo de datos y la forma en que implementamos el acceso y la seguridad.”</p>
+    </div>
+    <aside class="tips"><strong>Qué hacer</strong><ul><li>Miren al jurado al presentarse.</li><li>No lean toda la portada.</li><li>Hablen con calma y energía.</li></ul></aside>
+  </div>
+  <div class="handover">Entrada al tema: “Empecemos por el propósito y la necesidad que originó el proyecto”.</div>
+  <div class="footer"><span>Guion TourismEasy</span><span>Javier · 01</span></div>
+</section>
+
+<section class="page">
+  <span class="speaker">Javier Armando Sánchez Carrero</span><span class="slide-no">Diapositiva 2 de 18</span>
+  <h1>Introducción</h1>
+  <div class="meta"><span>Tiempo sugerido: 45–60 s</span><span>Sección: Inicio · 2/6</span></div>
+  <div class="grid">
+    <div class="script">
+      <p>“TourismEasy es una vitrina digital para reunir información turística y cultural del departamento de Santander.”</p>
+      <p>“La plataforma tiene un público principal: el visitante. Permite consultar municipios, atractivos, festividades, planes, hospedajes, transporte y artesanías sin necesidad de crear una cuenta.”</p>
+      <p>“Las cuentas privadas están destinadas a empresas, artesanos y administración, quienes mantienen y organizan la información ofrecida.”</p>
+    </div>
+    <aside class="tips"><strong>Idea clave</strong><ul><li>Publicar no es lo mismo que reservar.</li><li>La información es pública.</li><li>La gestión requiere un rol.</li></ul></aside>
+  </div>
+  <div class="handover">Conexión: “Este objetivo nace de una situación concreta: la información se encuentra dispersa”.</div>
+  <div class="footer"><span>Guion TourismEasy</span><span>Javier · 02</span></div>
+</section>
+
+<section class="page">
+  <span class="speaker">Javier Armando Sánchez Carrero</span><span class="slide-no">Diapositiva 3 de 18</span>
+  <h1>Problemática</h1>
+  <div class="meta"><span>Tiempo sugerido: 45–60 s</span><span>Sección: Inicio · 3/6</span></div>
+  <div class="grid">
+    <div class="script">
+      <p>“La problemática principal es que la oferta turística se encuentra distribuida entre municipios, empresas, artesanos y diferentes medios de comunicación.”</p>
+      <p>“Esto dificulta que un visitante descubra y compare destinos, servicios y festividades desde un mismo entorno.”</p>
+      <p>“Además, la accesibilidad no siempre se presenta de forma visible o atribuida a quien ofrece el servicio. Por eso, el proyecto organiza esa información sin presentar una certificación que no existe.”</p>
+    </div>
+    <aside class="tips"><strong>No afirmar de más</strong><ul><li>Somos una plataforma informativa.</li><li>No garantizamos reservas.</li><li>La accesibilidad es declarada por el proveedor.</li></ul></aside>
+  </div>
+  <div class="handover">Conexión: “Frente a esa dispersión, decidimos construir una vitrina común”.</div>
+  <div class="footer"><span>Guion TourismEasy</span><span>Javier · 03</span></div>
+</section>
+
+<section class="page">
+  <span class="speaker">Javier Armando Sánchez Carrero</span><span class="slide-no">Diapositiva 4 de 18</span>
+  <h1>Justificación</h1>
+  <div class="meta"><span>Tiempo sugerido: 45–60 s</span><span>Sección: Inicio · 4/6</span></div>
+  <div class="grid">
+    <div class="script">
+      <p>“Justificamos TourismEasy porque una plataforma centralizada puede reunir destinos, atractivos y servicios disponibles en un solo recorrido.”</p>
+      <p>“También puede orientar al visitante mediante mapas, planes, hospedajes, transporte y festividades, y permitirle comparar información antes de confirmar directamente con el proveedor.”</p>
+      <p>“Además, el proyecto da visibilidad a empresas y artesanos sin reemplazar el proceso presencial ni convertirnos en operador turístico.”</p>
+    </div>
+    <aside class="tips"><strong>Frase segura</strong><p>“Organizamos información para facilitar el descubrimiento; no realizamos reservas ni pagos.”</p></aside>
+  </div>
+  <div class="handover">Conexión: “Con ese propósito definimos una meta general y objetivos específicos medibles”.</div>
+  <div class="footer"><span>Guion TourismEasy</span><span>Javier · 04</span></div>
+</section>
+
+<section class="page">
+  <span class="speaker">Javier Armando Sánchez Carrero</span><span class="slide-no">Diapositiva 5 de 18</span>
+  <h1>Objetivos</h1>
+  <div class="meta"><span>Tiempo sugerido: 45–60 s</span><span>Sección: Inicio · 5/6</span></div>
+  <div class="grid">
+    <div class="script">
+      <p>“El objetivo general es dar visibilidad a la riqueza paisajística, cultural, patrimonial y turística de Santander mediante una plataforma dirigida principalmente a visitantes.”</p>
+      <p>“Como objetivos específicos buscamos presentar municipios y atractivos, facilitar el descubrimiento de planes, hospedajes, transporte, festividades, mapas y artesanías, y mostrar la accesibilidad declarada por cada proveedor.”</p>
+      <p>“También buscamos ofrecer herramientas privadas para que empresas y artesanos mantengan sus publicaciones.”</p>
+    </div>
+    <aside class="tips"><strong>Evite improvisar</strong><ul><li>Use “dar visibilidad”.</li><li>No diga “reservar”.</li><li>Acá se aclara el alcance real.</li></ul></aside>
+  </div>
+  <div class="handover">Conexión: “Ahora veremos qué incluye la plataforma y qué queda fuera”.</div>
+  <div class="footer"><span>Guion TourismEasy</span><span>Javier · 05</span></div>
+</section>
+
+<section class="page">
+  <span class="speaker">Javier Armando Sánchez Carrero</span><span class="slide-no">Diapositiva 6 de 18</span>
+  <h1>Alcance</h1>
+  <div class="meta"><span>Tiempo sugerido: 50–70 s</span><span>Sección: Inicio · 6/6</span></div>
+  <div class="grid">
+    <div class="script">
+      <p>“El alcance separa la consulta pública de la gestión privada.”</p>
+      <p>“Los visitantes pueden explorar sin crear una cuenta. Las empresas y artesanos gestionan su perfil y publicaciones. La administración mantiene contenidos, festividades y solicita aprobar o gestionar solicitudes de acceso.”</p>
+      <p>“No incluimos reservas turísticas, compras, pagos, facturación, vuelos ni contratación de personal auxiliar.”</p>
+    </div>
+    <aside class="tips"><strong>Pregunta probable</strong><p>“¿Por qué el visitante no crea cuenta?” Responda: “Porque la consulta de la oferta es pública y no es necesaria para descubrirla”.</p></aside>
+  </div>
+  <div class="handover">Entregue a Sergio: “Hasta aquí presentamos la necesidad y el alcance; ahora Sergio explicará la experiencia y los módulos”.</div>
+  <div class="footer"><span>Guion TourismEasy</span><span>Javier · 06</span></div>
+</section>
+
+<section class="page">
+  <span class="speaker">Sergio Andrés Vásquez Camejo</span><span class="slide-no">Diapositiva 7 de 18</span>
+  <h1>Experiencia de descubrimiento</h1>
+  <div class="meta"><span>Tiempo sugerido: 50–70 s</span><span>Sección: Plataforma · 1/6</span></div>
+  <div class="grid">
+    <div class="script">
+      <p>“La experiencia acompaña al visitante desde la portada hasta la información que necesita para tomar una decisión.”</p>
+      <p>“Primero puede explorar destinos y atractivos. Después ubicar y consultar servicios en el mapa y comparar planes, hospedajes, transporte y accesibilidad.”</p>
+      <p>“Finalmente, la plataforma entrega los datos del proveedor para que la disponibilidad y las condiciones sean confirmadas directamente.”</p>
+    </div>
+    <aside class="tips"><strong>Demostración</strong><ul><li>Recorra un destino.</li><li>Muestre un servicio.</li><li>Termine en contacto o proveedor.</li></ul></aside>
+  </div>
+  <div class="handover">Conexión: “La navegación se organiza en módulos para que ese recorrido sea claro”.</div>
+  <div class="footer"><span>Guion TourismEasy</span><span>Sergio · 07</span></div>
+</section>
+
+<section class="page">
+  <span class="speaker">Sergio Andrés Vásquez Camejo</span><span class="slide-no">Diapositiva 8 de 18</span>
+  <h1>Módulos de la plataforma</h1>
+  <div class="meta"><span>Tiempo sugerido: 50–70 s</span><span>Sección: Plataforma · 2/6</span></div>
+  <div class="grid">
+    <div class="script">
+      <p>“Tenemos seis grupos principales: destinos y mapa, planes y servicios de empresas, festividades, artesanías y reseñas, el asistente Sue y la experiencia 3D.”</p>
+      <p>“Los módulos públicos permiten consultar la oferta. Los paneles privados permiten que empresas y artesanos gestionen perfiles y publicaciones.”</p>
+      <p>“Un punto importante es que la experiencia 3D se carga externamente solo después de solicitar consentimiento.”</p>
+    </div>
+    <aside class="tips"><strong>De un ejemplo</strong><p>Un visitante busca hospedaje y puede comparar ubicación, precio y datos declarados de accesibilidad.</p></aside>
+  </div>
+  <div class="handover">Conexión: “Dentro de esos módulos damos especial atención a la accesibilidad”.</div>
+  <div class="footer"><span>Guion TourismEasy</span><span>Sergio · 08</span></div>
+</section>
+
+<section class="page">
+  <span class="speaker">Sergio Andrés Vásquez Camejo</span><span class="slide-no">Diapositiva 9 de 18</span>
+  <h1>Accesibilidad con transparencia</h1>
+  <div class="meta"><span>Tiempo sugerido: 45–60 s</span><span>Sección: Plataforma · 3/6</span></div>
+  <div class="grid">
+    <div class="script">
+      <p>“Esta diapositiva establece una regla importante: la plataforma informa características de accesibilidad, pero no las certifica.”</p>
+      <p>“Los proveedores registran si existe o no una adaptación en sus servicios. Esa información aparece junto al catálogo y puede usarse como criterio de consulta.”</p>
+      <p>“Antes de viajar, el usuario debe confirmar disponibilidad, condiciones reales y detalles de forma presencial o directa con el proveedor.”</p>
+    </div>
+    <aside class="tips"><strong>Respuesta breve</strong><p>“Información declarada” significa que el dato proviene del proveedor y no es una auditoría del sistema.</p></aside>
+  </div>
+  <div class="handover">Conexión: “Cada módulo está diseñado para cuatro tipos de participantes”.</div>
+  <div class="footer"><span>Guion TourismEasy</span><span>Sergio · 09</span></div>
+</section>
+
+<section class="page">
+  <span class="speaker">Sergio Andrés Vásquez Camejo</span><span class="slide-no">Diapositiva 10 de 18</span>
+  <h1>Participantes y roles</h1>
+  <div class="meta"><span>Tiempo sugerido: 50–70 s</span><span>Sección: Plataforma · 4/6</span></div>
+  <div class="grid">
+    <div class="script">
+      <p>“Los participantes son visitante, empresa turística, artesano y administrador.”</p>
+      <p>“El visitante consulta; la empresa administra hospedajes, planes o transporte; el artesano gestiona productos; y el administrador mantiene contenido, festividades y solicitudes.”</p>
+      <p>“La Gobernación de Santander es una entidad importante para la promoción regional, pero actualmente no tiene un rol o integración propia dentro del sistema.”</p>
+    </div>
+    <aside class="tips"><strong>Punto académico</strong><p>No confunda el público externo con el sistema de autorización. Los roles existen para operaciones privadas.</p></aside>
+  </div>
+  <div class="handover">Conexión: “Estos roles se procesan mediante una arquitectura cliente-servidor”.</div>
+  <div class="footer"><span>Guion TourismEasy</span><span>Sergio · 10</span></div>
+</section>
+
+<section class="page">
+  <span class="speaker">Sergio Andrés Vásquez Camejo</span><span class="slide-no">Diapositiva 11 de 18</span>
+  <h1>Arquitectura y tecnologías</h1>
+  <div class="meta"><span>Tiempo sugerido: 60–75 s</span><span>Sección: Plataforma · 5/6</span></div>
+  <div class="grid">
+    <div class="script">
+      <p>“La arquitectura es cliente-servidor. El navegador usa HTML, CSS y JavaScript para presentar y enviar solicitudes.”</p>
+      <p>“PHP y PDO reciben las solicitudes, aplican validaciones y ejecutan funciones en PostgreSQL. La base de datos conserva tablas, restricciones y procedimientos.”</p>
+      <p>“El sistema utiliza PHPMailer para correo, Leaflet y OpenStreetMap para mapas, A-Frame para experiencias 3D, Cloudinary para imágenes y Groq como opción del asistente Sue.”</p>
+      <p>“La implementación actual no sigue MVC; nuestro límite técnico debe mencionarse con claridad.”</p>
+    </div>
+    <aside class="tips"><strong>Secuencia técnica</strong><p>HTML/JavaScript → PHP/PDO → PostgreSQL.</p><strong>Defensa</strong><p>Cliente-servidor no significa que JavaScript controle permisos.</p></aside>
+  </div>
+  <div class="handover">Conexión: “Ese servidor se organiza alrededor de 46 tablas con responsabilidades diferentes”.</div>
+  <div class="footer"><span>Guion TourismEasy</span><span>Sergio · 11</span></div>
+</section>
+
+<section class="page">
+  <span class="speaker">Sergio Andrés Vásquez Camejo</span><span class="slide-no">Diapositiva 12 de 18</span>
+  <h1>Modelo de datos: 46 tablas</h1>
+  <div class="meta"><span>Tiempo sugerido: 60–75 s</span><span>Sección: Plataforma · 6/6</span></div>
+  <div class="grid">
+    <div class="script">
+      <p>“El esquema tiene 46 tablas clasificadas según su función: 7 maestras, 3 informativas, 9 operacionales, 3 transaccionales, 3 relacionales, 9 históricas, 7 de seguridad, 4 de soporte y 1 de auditoría.”</p>
+      <p>“La tabla más transaccional es LOGS_CLICS_WEB_EXTERNOS. Cada interacción registra una fila con fecha y hora, producto, categoría, user-agent y referencias opcionales.”</p>
+      <p>“Por eso crece con la actividad y no con una actualización única del catálogo. También existen tablas históricas y de auditoría para conservar cambios y operaciones.”</p>
+    </div>
+    <aside class="tips"><strong>Pregunta difícil</strong><p>“¿Qué significa transaccional?” Responda: “Es una tabla donde cada evento genera registros independientes y puede aumentar con uso continuo”.</p></aside>
+  </div>
+  <div class="handover">Entregue a David: “Ya vimos solución y arquitectura; David presentará el cronograma, requisitos y controles de seguridad”.</div>
+  <div class="footer"><span>Guion TourismEasy</span><span>Sergio · 12</span></div>
+</section>
+
+<section class="page">
+  <span class="speaker">David Santiago Ramírez Becerra</span><span class="slide-no">Diapositiva 13 de 18</span>
+  <h1>Cronograma propuesto</h1>
+  <div class="meta"><span>Tiempo sugerido: 50–70 s</span><span>Sección: Desarrollo · 1/6</span></div>
+  <div class="grid">
+    <div class="script">
+      <p>“El diagrama de Gantt propone 16 meses distribuidos en planificación de 1 mes, modelado de 2, diseño de 3, desarrollo de 5, pruebas de 3 y calidad y despliegue de 2.”</p>
+      <p>“Es una planificación estimada, no una afirmación de fechas reales ni evidencia de ejecución automática.”</p>
+      <p>“El objetivo del cronograma es mostrar el orden lógico de tareas y reconocer que el desarrollo requiere modelado, implementación y pruebas.”</p>
+    </div>
+    <aside class="tips"><strong>Evite decir</strong><p>“Terminamos exactamente en 16 meses”. Diga que fue una propuesta documentada.</p></aside>
+  </div>
+  <div class="handover">Conexión: “Para dimensionar el alcance contamos con 2.187 requisitos”.</div>
+  <div class="footer"><span>Guion TourismEasy</span><span>David · 13</span></div>
+</section>
+
+<section class="page">
+  <span class="speaker">David Santiago Ramírez Becerra</span><span class="slide-no">Diapositiva 14 de 18</span>
+  <h1>Requisitos del sistema · Primera parte</h1>
+  <div class="meta"><span>Tiempo sugerido: 50–70 s</span><span>Sección: Desarrollo · 2/6</span></div>
+  <div class="grid">
+    <div class="script">
+      <p>“El libro de requerimientos contiene 540 requisitos funcionales y 1.647 no funcionales, para un total de 2.187.”</p>
+      <p>“En esta parte destacan Inicio con 472 requisitos, Sue con 148 y Inicio de sesión con 128.”</p>
+      <p>“Los requisitos funcionales describen qué debe hacer el sistema y los no funcionales establecen criterios como rendimiento, compatibilidad, seguridad y adaptabilidad.”</p>
+    </div>
+    <aside class="tips"><strong>Cifras clave</strong><p>540 RF · 1.647 RNF · 2.187 total.</p></aside>
+  </div>
+  <div class="handover">Conexión: “La segunda parte muestra la distribución de los demás módulos”.</div>
+  <div class="footer"><span>Guion TourismEasy</span><span>David · 14</span></div>
+</section>
+
+<section class="page">
+  <span class="speaker">David Santiago Ramírez Becerra</span><span class="slide-no">Diapositiva 15 de 18</span>
+  <h1>Requisitos del sistema · Segunda parte</h1>
+  <div class="meta"><span>Tiempo sugerido: 50–70 s</span><span>Sección: Desarrollo · 3/6</span></div>
+  <div class="grid">
+    <div class="script">
+      <p>“Entre los módulos siguientes, E-commerce registra 180 requisitos, el panel administrador 160 y el panel empresa 116.”</p>
+      <p>“Las otras áreas incluyen planes turísticos, festividades, metaverso, empresas, modelo de WhatsApp y 27 requisitos no funcionales generales.”</p>
+      <p>“El dato importante no es solo el tamaño de la tabla, sino que los conteos provienen del libro de requerimientos y se mantienen consistentes con la presentación.”</p>
+    </div>
+    <aside class="tips"><strong>Si preguntan</strong><p>Explique que cada módulo combina RF y RNF. No presente 2.187 como funciones individuales ejecutables.</p></aside>
+  </div>
+  <div class="handover">Conexión: “Con una cobertura tan amplia, necesitamos explicar cómo protegemos las cuentas”.</div>
+  <div class="footer"><span>Guion TourismEasy</span><span>David · 15</span></div>
+</section>
+
+<section class="page">
+  <span class="speaker">David Santiago Ramírez Becerra</span><span class="slide-no">Diapositiva 16 de 18</span>
+  <h1>Seguridad, privacidad y límites</h1>
+  <div class="meta"><span>Tiempo sugerido: 70–90 s</span><span>Sección: Desarrollo · 4/6</span></div>
+  <div class="grid">
+    <div class="script">
+      <p>“La seguridad real está en el servidor. PHP valida usuario, contraseña, rol y estado antes de permitir operaciones privadas.”</p>
+      <p>“`HttpOnly` es un atributo de seguridad que impide que JavaScript acceda al valor de una cookie mediante `document.cookie`.”</p>
+      <p>“`PHPSESSID` es la cookie que identifica la sesión real almacenada en el servidor PHP dentro de `$_SESSION`. Tiene `HttpOnly`, por lo que JavaScript no puede leerla con `document.cookie`; también se configura con Secure en HTTPS y SameSite=Lax.”</p>
+      <p>“`te_device` identifica el dispositivo específico durante la sesión activa. También es una cookie HttpOnly y se elimina al cerrar sesión. Su token se guarda como hash en los registros de sesión activos.”</p>
+      <p>“`te_session` es Local Storage o, en algunos contextos, Session Storage. Guarda datos de presentación, como el rol y el tipo de empresa, para controlar menús y vistas. No concede permisos ni reemplaza la validación de PHP.”</p>
+      <p>“`te_visitor_id` es un identificador persistente en Local Storage que se genera una sola vez en el navegador. Sirve para rastrear acciones como likes o clics, incluso antes de iniciar sesión o después de cerrarla.”</p>
+    </div>
+    <aside class="tips"><strong>Significado de HttpOnly</strong><p>Impide que JavaScript acceda al valor de una cookie. Se aplica a PHPSESSID y te_device. Local Storage no admite HttpOnly porque está pensado para ser leído y escrito por JavaScript.</p><strong>Importante</strong><p>HttpOnly reduce el robo de cookies mediante XSS, pero no elimina XSS ni sustituye CSRF, HTTPS, validaciones ni autorización en el servidor.</p></aside>
+  </div>
+  <div class="handover">Conexión: “Veamos cómo funciona el inicio de sesión y el registro paso a paso”.</div>
+  <div class="footer"><span>Guion TourismEasy</span><span>David · 16</span></div>
+</section>
+
+<section class="page">
+  <span class="speaker">David Santiago Ramírez Becerra</span><span class="slide-no">Diapositiva 17 de 18</span>
+  <h1>Inicio de sesión y registro</h1>
+  <div class="meta"><span>Tiempo sugerido: 75–100 s</span><span>Sección: Desarrollo · 5/6</span></div>
+  <div class="grid">
+    <div class="script">
+      <p>“El inicio de sesión comienza en el navegador: HTML y JavaScript validan el formulario y envían los datos al endpoint PHP correspondiente. Administración y empresas usan `/login/login.php`; artesanos usan `/e-commerce/login_artesano.php`.”</p>
+      <p>“El registro usa `/login/registro_empresa.php` para empresas y `/e-commerce/registro_artesano.php` para artesanos. La recuperación solicita el enlace mediante `/recuperacion/solicitar_recuperacion.php` y lo restablece mediante `/recuperacion/restablecer_contrasena.php`.”</p>
+      <p>“PDO ejecuta en PostgreSQL funciones como `fn_procesar_login`, que validan las credenciales y crean o controlan la sesión activa.”</p>
+      <p>“Las contraseñas se verifican con funciones seguras de PHP. Se registran intentos, se aplica CAPTCHA cuando corresponde y puede bloquearse temporalmente una cuenta o sujeto.”</p>
+      <p>“Si el dispositivo es nuevo, el sistema puede solicitar aprobación. La solicitud se procesa por `/login/confirmar_dispositivo.php`; el código tiene seis dígitos, vence a los cinco minutos y es de un solo uso.”</p>
+      <p>“Para empresas y artesanos, el registro valida datos y contraseñas, crea la cuenta como PENDIENTE y espera aprobación de un administrador. La recuperación utiliza enlaces o tokens de un solo uso.”</p>
+    </div>
+    <aside class="tips"><strong>Flujo seguro</strong><p>HTML/JS → endpoint PHP → PDO → función PostgreSQL → $_SESSION y cookies.</p><strong>Cierre</strong><p>Administración y empresas llaman a `/login/logout_admin.php`; artesanos llaman a `/e-commerce/logout_artesano.php`. PHP vacía $_SESSION, llama a session_destroy(), elimina PHPSESSID y te_device. Luego JavaScript elimina te_session. te_visitor_id puede conservarse.</p><strong>Al revisar el navegador</strong><p>PHPSESSID puede seguir visible en DevTools hasta que el navegador reciba y aplique la expiración, pero no debe representar una sesión válida en el servidor.</p></aside>
+  </div>
+  <div class="handover">Conexión: “Esa integración termina en una presentación responsable del proyecto”.</div>
+  <div class="footer"><span>Guion TourismEasy</span><span>David · 17</span></div>
+</section>
+
+<section class="page">
+  <span class="speaker">David Santiago Ramírez Becerra</span><span class="slide-no">Diapositiva 18 de 18</span>
+  <h1>Cierre y gracias</h1>
+  <div class="meta"><span>Tiempo sugerido: 45–60 s</span><span>Sección: Desarrollo · 6/6</span></div>
+  <div class="grid">
+    <div class="script">
+      <p>“TourismEasy integra descubrimiento turístico, gestión privada y controles de seguridad en una sola plataforma.”</p>
+      <p>“Nuestro resultado permite a visitantes explorar información de Santander y ofrece a empresas, artesanos y administración herramientas para mantener contenidos sin confundir publicación con reserva o certificación.”</p>
+      <p>“También implementamos una separación entre información de interfaz, sesión real del servidor y rastreo persistente del visitante.”</p>
+      <p>“Muchas gracias por acompañarnos. Estamos atentos a sus preguntas.”</p>
+    </div>
+    <aside class="tips"><strong>Antes de terminar</strong><ul><li>Mire al jurado.</li><li>Haga una pausa antes de “gracias”.</li><li>Hable claro al abrir preguntas.</li></ul></aside>
+  </div>
+  <div class="handover">Frase final: “Gracias por acompañarnos; quedamos atentos a sus preguntas”.</div>
+  <div class="footer"><span>Guion TourismEasy</span><span>David · 18</span></div>
+</section>
+
+</body>
+</html>

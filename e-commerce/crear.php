@@ -67,6 +67,20 @@ try {
             exit;
         }
 
+        $stmtPerfil = $pdo->prepare('SELECT * FROM fn_obtener_perfil_artesano(:id)');
+        $stmtPerfil->execute(['id' => $idPersona]);
+        $perfil = $stmtPerfil->fetch(PDO::FETCH_ASSOC);
+        $nombreProveedor = trim(implode(' ', array_filter([
+            trim((string) ($perfil['nombre'] ?? '')),
+            trim((string) ($perfil['apellido'] ?? '')),
+        ])));
+        if ($nombreProveedor === '') {
+            http_response_code(404);
+            echo json_encode(['ok' => false, 'error' => 'No se encontró el nombre del artesano en su perfil.']);
+            exit;
+        }
+        $datos['provider'] = $nombreProveedor;
+
         if ($id) {
             $stmtActual = $pdo->prepare('SELECT 1 FROM fn_obtener_producto(:id, :id_persona)');
             $stmtActual->execute(['id' => $id, 'id_persona' => $idPersona]);

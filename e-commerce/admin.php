@@ -170,7 +170,7 @@ $artesanoNombreSesion = $_SESSION['artesano_nombre'] ?? 'Artesano';
                         </div>
                         <div class="form-group">
                             <label>Proveedor / Artesano</label>
-                            <input type="text" id="provider" placeholder="Ej: Artesanías Barichara" required />
+                            <input type="text" id="provider" value="<?= htmlspecialchars($artesanoNombreSesion, ENT_QUOTES, 'UTF-8') ?>" placeholder="Ej: Artesanías Barichara" required />
                         </div>
                         <div class="form-group">
                             <label>Categoría</label>
