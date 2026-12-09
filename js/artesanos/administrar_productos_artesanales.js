@@ -651,7 +651,7 @@ document.addEventListener('DOMContentLoaded', () => {
             btnCancel.style.display = "block";
             clearAllErrors();
             window.TEUI.markClean(productForm);
-            window.scrollTo(0, 0);
+            formTitle.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
         } catch (error) {
             console.error('Error loading product for edit:', error);
