@@ -71,7 +71,6 @@ body {
     body {
         width: 100%;
         max-width: 100vw;
-        overflow-x: hidden;
     }
 
     .navbar,
@@ -92,7 +91,7 @@ body {
 
     .nav-container {
         width: 100%;
-        overflow: hidden;
+        overflow: visible;
     }
 
     .nav-logo {
@@ -103,14 +102,6 @@ body {
         flex-shrink: 1;
     }
 
-    .session-dropdown {
-        position: fixed;
-        top: 58px;
-        right: 10px;
-        left: 10px;
-        min-width: 0;
-        max-width: calc(100vw - 20px);
-    }
 }
 
 
