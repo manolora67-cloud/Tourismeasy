@@ -56,6 +56,64 @@ body.dark-mode .panel-navbar-label {
     }
 }
 
+@media (max-width: 600px) {
+    .nav-container,
+    .nav-slot,
+    .pu-main,
+    .pu-container,
+    .pu-sidebar,
+    .pu-content,
+    .panel-table-wrap {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .nav-container {
+        overflow: hidden;
+    }
+
+    .nav-logo {
+        min-width: 0;
+    }
+
+    .panel-table-wrap {
+        overflow-x: hidden;
+    }
+
+    .panel-table {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .panel-table th,
+    .panel-table td {
+        overflow-wrap: anywhere;
+        white-space: normal;
+    }
+
+    .panel-table th:nth-child(n + 3):not(:last-child),
+    .panel-table td:nth-child(n + 3):not(:last-child) {
+        display: none;
+    }
+
+    .panel-table th:first-child,
+    .panel-table td:first-child {
+        width: 42%;
+    }
+
+    .panel-table th:nth-child(2),
+    .panel-table td:nth-child(2) {
+        width: 28%;
+    }
+
+    .panel-table th:last-child,
+    .panel-table td:last-child {
+        width: 30%;
+    }
+}
+
 
 /* ── SESSION WIDGET ───────────────────────────────── */
 

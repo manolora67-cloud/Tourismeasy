@@ -66,6 +66,53 @@ body {
     /* Evita scroll horizontal */
 }
 
+@media (max-width: 600px) {
+    html,
+    body {
+        width: 100%;
+        max-width: 100vw;
+        overflow-x: hidden;
+    }
+
+    .navbar,
+    .nav-container,
+    .nav-slot,
+    .panel-main,
+    .pu-main,
+    .pu-container,
+    .panel-content,
+    .panel-table-wrap,
+    .panel-header,
+    .panel-header-badges,
+    .panel-stats {
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .nav-container {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .nav-logo {
+        min-width: 0;
+    }
+
+    .nav-slot {
+        flex-shrink: 1;
+    }
+
+    .session-dropdown {
+        position: fixed;
+        top: 58px;
+        right: 10px;
+        left: 10px;
+        min-width: 0;
+        max-width: calc(100vw - 20px);
+    }
+}
+
 
 /* Todos los enlaces heredan el color del texto por defecto */
 
