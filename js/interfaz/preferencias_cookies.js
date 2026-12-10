@@ -2,8 +2,45 @@
 
     // Clave para guardar el consentimiento del usuario en localStorage
     var STORAGE_KEY = 'tourismeasy_cookie_consent';
+    var GTM_ID = 'GTM-PXZRZJC2';
+    var gtmLoaded = false;
     // Guarda el overflow original del body para restaurarlo al cerrar
     var savedBodyOverflow = '';
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () {
+        window.dataLayer.push(arguments);
+    };
+
+    function applyGoogleConsent(analyticsEnabled) {
+        window.gtag('consent', 'update', {
+            analytics_storage: analyticsEnabled ? 'granted' : 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied'
+        });
+    }
+
+    function loadGoogleTagManager() {
+        if (gtmLoaded || !GTM_ID) return;
+        gtmLoaded = true;
+
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(GTM_ID);
+        document.head.appendChild(script);
+        window.dataLayer.push({
+            'gtm.start': new Date().getTime(),
+            event: 'gtm.js'
+        });
+    }
+
+    window.gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+    });
 
     /* ── Crea e inyecta el HTML del modal directamente en el <body> ──
        El modal no está escrito en el HTML, este JS lo construye y lo inserta */
@@ -36,7 +73,7 @@
                                 <p class="ck-title">Cookies y preferencias en TourismEasy</p>
                             </div>
                         </div>
-                        <p class="ck-desc">Usamos almacenamiento esencial para mantener tu sesión y proteger el sitio. Puedes guardar tus preferencias para análisis y marketing; en esta versión no activan servicios externos.</p>
+                        <p class="ck-desc">Usamos almacenamiento esencial para mantener tu sesión y proteger el sitio. También puedes elegir si autorizas herramientas de análisis.</p>
                         <div class="ck-actions">
                             <button class="ck-btn ck-btn-main" onclick="ckAcceptAll()">Aceptar todas</button>
                             <button class="ck-btn ck-btn-outline" onclick="ckRejectAll()">Solo necesarias</button>
@@ -48,7 +85,7 @@
                     <div class="ck-step" id="ck-step-2">
                         <p class="ck-step-label">Configurar</p>
                         <p class="ck-title">Elige tus preferencias</p>
-                        <p class="ck-desc">Las cookies esenciales siempre están activas. Las preferencias de análisis y marketing se guardan, pero actualmente no hay servicios externos conectados a esas categorías. Puedes cambiar tu elección cuando quieras desde el pie de página.</p>
+                        <p class="ck-desc">Las cookies esenciales siempre están activas. Google Tag Manager solo se activa si autorizas las cookies de análisis. Puedes cambiar tu elección cuando quieras desde el pie de página.</p>
 
                         <!-- Cookies esenciales: siempre activas, no se pueden desactivar -->
                         <div class="ck-toggle-row">
@@ -67,19 +104,6 @@
                             </div>
                             <label class="ck-switch" aria-label="Activar cookies de análisis">
                                 <input type="checkbox" id="ck-analytics">
-                                <span class="ck-track"></span>
-                                <span class="ck-knob"></span>
-                            </label>
-                        </div>
-
-                        <!-- Cookies de marketing: toggle ON/OFF (por defecto desactivadas) -->
-                        <div class="ck-toggle-row">
-                            <div class="ck-toggle-info">
-                                <p class="ck-toggle-name">Marketing</p>
-                                <p class="ck-toggle-desc">Permiten personalizar publicidad y contenido promocional.</p>
-                            </div>
-                            <label class="ck-switch" aria-label="Activar cookies de marketing">
-                                <input type="checkbox" id="ck-marketing">
                                 <span class="ck-track"></span>
                                 <span class="ck-knob"></span>
                             </label>
@@ -206,31 +230,27 @@
 
     function setPreferenceControls(consent) {
         var analytics = document.getElementById('ck-analytics');
-        var marketing = document.getElementById('ck-marketing');
         if (analytics) analytics.checked = Boolean(consent && consent.analytics);
-        if (marketing) marketing.checked = Boolean(consent && consent.marketing);
     }
 
     /* ── El usuario hace clic en "Aceptar todo" ── */
     window.ckAcceptAll = function () {
-        saveConsent({ essential: true, analytics: true, marketing: true });
+        saveConsent({ essential: true, analytics: true });
         hideBanner();
     };
 
-    /* ── El usuario elige solo lo esencial (rechaza análisis y marketing) ── */
+    /* ── El usuario elige solo lo esencial (rechaza análisis) ── */
     window.ckRejectAll = function () {
-        saveConsent({ essential: true, analytics: false, marketing: false });
+        saveConsent({ essential: true, analytics: false });
         hideBanner();
     };
 
     /* ── Guarda exactamente lo que el usuario seleccionó en los toggles ── */
     window.ckSaveCustom = function () {
         var analytics = document.getElementById('ck-analytics');
-        var marketing = document.getElementById('ck-marketing');
         saveConsent({
             essential: true,
-            analytics: analytics ? analytics.checked : false,
-            marketing: marketing ? marketing.checked : false
+            analytics: analytics ? analytics.checked : false
         });
         hideBanner();
     };
@@ -246,6 +266,9 @@
        Otros scripts del sitio pueden leer window.cookieConsent para saber qué está permitido */
     function applyConsent(consent) {
         window.cookieConsent = consent;
+        var analyticsEnabled = Boolean(consent && consent.analytics);
+        applyGoogleConsent(analyticsEnabled);
+        if (analyticsEnabled) loadGoogleTagManager();
         document.dispatchEvent(new CustomEvent('cookieConsentUpdated', { detail: consent }));
     }
 
@@ -262,7 +285,7 @@
                 '<h3>1. Responsable del tratamiento</h3>' +
                 '<p>TourismEasy, plataforma digital con sede en Bucaramanga, Santander, Colombia, es responsable del tratamiento de los datos personales recopilados a través de este sitio.</p>' +
                 '<h3>2. Datos que recopilamos</h3>' +
-                '<p>Recopilamos datos que tú nos proporcionas directamente: nombre, correo electrónico, tipo de usuario y preferencias de accesibilidad. También recopilamos datos de uso de forma automática mediante cookies.</p>' +
+                '<p>Recopilamos datos que tú nos proporcionas directamente: nombre, correo electrónico, tipo de usuario y preferencias de accesibilidad. El análisis solo se activa si se configura una herramienta externa con tu autorización.</p>' +
                 '<h3>3. Finalidad del tratamiento</h3>' +
                 '<p>Usamos tus datos para gestionar tu cuenta, conectarte con empresas aliadas, mostrarte contenido personalizado y mejorar la plataforma. No vendemos tus datos a terceros.</p>' +
                 '<h3>4. Derechos del titular</h3>' +
@@ -277,8 +300,7 @@
                 '<p>Las cookies son pequeños archivos que un sitio web puede guardar en tu dispositivo. TourismEasy también puede usar el almacenamiento local del navegador para recordar preferencias.</p>' +
                 '<h3>2. Tipos de cookies y preferencias</h3>' +
                 '<p><strong>Esenciales:</strong> necesarias para funciones básicas como mantener la sesión y proteger el sitio. Siempre están activas.</p>' +
-                '<p><strong>Análisis:</strong> esta preferencia podría autorizar herramientas para entender cómo se usa la plataforma. Actualmente no hay servicios externos conectados a esta categoría.</p>' +
-                '<p><strong>Marketing:</strong> esta preferencia podría autorizar herramientas de personalización promocional. Actualmente no hay servicios externos conectados a esta categoría.</p>' +
+                '<p><strong>Análisis:</strong> autoriza Google Tag Manager para entender cómo se usa la plataforma. Esta categoría puede activarse o desactivarse desde tus preferencias.</p>' +
                 '<h3>3. Control de cookies</h3>' +
                 '<p>Puedes guardar o cambiar tus preferencias desde el enlace «Preferencias de cookies» del pie de página. Las opciones no esenciales no activan servicios externos en la versión actual. También puedes administrar cookies desde tu navegador; bloquear las esenciales puede afectar algunas funciones.</p>' +
                 '<h3>4. Contacto</h3>' +

@@ -205,7 +205,7 @@
         },
         "preferencias-cookies": {
             title: "Preferencias de cookies",
-            content: `<p>Las cookies esenciales siempre están activas. Las preferencias de análisis y marketing se guardan, pero actualmente no hay servicios externos conectados a esas categorías.</p>
+            content: `<p>Las cookies esenciales siempre están activas. Puedes autorizar o rechazar el análisis con Google Tag Manager.</p>
         <form class="footer-cookie-preferences" id="footerCookiePreferences">
           <label class="footer-cookie-option">
             <span><strong>Esenciales</strong><small>Mantienen la sesión y ayudan a proteger el sitio.</small></span>
@@ -214,10 +214,6 @@
           <label class="footer-cookie-option">
             <span><strong>Análisis</strong><small>Ayudan a entender el uso del sitio y detectar mejoras.</small></span>
             <input type="checkbox" name="analytics">
-          </label>
-          <label class="footer-cookie-option">
-            <span><strong>Marketing</strong><small>Permiten personalizar publicidad y contenido promocional.</small></span>
-            <input type="checkbox" name="marketing">
           </label>
           <button class="footer-cookie-save" type="submit">Guardar preferencias</button>
           <p class="footer-cookie-status" id="footerCookieStatus" role="status" aria-live="polite"></p>
@@ -377,12 +373,10 @@
         if (!form) return;
         const status = form.querySelector("#footerCookieStatus");
         const analyticsInput = form.querySelector('[name="analytics"]');
-        const marketingInput = form.querySelector('[name="marketing"]');
         try {
             const saved = localStorage.getItem("tourismeasy_cookie_consent");
             const consent = saved ? JSON.parse(saved) : null;
             analyticsInput.checked = Boolean(consent && consent.analytics);
-            marketingInput.checked = Boolean(consent && consent.marketing);
         } catch (error) {
             console.error("[TourismEasy] No se pudieron cargar las preferencias de cookies:", error);
             status.textContent = "No se pudieron cargar las preferencias guardadas.";
@@ -394,7 +388,6 @@
             const consent = {
                 essential: true,
                 analytics: analyticsInput.checked,
-                marketing: marketingInput.checked,
                 date: new Date().toISOString()
             };
             try {
