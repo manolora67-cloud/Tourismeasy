@@ -2,7 +2,7 @@
 
     // Clave para guardar el consentimiento del usuario en localStorage
     var STORAGE_KEY = 'tourismeasy_cookie_consent';
-    var GTM_ID = 'GTM-PXZRZJC2';
+    var GTM_ID = 'GTM-KXHC2PFL';
     var gtmLoaded = false;
     // Guarda el overflow original del body para restaurarlo al cerrar
     var savedBodyOverflow = '';

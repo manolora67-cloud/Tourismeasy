@@ -1575,6 +1575,12 @@ body.dark-mode .footer-action-toast {
     transform: rotate(20deg);
 }
 
+@media (hover: none), (max-width: 767px) {
+    .btn-dark-mode:hover {
+        transform: none;
+    }
+}
+
 
 /* ===========================
    MODO OSCURO
